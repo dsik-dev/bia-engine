@@ -188,3 +188,5 @@ def test_public_landing_page_is_bilingual_and_points_to_demo():
     assert "https://github.com/dsik-dev/bia-engine" in html
     # no external scripts, styles or images; links are user-initiated
     assert not re.search(r'<(script|img|link)[^>]+(src|href)="https?://', html)
+    ids = re.findall(r'\sid="([^"]+)"', html)
+    assert len(ids) == len(set(ids)), [x for x in set(ids) if ids.count(x) > 1]
