@@ -16,7 +16,15 @@ API:  render(root, lang="hu")              -> single-language full HTML document
 import argparse, csv, html, json, math, os, re
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote as _urlquote
 from .i18n import t, DATA_EN, PORTFOLIO_EN, WATCHLIST_EN, AI_PORTFOLIO_EN
+
+# Inline brand mark as favicon (self-contained: no /favicon.ico request, no external asset)
+FAVICON = "data:image/svg+xml," + _urlquote(
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='1' y='1' width='30' height='30' rx='7' fill='#0F1B2D'/>"
+    "<rect x='8' y='8' width='5' height='16' rx='1.5' fill='#F5F2EC'/><rect x='15' y='8' width='9' height='5' rx='1.5' fill='#B5851B'/>"
+    "<rect x='15' y='14' width='6' height='4' rx='1.2' fill='#F5F2EC' fill-opacity='.8'/><rect x='15' y='19' width='9' height='5' rx='1.5' fill='#F5F2EC'/></svg>",
+    safe="")
 
 VERSION = "BIA V9"
 RELEASE = Path(__file__).resolve().parents[1].name
@@ -1432,6 +1440,7 @@ def _body(root, lang="hu", id_prefix="", demo=False):
 def build_page(root, lang="hu", demo=False):
     lang = _lang(lang)
     doc = (f'<!DOCTYPE html>\n<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">'
+           f'<link rel="icon" href="{FAVICON}">'
            f'<meta name="generator" content="BIA V9 dashboard">\n<meta name="color-scheme" content="light">\n'
            f'<title>{esc(t("page_title", lang))}</title>\n<style>{CSS}</style>\n</head>\n<body class="single">\n'
            + _body(root, lang, "", demo)
@@ -1479,6 +1488,7 @@ def render_bilingual(root=None, default_lang="en", demo=False):
                f'<button type="button" class="lang-btn" data-set-lang="hu" aria-pressed="{"true" if default_lang == "hu" else "false"}">HU</button>'
                '</div></header>')
         return (f'<!DOCTYPE html>\n<html lang="{default_lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">'
+                f'<link rel="icon" href="{FAVICON}">'
                 f'<meta name="generator" content="BIA V9 dashboard (bilingual)">\n<meta name="color-scheme" content="light">\n'
                 f'<title>{esc(t("page_title", default_lang))}</title>\n<style>{CSS}</style>\n</head>\n<body class="bilingual">\n'
                 + bar + "\n"
@@ -1487,7 +1497,7 @@ def render_bilingual(root=None, default_lang="en", demo=False):
                 + f"<script>{BILINGUAL_JS.replace('__DEFAULT_LANG__', json.dumps(default_lang))}</script>\n</body>\n</html>\n")
     except Exception:
         msg = t("no_data", default_lang)
-        return f'<!DOCTYPE html>\n<html lang="{default_lang}"><head><meta charset="utf-8"><title>BIA V9 – {esc(msg)}</title></head><body><p>{esc(msg)}</p></body></html>'
+        return f'<!DOCTYPE html>\n<html lang="{default_lang}"><head><meta charset="utf-8"><link rel="icon" href="{FAVICON}"><title>BIA V9 – {esc(msg)}</title></head><body><p>{esc(msg)}</p></body></html>'
 
 def render(root=None, lang="hu", demo=False):
     """Full HTML document as a string in one language (Hungarian default preserves Pi production). Never raises."""
@@ -1498,7 +1508,7 @@ def render(root=None, lang="hu", demo=False):
     except Exception:
         lang = _lang(lang)
         msg = t("no_data", lang)
-        return f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8"><title>BIA V9 – {esc(msg)}</title></head><body><p>{esc(msg)}</p></body></html>'
+        return f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8"><link rel="icon" href="{FAVICON}"><title>BIA V9 – {esc(msg)}</title></head><body><p>{esc(msg)}</p></body></html>'
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Render the static BIA V9 dashboard.")

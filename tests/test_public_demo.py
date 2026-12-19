@@ -55,6 +55,7 @@ def test_demo_bilingual_structure_and_safety(tmp_path):
     assert "DEMONSTRATION DATA" in html and "DEMONSTRÁCIÓS ADATOK" in html
     assert "http://" not in html and "https://" not in html
     assert 'data-set-lang="en"' in html and 'data-set-lang="hu"' in html
+    assert '<link rel="icon" href="data:image/svg+xml,' in html
     assert 'id="pane-en"' in html and 'id="pane-hu"' in html
     assert not re.search(r'<div id="pane-en"[^>]*hidden', html)
     assert re.search(r'<div id="pane-hu"[^>]*hidden', html)
