@@ -2,7 +2,7 @@
 
 [English](THIRD_PARTY_NOTICES.md) | [Magyar](hu/HARMADIK_FELEK.md)
 
-No third-party source code was copied into BIA. External repositories were inspected as read-only references for research ideas; ideas were implemented independently or not adopted.
+No third-party source code was copied into BIA Engine. External repositories were inspected as read-only references for research ideas; ideas were implemented independently or not adopted.
 
 ## External repositories inspected
 
@@ -42,8 +42,8 @@ The public demonstration contains synthetic data and does not redistribute any o
 
 ## Local model families
 
-BIA documentation mentions Ollama and local model families including Qwen and gpt-oss. Model weights are not distributed here. No affiliation or endorsement is implied.
+BIA Engine documentation mentions Ollama and local model families including Qwen and gpt-oss. Model weights are not distributed here. No affiliation or endorsement is implied.
 
 ## Fonts and assets
 
-All visual assets are generated for BIA in SVG or captured from the built demo. The dashboard uses system font stacks and loads no external fonts or scripts.
+All visual assets are generated for BIA Engine in SVG or captured from the built demo. The dashboard uses system font stacks and loads no external fonts or scripts.

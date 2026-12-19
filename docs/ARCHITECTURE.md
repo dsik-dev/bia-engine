@@ -2,7 +2,7 @@
 
 [English](ARCHITECTURE.md) | [Magyar](hu/ARCHITEKTURA.md)
 
-BIA separates deterministic accounting, research evidence, presentation and optional AI advice into layers with explicit trust boundaries. The public repository contains the presentation layer, documentation, brand assets and a synthetic demonstration. The core engine, strategy definitions, research caches, private paper state and deployment scripts stay in a private repository.
+BIA Engine separates deterministic accounting, research evidence, presentation and optional AI advice into layers with explicit trust boundaries. The public repository contains the presentation layer, documentation, brand assets and a synthetic demonstration. The core engine, strategy definitions, research caches, private paper state and deployment scripts stay in a private repository.
 
 ## Layers
 

@@ -2,7 +2,7 @@
 
 [English](../LOCAL_AI.md) | [Magyar](HELYI_AI.md)
 
-A BIA opcionálisan helyi modellt használ Ollama-n keresztül, hogy tanácsadó, strukturált értékelést adjon a determinisztikus pillanatképről. Az elemző opcionális, kísérleti, és szigorúan elkülönül a determinisztikus motortól. A Raspberry Pi a napi futás során sosem hív LLM-et.
+A BIA Engine opcionálisan helyi modellt használ Ollama-n keresztül, hogy tanácsadó, strukturált értékelést adjon a determinisztikus pillanatképről. Az elemző opcionális, kísérleti, és szigorúan elkülönül a determinisztikus motortól. A Raspberry Pi a napi futás során sosem hív LLM-et.
 
 ## Folyamat
 

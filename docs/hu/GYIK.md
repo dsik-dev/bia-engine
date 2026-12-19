@@ -2,15 +2,15 @@
 
 [English](../FAQ.md) | [Magyar](GYIK.md)
 
-## Kereskedési bot a BIA?
+## Kereskedési bot a BIA Engine?
 
-Nem. A BIA determinisztikus kutatómotor és papír-portfólió-követő. Nincs brókerintegrációja és megbízás-útvonala. Valódi megbízást nem tud adni.
+Nem. A BIA Engine determinisztikus kutatómotor és papír-portfólió-követő. Nincs brókerintegrációja és megbízás-útvonala. Valódi megbízást nem tud adni.
 
 ## Kezel valódi pénzt?
 
 Nem. A portfóliók virtuális papír-portfóliók 500 000 Ft névértékű tőkével. Az irányítópult kifejezetten jelzi, hogy csak papír-kereskedés látható.
 
-## Nyereséges a BIA? Van bizonyított stratégiája?
+## Nyereséges a BIA Engine? Van bizonyított stratégiája?
 
 Nem találtunk bizonyított előnyt. A zárolt holdoutban egyik jelölt sem mutatott statisztikailag szignifikáns alfát a passzív globális részvény ellen, és a HUF-készpénz magas mérce volt. A C1 kripto-trend és a C3 dual momentum papír-tesztre érdemes minősítést kapott, bizonyítottat nem. A C2, C6 és C7 felfüggesztve. A kutatólabor 15 további konfigurációt vizsgált, egyet sem promotált.
 

@@ -2,15 +2,15 @@
 
 [English](FAQ.md) | [Magyar](hu/GYIK.md)
 
-## Is BIA a trading bot?
+## Is BIA Engine a trading bot?
 
-No. BIA is a deterministic research engine and paper-portfolio tracker. It has no broker integration and no order path. It cannot place a real order.
+No. BIA Engine is a deterministic research engine and paper-portfolio tracker. It has no broker integration and no order path. It cannot place a real order.
 
-## Does BIA manage real money?
+## Does BIA Engine manage real money?
 
 No. Portfolios are virtual paper portfolios with HUF 500,000 notional capital. The dashboard explicitly states that paper trading only is shown.
 
-## Is BIA profitable? Does it have a proven strategy?
+## Is BIA Engine profitable? Does it have a proven strategy?
 
 No proven edge has been found. In the sealed holdout, no candidate showed statistically significant alpha versus passive global equity, and HUF cash was a high hurdle. C1 crypto trend and C3 dual momentum were classified as worth paper-testing, not proven. C2, C6 and C7 were suspended. The research lab tested 15 more configurations and promoted none.
 

@@ -172,3 +172,19 @@ def test_demo_has_sixteen_independent_portfolios(tmp_path):
     for marker in ("Teljesítmény és költségek (nettó, díjak után)", "Döntések és provenancia", "Fair összehasonlítás",
                    "könyvelés-egyeztetés", "Indoklás (angol, AI)", "Privát cég"):
         assert marker in hu_pane, marker
+
+
+def test_public_landing_page_is_bilingual_and_points_to_demo():
+    root = Path(__file__).resolve().parents[1]
+    html = (root / "site" / "index.html").read_text(encoding="utf-8")
+    assert "BIA Engine" in html and "Research. Execute. Evolve." in html
+    assert 'Research.</span><span>Execute.</span><span class="accent">Evolve.</span>' in html
+    assert 'Kutatás.</span><span>Végrehajtás.</span><span class="accent">Fejlődés.</span>' in html
+    assert 'data-set-lang="en"' in html and 'data-set-lang="hu"' in html
+    assert "demo/index.html" in html
+    assert "synthetic" in html.lower() and "szintetikus" in html.lower()
+    assert "assets/brand/diagram/architecture.svg" in html
+    assert "assets/screenshots/dashboard-en-overview.png" in html
+    assert "https://github.com/dsik-dev/bia-engine" in html
+    # no external scripts, styles or images; links are user-initiated
+    assert not re.search(r'<(script|img|link)[^>]+(src|href)="https?://', html)

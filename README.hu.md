@@ -1,14 +1,14 @@
-![BIA – Beyond Investment Algorithms](assets/brand/banners/github-hero.svg)
+![BIA Engine – Research. Execute. Evolve.](assets/brand/banners/github-hero.svg)
 
 [English](README.md) | **Magyar**
 
-**Élő demó:** [https://dsik-dev.github.io/bia-engine/](https://dsik-dev.github.io/bia-engine/) (offline statikus szintetikus demó, EN/HU) · **Repó:** [https://github.com/dsik-dev/bia-engine](https://github.com/dsik-dev/bia-engine)
+**Élő demó:** [termékoldal](https://dsik-dev.github.io/bia-engine/) · [interaktív irányítópult-demó](https://dsik-dev.github.io/bia-engine/demo/index.html) (offline statikus szintetikus demó, EN/HU) · **Repó:** [https://github.com/dsik-dev/bia-engine](https://github.com/dsik-dev/bia-engine)
 
-A BIA determinisztikus, kizárólag papír-kereskedésre épülő többeszközös befektetési kutatómotor, kétnyelvű statikus irányítópulttal és opcionális helyi LLM-elemzővel, amelynek kimenete csak determinisztikus kockázati kapun át jelenhet meg. HUF-alapú lakossági befektetőnek készült, aki átlátható bizonyítékokat akar, nem kereskedési jeleket.
+A BIA Engine helyi elsőbbségű kvantitatív kutatási és autonóm papír-kereskedési platform: determinisztikus, kizárólag papír-kereskedésre épülő többeszközös befektetési kutatómotor, kétnyelvű, sötét terminál-stílusú irányítópulttal és opcionális helyi LLM-elemzővel, amelynek kimenete csak determinisztikus kockázati kapun át jelenhet meg. HUF-alapú lakossági befektetőnek készült, aki átlátható bizonyítékokat akar, nem kereskedési jeleket.
 
-A BIA kutatási és oktatási projekt. Nincs brókerintegrációja, megbízás-útvonala és valódi pénzes végrehajtása. Az itt leírtak nem befektetési tanácsok.
+A BIA Engine kutatási és oktatási projekt. Nincs brókerintegrációja, megbízás-útvonala és valódi pénzes végrehajtása. Az itt leírtak nem befektetési tanácsok.
 
-## Mit tud a BIA
+## Mit tud a BIA Engine
 
 - Hosszú pozíciós, tőkeáttétel nélküli papír-portfóliókat futtat HUF alapon, explicit deviza- és költségfeltételezésekkel.
 - Minden kutatási kísérletet append-only naplóban tart, a hibás futásokat és az érvénytelenített rácsokat is.
@@ -56,7 +56,7 @@ A nyilvános lap szintetikus demó. Nem a zárt termelési irányítópult, és 
 
 A nyilvános demó semmilyen eleme nem értelmezhető előretekintő teljesítményként.
 
-## Mi különbözteti meg a BIA-t
+## Mi különbözteti meg a BIA Engine-t
 
 - **A determinisztikus számvitel elkülönül az AI-tól.** A motor Pythonban számol árakat, hozamokat, költségeket, visszaeséseket és allokációkat. Az LLM csak tanácsadó döntés-JSON-t ír, amelyet a determinisztikus kapu elutasít, ha nem felel meg a szabályoknak.
 - **Helyi elsőbbségű AI, mért kompromisszumokkal.** A nyelvi architektúrát qwen3:8b, qwen3.5:9b és gpt-oss:20b modellek azonos pillanatképeken felvett, rögzített benchmarkja alapján választottuk. Az angol belső promptok gyorsabbak és megbízhatóbbak lettek; a magyart külön fordítási lépés állítja elő numerikus integritás-ellenőrzéssel.
@@ -67,7 +67,7 @@ A nyilvános demó semmilyen eleme nem értelmezhető előretekintő teljesítm�
 
 ## Architektúra
 
-![BIA architektúra](assets/brand/diagram/architecture.svg)
+![BIA Engine architektúra](assets/brand/diagram/architecture.svg)
 
 A determinisztikus motor piaci és makró-adatokat olvas (Yahoo Finance korrigált záróár, FRED-sorozatok amerikai kincstárjegy-hozamokhoz US Treasury tartalékkal, SEC 10-K tények a figyelőlistához), explicit költségfeltételezéseket alkalmaz, majd JSON-artefaktumokat és append-only papír-állapotot ír. Az irányítópult ezeket hálózat nélkül jeleníti meg.
 
@@ -171,6 +171,7 @@ A tervezett munka a [`ROADMAP.md`](docs/hu/UTITERVEZET.md) fájlban van. Ezek m�
 
 ```
 README.md / README.hu.md     projektáttekintés angolul és magyarul
+site/                        nyilvános termék-landoló oldal (kétnyelvű, a demóval együtt telepítve)
 docs/                        architektúra, helyi AI, AI papír-portfóliók, kutatási módszertan, GYIK, brand, licenc
 demo/                        felépített offline demó (szintetikus adat) és forrásadatai
 assets/brand/                logó, fejléc-banner, közösségi előnézet, design tokenek, architektúra-ábra
@@ -216,8 +217,8 @@ A repóban található nyilvános bemutató réteg az **MIT licenc** alatt érhe
 
 ## Hivatkozások és köszönet
 
-A BIA-ba nem másoltunk harmadik féltől származó forráskódot. Két MIT licencű repót csak olvasható referenciaként néztünk át kutatási ötletekhez (`Carm1ne6/quant-strategies`, `Jakeschincariol/day-trader-skill`); a teljes hivatkozáslista és a kapcsolódó kutatási cikkek a [`docs/THIRD_PARTY_NOTICES.md`](docs/hu/HARMADIK_FELEK.md) fájlban vannak. A zárt motor által használt adatforrások: Yahoo Finance, FRED, US Treasury és SEC EDGAR. A helyi következtetés Ollama-val, Qwen és gpt-oss modellcsaládokkal történik; semmilyen kapcsolat vagy támogatás nem áll fenn.
+A BIA Engine-be nem másoltunk harmadik féltől származó forráskódot. Két MIT licencű repót csak olvasható referenciaként néztünk át kutatási ötletekhez (`Carm1ne6/quant-strategies`, `Jakeschincariol/day-trader-skill`); a teljes hivatkozáslista és a kapcsolódó kutatási cikkek a [`docs/THIRD_PARTY_NOTICES.md`](docs/hu/HARMADIK_FELEK.md) fájlban vannak. A zárt motor által használt adatforrások: Yahoo Finance, FRED, US Treasury és SEC EDGAR. A helyi következtetés Ollama-val, Qwen és gpt-oss modellcsaládokkal történik; semmilyen kapcsolat vagy támogatás nem áll fenn.
 
 ## Jogi nyilatkozat
 
-A BIA független kutatási és oktatási projekt, nem szabályozott befektetési szolgáltatás, nem bróker és nem nyereséges kereskedési rendszer. A papír-eredmények és történelmi szimulációk nem jósolják meg a jövőbeli hozamokat. A nyilvános demó minden száma szintetikus. A repó tartalma nem befektetési, adó- vagy jogi tanács.
+A BIA Engine független kutatási és oktatási projekt, nem szabályozott befektetési szolgáltatás, nem bróker és nem nyereséges kereskedési rendszer. A papír-eredmények és történelmi szimulációk nem jósolják meg a jövőbeli hozamokat. A nyilvános demó minden száma szintetikus. A repó tartalma nem befektetési, adó- vagy jogi tanács.

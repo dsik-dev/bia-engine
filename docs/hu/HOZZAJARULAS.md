@@ -17,7 +17,7 @@ Köszönjük, hogy hozzájáruláson gondolkodsz. Ez a projekt a bizonyítékot,
 - Nincs valódi pénzes kereskedési funkció, brókerintegráció, megbízás-útvonal, tőkeáttétel vagy rövidítés.
 - Ne tegyél személyes pénzügyi adatot, hitelesítő adatot, zárt IP-címet, hosztnevet vagy belső útvonalat kódba, demóba, képernyőképre vagy issue-ba.
 - Minden technikai vagy pénzügyi állításnak bizonyítékhoz köthetőnek kell lennie. Ne írd le a tervezett munkát készként.
-- Ne írd le a BIA-t nyereségesként, szabályozott befektetési szolgáltatásként vagy gyártásra kész kereskedelmi termékként.
+- Ne írd le a BIA Engine-t nyereségesként, szabályozott befektetési szolgáltatásként vagy gyártásra kész kereskedelmi termékként.
 - A demó maradjon szintetikus és egyértelműen jelölt.
 - A nyilvános bemutató réteg MIT licencű; lásd [LICENCIAZAS.md](LICENCIAZAS.md). Hozzájárulás benyújtásával megerősíted, hogy jogosult vagy rá, és elfogadod, hogy az MIT licenc alatt kerülhet be. A zárt magra ez nem vonatkozik.
 

@@ -1,4 +1,4 @@
-name: Deploy synthetic demo to GitHub Pages
+name: Deploy BIA Engine showcase to GitHub Pages
 
 on:
   push:
@@ -22,9 +22,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Assemble static site (landing + interactive demo + assets)
+        run: |
+          mkdir -p _site/demo _site/assets
+          cp site/index.html _site/index.html
+          cp -r demo/. _site/demo/
+          cp -r assets/. _site/assets/
+          cp .nojekyll _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./demo
+          path: ./_site
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -2,7 +2,7 @@
 
 [English](../RESEARCH_METHODOLOGY.md) | [Magyar](KUTATASI_MODSZERTAN.md)
 
-A BIA azért létezik, hogy befektetési ötleteket őszintén teszteljen egy kis HUF-alapú lakossági számlán. A módszertan célja, hogy a hibák láthatók legyenek, és az utólagos válogatás ne tűnjön szakértelemnek.
+A BIA Engine azért létezik, hogy befektetési ötleteket őszintén teszteljen egy kis HUF-alapú lakossági számlán. A módszertan célja, hogy a hibák láthatók legyenek, és az utólagos válogatás ne tűnjön szakértelemnek.
 
 ## Értékelési protokoll
 

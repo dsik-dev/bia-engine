@@ -6,7 +6,7 @@ Every public technical, financial or performance claim in this repository is lis
 
 | # | Public claim | Evidence | Source | Status | Limitation |
 |---|---|---|---|---|---|
-| 1 | BIA has no broker integration and no order path | Code review of private engine; dashboard statement; acceptance record | Private `docs/BIA_V9_FINAL_ACCEPTANCE.md`, deployment units | Verified in private repo | Private code not in public repo |
+| 1 | BIA Engine has no broker integration and no order path | Code review of private engine; dashboard statement; acceptance record | Private `docs/BIA_V9_FINAL_ACCEPTANCE.md`, deployment units | Verified in private repo | Private code not in public repo |
 | 2 | Paper trading only; portfolios are virtual | Paper state and README/UI banner | Private `v9/paper.py`, tests | Verified | Forward history is days old |
 | 3 | Signal at close t, executed t+lag, earns t+lag+1; long-only, gross <= 1; 8% band | Engine tests: look-ahead, hidden leverage, cost monotonicity | Private tests; `docs/DECISIONS.md` | Verified in private repo | Tests not shipped publicly |
 | 4 | 21,484 experiments recorded, 15,912 valid; 7.9% of grid beats 60/40 in both windows | Summary statistics from research ledger | Private `reports/research_summary.json` | Verified at a22a22a snapshot | Strategy definitions private |
@@ -30,6 +30,8 @@ Every public technical, financial or performance claim in this repository is lis
 | 22 | Public demo contains 16 synthetic portfolios including 4 AI-managed portfolios and is clearly labelled synthetic | Build script, tests, visible demo banner | `scripts/build_demo.py`, `tests/test_public_demo.py` | Verified | Synthetic values, not forward results |
 | 23 | Public showcase layer is MIT licensed; private core stays proprietary | Owner confirmation 2026-12-19; `LICENSE`, `LICENSING.md` | This repo | Verified | Not legal advice; trademark clearance not performed |
 | 24 | Zero recurring paid AI inference fees: local Ollama models on the owner's PC | Private pipeline uses local Ollama only | Private repository | Verified in private repo | Existing PC hardware/electricity costs remain |
+
+| 25 | BIA Engine brand identity, dark-first terminal dashboard, public product landing page and bilingual demo | Design tokens/assets, browser and accessibility audits: landing 6 checks 0 flagged, axe-core 0, contrast 0; demo 10 checks 0 flagged, axe-core 0, contrast 0 | `site/index.html`, `v9/dashboard.py`, `v9/i18n.py`, `assets/brand/` | Verified locally and on live GitHub Pages with Edge/Playwright | Screenshots use synthetic demo data; no third-party identity or assets copied |
 
 ## Status vocabulary
 

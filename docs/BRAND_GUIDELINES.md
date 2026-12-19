@@ -2,94 +2,94 @@
 
 [English](BRAND_GUIDELINES.md) | [Magyar](hu/BRAND_IRANYELVEK.md)
 
-## Positioning
+## Product identity
 
-**BIA: Beyond Investment Algorithms.**
+**BIA Engine** is a local-first quantitative research and autonomous paper-trading platform.
 
-BIA is a premium quantitative research platform for a careful, evidence-first investor. It is not a crypto marketing site, not a signal service and not an AI hype product. The visual system should feel like a research journal rendered in software: calm paper, dark ink, precise rules, restrained brass accents and tabular numbers.
+Tagline: **Research. Execute. Evolve.**
 
-The original name "Bitcoin Investment Assistant" is retired from public-facing use because BIA now covers multi-asset research and local AI analysis, not only Bitcoin. The acronym BIA is retained. Alternative positioning phrases considered: "Autonomous Investment Intelligence" and "Local-first Investment Intelligence". The first is a good descriptor, but "Beyond Investment Algorithms" is more memorable and signals the project's core stance: deterministic evidence first, algorithms second.
+BIA Engine is the product name. The BIA acronym is not forced into an expansion. The public positioning is a serious modern fintech product: obsidian and graphite surfaces, refined electric blue and violet accents, crisp sans-serif typography, tabular numbers and restrained, purposeful data visualization.
 
 ## Voice
 
-- Calm, specific, evidence-first.
-- Plain factual sentences. No em-dashes in public prose. No hype words.
+- Calm, specific and evidence-first. Plain factual sentences without hype.
 - State status explicitly: implemented, tested, experimental or planned.
-- Never claim profit, alpha or production readiness without evidence and approval.
-- English is the default international language. Hungarian is a complete alternative, not a smaller mirror.
+- Never claim profit, proven alpha or production readiness without evidence.
+- English is the international default. Hungarian is a complete alternative.
 - Machine-readable identifiers, numbers and enums stay language-neutral.
 
 ## Logo system
 
 Files in `assets/brand/`:
 
-- `logo/bia-mark.svg`: primary mark on ink rounded square.
-- `logo/bia-mark-inverse.svg`: inverse mark for light or photographic backgrounds.
-- `logo/bia-logo-light.svg`: horizontal lockup for light backgrounds.
-- `logo/bia-logo-dark.svg`: horizontal lockup for dark backgrounds.
-- `logo/bia-wordmark.svg`: text lockup only.
-- `logo/favicon.svg`: favicon mark.
+- `logo/bia-mark.svg`: primary geometric mark on a dark rounded square.
+- `logo/bia-mark-inverse.svg`: standalone mark for alternate containers.
+- `logo/bia-logo-dark.svg`: horizontal lockup for dark surfaces.
+- `logo/bia-logo-light.svg`: horizontal lockup for light surfaces.
+- `logo/bia-wordmark.svg`: wordmark only.
+- `logo/favicon.svg`: favicon mark (also inlined as a data URI in the dashboard).
 
-The mark is a geometric "B" built from a vertical allocation rail and three horizontal bands. The top band is brass, the others paper, echoing layered portfolio weights rather than a price chart.
+The mark is an original geometric "B" core (a vertical rail with two stacked allocation chambers) paired with an electric-blue forward chevron. Together it reads as a portfolio engine in motion.
 
 Usage rules:
 
-- Minimum mark size: 24 px digital, 8 mm print.
+- Minimum mark size: 24 px digital.
 - Keep clear space around the mark equal to at least half the mark width.
-- Use the light lockup on paper or white, the dark lockup on ink or dark photography.
-- Do not rotate, stretch, recolor outside the palette, add gradients, add shadows or place the mark on busy imagery without a solid backing.
-- Do not add taglines inside the mark.
+- Use the dark lockup on obsidian/graphite surfaces and the light lockup on white surfaces.
+- Do not stretch, rotate, add extra gradients, add drop shadows or place the mark on busy imagery without a solid backing.
+- Keep the composite "BIA Engine" wordmark and mark together in public presentation.
 
 ## Color palette
 
-| Token | Hex | Role | Notes |
-|---|---|---|---|
-| Ink | `#0F1B2D` | Primary dark, headings, dark backgrounds | High contrast with paper |
-| Paper | `#F5F2EC` | Page background, light text on ink | Warm neutral, easy on the eye |
-| White | `#FFFFFF` | Cards and tables | |
-| Panel | `#F1EEE7` | Secondary surfaces, notes | |
-| Petrol | `#0B4F6C` | Primary accent, links, focus ring | Accessible on light surfaces |
-| Brass | `#B5851B` | Decorative rules, highlights, brand accent | Large text and graphics only on dark |
-| Teal | `#0C6B58` | Positive numbers, success states | Always paired with sign or label |
-| Rust | `#B23A2B` | Negative numbers, risk warnings | Always paired with sign or label |
-| Slate | `#55636E` | Muted text | Meets contrast on paper and white |
-| Line | `#DDD8CE` | Borders and dividers | |
-| Warning background | `#FBF4E2` | Notice banners | Border `#D9B25F`, text `#5C4500` |
+| Token | Hex | Role |
+|---|---|---|
+| Obsidian | `#06080D` | Page background |
+| Graphite | `#0D131F` | Cards, surfaces |
+| Panel | `#111A29` | Secondary surfaces, table headers |
+| Line | `#1C2839` | Borders and dividers |
+| Ink | `#F1F5FB` | Headings and primary values |
+| Text | `#DCE5F2` | Body text |
+| Muted | `#9AA8BD` | Secondary labels and metadata |
+| Electric blue | `#5C9DFF` | Primary accent, links, active navigation |
+| Violet | `#A78BFA` | Secondary accent, AI layer |
+| Emerald | `#34D399` | Positive values and healthy states |
+| Rose | `#FF7A8A` | Negative values and failures |
+| Amber | `#F5D77A` | Warnings and demo labeling |
 
-Color never carries meaning alone: positive and negative values include a plus or minus sign; statuses use text labels and icons.
+Color never carries meaning alone: positive and negative values include signs; statuses use text labels. Contrast targets: 4.5:1 for body text, 3:1 for large text and UI boundaries.
 
 ## Typography
 
-The system is self-contained and uses no web fonts:
+Self-contained system stacks (no external web fonts):
 
-- Display and headings: `"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif`. Gives a research-journal tone.
-- Body and UI: `system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`.
+- Display and headings: `"Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif`.
+- Body and UI: `"Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif`.
 - Identifiers and code: `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`.
 
-Numbers use tabular numerals. Body text is at least 14 px in tables and 15 px in prose. Mobile headings stay at or above 20 px. Avoid all-caps for sentences; small tracked uppercase is limited to labels and navigation chips.
+Hero headings use tight tracking and weight 750-800. Numeric values use tabular numerals. Body text is at least 13 px in dense tables and 14-15 px in prose; labels use small tracked uppercase only for navigation groups, table headers and status chips.
 
 ## Layout and components
 
-- Maximum content width 1440 px; generous vertical rhythm between sections.
-- Sections use a serif heading and a thin top hairline, matching a printed report.
-- Tables sit in rounded bordered scroll containers; headers are muted, uppercase, small tracked labels. The first column is left aligned; numeric columns are right aligned.
-- Cards have a single subtle border and small radius (8 to 10 px). No heavy shadows, no glassmorphism, no gradient text.
-- Chips and badges are pill shaped and never rely on color alone.
-- Focus ring: 2 px solid petrol with 2 px offset. Touch targets are at least 44 px where interactive.
-- Motion is minimal; `prefers-reduced-motion` disables transitions.
+- Product/dashboard uses an app shell: sticky top bar, grouped left navigation on desktop and horizontal navigation on mobile, max content width 1560 px.
+- Cards have 12-14 px radius, a single subtle border and restrained shadows. No heavy gradients, no glassmorphic panels, no neon glow.
+- The public landing page has a strong hero, live product preview, concise feature cards, local-AI flow, architecture diagram, research evidence and a demo call to action.
+- Tables sit in rounded bordered scroll containers; headers are muted uppercase small labels; numeric columns are right aligned; hover is subtle.
+- Chips and badges are compact rectangles or pills and never rely on color alone.
+- Focus ring: 2 px solid electric blue with 2 px offset. Interactive targets are at least 44 px on touch layouts.
+- Motion is minimal: short 150 ms hover/focus transitions; `prefers-reduced-motion` disables transitions.
 
 ## Dashboard identity
 
-The dashboard implements the tokens in `assets/brand/design-tokens.css` directly through CSS variables. It is a light research surface by design; banners, social previews and logos have dark variants for dark contexts. The architecture diagram uses the same palette with petrol for deterministic flow and brass for the untrusted AI boundary.
+The dashboard implements the tokens in `assets/brand/design-tokens.css` through CSS variables. It is dark-first by design. The public demo is labeled **DEMO** in the top bar and banner; the production dashboard has no DEMO badge. The architecture diagram uses electric blue for deterministic flow, violet for the local AI layer and amber for the untrusted-to-validated boundary.
 
 ## Imagery
 
-- Use real screenshots of the built demo, always labelled as synthetic demonstration data.
+- Use real screenshots of the built demo, labeled as synthetic demonstration data.
 - Prefer inline SVG and vector assets. Keep files lightweight.
-- Do not use stock photos, generic AI imagery, glowing brains, robot mascots, fake charts or fabricated metrics.
-- Decorative allocation bands are abstract shapes, not performance charts.
+- Do not use stock photos, generic AI imagery, robot mascots or fabricated metrics.
+- Decorative chart lines in brand assets are abstract interface illustrations, not performance data.
 
-## Assets inventory
+## Asset inventory
 
 | Asset | File | Size |
 |---|---|---|
@@ -97,6 +97,6 @@ The dashboard implements the tokens in `assets/brand/design-tokens.css` directly
 | GitHub hero banner (light) | `banners/github-hero-light.svg`, `.png` | 1600 x 420 |
 | Social preview (dark) | `social/social-preview.svg`, `.png` | 1280 x 640 |
 | Social preview (light) | `social/social-preview-light.svg`, `.png` | 1280 x 640 |
-| Architecture diagram | `diagram/architecture.svg` | 1400 x 790 |
+| Architecture diagram | `diagram/architecture.svg` | 1400 x 820 |
 | Design tokens | `design-tokens.json`, `design-tokens.css` | |
 | Screenshots | `screenshots/*.png` | 1440, 768 and 375 px captures |

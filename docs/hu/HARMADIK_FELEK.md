@@ -2,7 +2,7 @@
 
 [English](../THIRD_PARTY_NOTICES.md) | [Magyar](HARMADIK_FELEK.md)
 
-A BIA-ba nem másoltunk harmadik féltől származó forráskódot. Külső repókat csak olvasható referenciaként néztünk át kutatási ötletekhez; az ötleteket önállóan implementáltuk, vagy nem fogadtuk el őket.
+A BIA Engine-be nem másoltunk harmadik féltől származó forráskódot. Külső repókat csak olvasható referenciaként néztünk át kutatási ötletekhez; az ötleteket önállóan implementáltuk, vagy nem fogadtuk el őket.
 
 ## Átnézett külső repók
 
@@ -46,4 +46,4 @@ A dokumentáció említi az Ollama-t és helyi modellcsaládokat, például Qwen
 
 ## Betűtípusok és eszközök
 
-Minden vizuális eszköz a BIA számára készült SVG-ben vagy a felépített demóról készült képernyőkép. Az irányítópult rendszerbetűkészleteket használ, és nem tölt be külső betűtípust vagy szkriptet.
+Minden vizuális eszköz a BIA Engine számára készült SVG-ben vagy a felépített demóról készült képernyőkép. Az irányítópult rendszerbetűkészleteket használ, és nem tölt be külső betűtípust vagy szkriptet.

@@ -6,7 +6,7 @@ Ez a repó minden nyilvános technikai, pénzügyi vagy teljesítményállítás
 
 | # | Nyilvános állítás | Bizonyíték | Forrás | Státusz | Korlát |
 |---|---|---|---|---|---|
-| 1 | A BIA-nak nincs brókerintegrációja és megbízás-útvonala | Zárt motor kódellenőrzése; irányítópult szöveg; átvételi jegyzőkönyv | Zárt `docs/BIA_V9_FINAL_ACCEPTANCE.md`, rendszerunitok | Zárt repóban ellenőrizve | Zárt kód nem nyilvános |
+| 1 | A BIA Engine-nak nincs brókerintegrációja és megbízás-útvonala | Zárt motor kódellenőrzése; irányítópult szöveg; átvételi jegyzőkönyv | Zárt `docs/BIA_V9_FINAL_ACCEPTANCE.md`, rendszerunitok | Zárt repóban ellenőrizve | Zárt kód nem nyilvános |
 | 2 | Csak papír-kereskedés; a portfóliók virtuálisak | Papírállapot és UI szalagcím | Zárt `v9/paper.py`, tesztek | Ellenőrizve | Az előretekintő történet napokban mérhető |
 | 3 | Jel a `t` záráskor, végrehajtás `t+lag`-on, hozam `t+lag+1`-től; csak hosszú, bruttó <= 1; 8% sáv | Motortesztek: jövőbe-látás, rejtett tőkeáttétel, költségmonotonitás | Zárt tesztek; `docs/DECISIONS.md` | Zárt repóban ellenőrizve | Tesztek nem nyilvánosak |
 | 4 | 21 484 rögzített kísérlet, 15 912 érvényes; a rács 7,9%-a veri a 60/40-et mindkét ablakban | Összesítő statisztika a kutatási naplóból | Zárt `reports/research_summary.json` | Ellenőrizve az a22a22a pillanatképben | Stratégiai definíciók zártak |
@@ -31,6 +31,8 @@ Ez a repó minden nyilvános technikai, pénzügyi vagy teljesítményállítás
 
 | 23 | A nyilvános showcase réteg MIT licencű; a zárt mag zárt marad | Tulajdonosi megerősítés 2026-12-19; `LICENSE`, `LICENSING.md` | Ez a repó | Ellenőrizve | Nem jogi tanács; védjegy-tisztázás nem történt |
 | 24 | Nincs rendszeres fizetős AI-következtetési díj: helyi Ollama-modellek a tulajdonos PC-jén | A zárt folyamat csak helyi Ollamát használ | Zárt repó | Zárt repóban ellenőrizve | A meglévő PC hardver- és áramköltsége marad |
+
+| 25 | BIA Engine brand identitás, sötét-első terminál-irányítópult, nyilvános termék-landoló oldal és kétnyelvű demó | Design tokenek/eszközök, böngészős és akadálymentességi auditok: landoló 6 ellenőrzés 0 jelölt, axe-core 0, kontraszt 0; demó 10 ellenőrzés 0 jelölt, axe-core 0, kontraszt 0 | `site/index.html`, `v9/dashboard.py`, `v9/i18n.py`, `assets/brand/` | Helyben és az élő GitHub Pages-en Edge/Playwrighttal ellenőrizve | A képernyőképek szintetikus demóadatot használnak; harmadik fél identitása vagy eszköze nem lett másolva |
 
 ## Státuszszótár
 

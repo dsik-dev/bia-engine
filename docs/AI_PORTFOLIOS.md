@@ -2,7 +2,7 @@
 
 [English](AI_PORTFOLIOS.md) | [Magyar](hu/AI_PORTFOLIOK.md)
 
-BIA runs three local LLM models as independent paper portfolio managers, plus an equal-weight committee portfolio built only from their validated decisions. The feature is experimental, paper-only and has no performance claim.
+BIA Engine runs three local LLM models as independent paper portfolio managers, plus an equal-weight committee portfolio built only from their validated decisions. The feature is experimental, paper-only and has no performance claim.
 
 ## Portfolios
 

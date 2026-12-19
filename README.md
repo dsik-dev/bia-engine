@@ -1,14 +1,14 @@
-![BIA – Beyond Investment Algorithms](assets/brand/banners/github-hero.svg)
+![BIA Engine – Research. Execute. Evolve.](assets/brand/banners/github-hero.svg)
 
 **English** | [Magyar](README.hu.md)
 
-**Live demo:** [https://dsik-dev.github.io/bia-engine/](https://dsik-dev.github.io/bia-engine/) (offline static synthetic demo, EN/HU) · **Repository:** [https://github.com/dsik-dev/bia-engine](https://github.com/dsik-dev/bia-engine)
+**Live demo:** [product landing](https://dsik-dev.github.io/bia-engine/) · [interactive dashboard demo](https://dsik-dev.github.io/bia-engine/demo/index.html) (offline-capable synthetic demo, EN/HU) · **Repository:** [https://github.com/dsik-dev/bia-engine](https://github.com/dsik-dev/bia-engine)
 
-BIA is a deterministic, paper-only multi-asset investment research engine with a bilingual static dashboard and an optional local LLM analyst whose output must pass a deterministic risk gate. It is built for a HUF-based retail investor who wants transparent evidence rather than trading signals.
+BIA Engine is a local-first quantitative research and autonomous paper-trading platform: a deterministic, paper-only multi-asset research engine with a bilingual dark terminal-style dashboard and an optional local LLM analyst whose output must pass a deterministic risk gate. It is built for a HUF-based retail investor who wants transparent evidence rather than trading signals.
 
-BIA is a research and education project. It has no broker integration, no order path and no real-money execution. Nothing here is investment advice.
+BIA Engine is a research and education project. It has no broker integration, no order path and no real-money execution. Nothing here is investment advice.
 
-## What BIA does
+## What BIA Engine does
 
 - Runs long-only, unlevered paper portfolios on a HUF base with explicit FX and trading-cost assumptions.
 - Keeps every research experiment in an append-only ledger, including failed runs and invalidated grids.
@@ -56,7 +56,7 @@ The public page is a synthetic demonstration. It is not the private production d
 
 Nothing in the public demonstration should be read as a forward track record.
 
-## Why BIA is different
+## Why BIA Engine is different
 
 - **Deterministic accounting stays separate from AI.** The engine computes prices, returns, costs, drawdowns and allocations in Python. The LLM only writes an advisory decision JSON, which is rejected unless it passes the deterministic gate.
 - **Local-first AI with measured trade-offs.** The language architecture was chosen from a recorded benchmark of qwen3:8b, qwen3.5:9b and gpt-oss:20b on the same snapshots. English internal prompts were faster and more reliable; Hungarian is rendered by a separate translation pass with numeric-integrity checks.
@@ -67,7 +67,7 @@ Nothing in the public demonstration should be read as a forward track record.
 
 ## Architecture
 
-![BIA architecture](assets/brand/diagram/architecture.svg)
+![BIA Engine architecture](assets/brand/diagram/architecture.svg)
 
 The deterministic engine reads market and macro data (Yahoo Finance adjusted close, FRED series with a US Treasury fallback for missing Treasury yields, SEC 10-K facts for the watchlist), applies explicit cost assumptions and writes JSON artefacts plus append-only paper state. The dashboard renders those artefacts without network access.
 
@@ -171,6 +171,7 @@ Planned work is listed in [`ROADMAP.md`](ROADMAP.md). It is not implemented yet 
 
 ```
 README.md / README.hu.md     project overview in English and Hungarian
+site/                        public product landing page (bilingual, deployed with the demo)
 docs/                        architecture, local AI, AI paper portfolios, research methodology, FAQ, brand, license
 demo/                        built offline demonstration (synthetic data) and its source data
 assets/brand/                logo, hero banner, social preview, design tokens, architecture diagram
@@ -216,8 +217,8 @@ The public showcase layer in this repository is licensed under the **MIT License
 
 ## Attribution and acknowledgments
 
-No third-party source code was copied into BIA. Two MIT-licensed repositories were inspected as read-only references for research ideas (`Carm1ne6/quant-strategies`, `Jakeschincariol/day-trader-skill`); attribution and the full list of referenced research papers are in [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md). Data sources mentioned by the private engine are Yahoo Finance, FRED, the US Treasury and SEC EDGAR. Local inference uses Ollama with Qwen and gpt-oss model families; no affiliation or endorsement is implied.
+No third-party source code was copied into BIA Engine. Two MIT-licensed repositories were inspected as read-only references for research ideas (`Carm1ne6/quant-strategies`, `Jakeschincariol/day-trader-skill`); attribution and the full list of referenced research papers are in [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md). Data sources mentioned by the private engine are Yahoo Finance, FRED, the US Treasury and SEC EDGAR. Local inference uses Ollama with Qwen and gpt-oss model families; no affiliation or endorsement is implied.
 
 ## Disclaimer
 
-BIA is an independent research and educational project, not a regulated investment service, not a broker, and not a profitable trading system. Paper results and historical simulations do not predict future returns. Every number in the public demo is synthetic. Nothing in this repository is investment, tax or legal advice.
+BIA Engine is an independent research and educational project, not a regulated investment service, not a broker, and not a profitable trading system. Paper results and historical simulations do not predict future returns. Every number in the public demo is synthetic. Nothing in this repository is investment, tax or legal advice.

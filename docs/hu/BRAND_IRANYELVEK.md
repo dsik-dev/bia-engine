@@ -2,89 +2,101 @@
 
 [English](../BRAND_GUIDELINES.md) | [Magyar](BRAND_IRANYELVEK.md)
 
-## Pozicionálás
+## Termékidentitás
 
-**BIA: Beyond Investment Algorithms.**
+A **BIA Engine** helyi elsőbbségű kvantitatív kutatási és autonóm papír-kereskedési platform.
 
-A BIA prémium kvantitatív kutatási platform óvatos, bizonyíték-központú befektetőnek. Nem kripto marketingoldal, nem jelzőszolgáltatás és nem AI-hype termék. A vizuális rendszer olyan kutatási folyóirat érzetét adja szoftverben: nyugodt papír, sötét tinta, pontos vonalak, visszafogott sárgaréz akcentusok és táblázatos számok.
+Szlogen: **Kutatás. Végrehajtás. Fejlődés.**
 
-Az eredeti "Bitcoin Investment Assistant" név kikerült a nyilvános használatból, mert a BIA ma többeszközös kutatást és helyi AI-elemzést fed le, nem csak bitcoint. A BIA betűszó megmarad. Mérlegelt alternatívák: "Autonomous Investment Intelligence" és "Local-first Investment Intelligence". Az első jó leírás, de a "Beyond Investment Algorithms" emlékezetesebb, és a projekt alapállását fejezi ki: először determinisztikus bizonyíték, aztán algoritmus.
+A termék neve BIA Engine. A BIA betűszót nem erőltetjük feloldásba. A nyilvános pozicionálás komoly, modern fintech termék: obszidián és grafit felületek, visszafogott elektromos kék és ibolya akcentusok, tiszta sans-serif tipográfia, táblázatos számok és visszafogott, célirányos adatvizualizáció.
 
 ## Hangnem
 
-- Nyugodt, konkrét, bizonyíték-központú.
-- Egyszerű tényállítások. Nincs em-dash a nyilvános szövegben. Nincs hype szókincs.
-- Az állapotot mindig nevesítsd: implementált, tesztelt, kísérleti vagy tervezett.
-- Nyereséget, alfát vagy termelési készültséget bizonyíték és jóváhagyás nélkül ne állíts.
-- Az angol az alapértelmezett nemzetközi nyelv. A magyar teljes értékű alternatíva, nem kisebb tükör.
-- A gépi azonosítók, számok és enumok nyelvfüggetlenek maradnak.
+- Nyugodt, konkrét, bizonyíték-központú. Tömör, tényszerű mondatok, hype nélkül.
+- Az állapotot mindig mondjuk ki: implementált, tesztelt, kísérleti vagy tervezett.
+- Sosem állítunk nyereséget, bizonyított alfát vagy termelési készültséget bizonyíték nélkül.
+- Az angol a nemzetközi alapértelmezés; a magyar teljes értékű alternatíva.
+- A gépi azonosítók, számok és enumok nyelv-semlegesek maradnak.
 
 ## Logórendszer
 
-Fájlok az `assets/brand/` alatt:
+Fájlok az `assets/brand/` mappában:
 
-- `logo/bia-mark.svg`: elsődleges jel sötét tinta négyzeten.
-- `logo/bia-mark-inverse.svg`: fordított jel világos háttérhez.
-- `logo/bia-logo-light.svg`: vízszintes összeállítás világos háttérre.
-- `logo/bia-logo-dark.svg`: vízszintes összeállítás sötét háttérre.
-- `logo/bia-wordmark.svg`: csak szöveges összeállítás.
-- `logo/favicon.svg`: favicon jel.
+- `logo/bia-mark.svg`: elsődleges geometriai jel sötét lekerekített négyzeten.
+- `logo/bia-mark-inverse.svg`: önálló jel alternatív konténerhez.
+- `logo/bia-logo-dark.svg`: vízszintes lockup sötét felülethez.
+- `logo/bia-logo-light.svg`: vízszintes lockup világos felülethez.
+- `logo/bia-wordmark.svg`: csak szöveges szóvédjegy.
+- `logo/favicon.svg`: favicon jel (az irányítópult adat-URI-ként is inline beágyazza).
 
-A jel geometrikus "B" függőleges allokációs sínből és három vízszintes sávból. A felső sáv sárgaréz, a többi papír, rétegzett portfóliósúlyokat idézve, nem árfolyamgrafikont.
+A jel eredeti geometriai „B” mag (függőleges sín és két egymásra rakott allokációs kamra) elektromos kék előre mutató chevronnal. Együtt mozgásban lévő portfólió-motorként olvasható.
 
-Használat:
+Használati szabályok:
 
-- Minimális jelméret: 24 px digitálisan, 8 mm nyomtatásban.
-- A jel körüli szabad terület legalább a jelszélesség fele.
-- Világos összeállítás papíron vagy fehéren, sötét összeállítás tintán vagy sötét fotón.
-- Ne forgasd, nyújtsd, színezd át a palettán kívül, ne adj hozzá gradienst, árnyékot, és zsúfolt képre háttér nélkül ne tedd.
-- Ne tegyél szlogent a jelbe.
+- Minimális jelméret: 24 px digitálisan.
+- A jel körül legalább a jelszélesség fele legyen a szabad tér.
+- Sötét lockup obszidián/grafit felületre, világos lockup fehér felületre.
+- Ne nyújtsd, ne forgasd, ne adj hozzá extra gradienseket, árnyékot vagy zsúfolt háttérképet.
+- A nyilvános megjelenésben a „BIA Engine” szóvédjegy és a jel együtt szerepeljen.
 
 ## Színpaletta
 
 | Token | Hex | Szerep |
 |---|---|---|
-| Ink | `#0F1B2D` | Elsődleges sötét, címsorok, sötét háttér |
-| Paper | `#F5F2EC` | Oldalháttér, világos szöveg tintán |
-| White | `#FFFFFF` | Kártyák, táblázatok |
-| Panel | `#F1EEE7` | Másodlagos felületek, jegyzetek |
-| Petrol | `#0B4F6C` | Elsődleges akcentus, linkek, fókuszgyűrű |
-| Brass | `#B5851B` | Dekoratív vonalak, kiemelés, brand akcentus |
-| Teal | `#0C6B58` | Pozitív számok, sikerállapot |
-| Rust | `#B23A2B` | Negatív számok, kockázati figyelmeztetés |
-| Slate | `#55636E` | Halvány szöveg |
-| Line | `#DDD8CE` | Keretek, elválasztók |
-| Figyelmeztető háttér | `#FBF4E2` | Értesítő sávok (keret `#D9B25F`, szöveg `#5C4500`) |
+| Obszidián | `#06080D` | Oldalháttér |
+| Grafit | `#0D131F` | Kártyák, felületek |
+| Panel | `#111A29` | Másodlagos felületek, táblázatfejlécek |
+| Vonal | `#1C2839` | Keretek és elválasztók |
+| Tinta | `#F1F5FB` | Címek és elsődleges értékek |
+| Szöveg | `#DCE5F2` | Törzsszöveg |
+| Halvány | `#9AA8BD` | Másodlagos címkék és metaadatok |
+| Elektromos kék | `#5C9DFF` | Elsődleges akcentus, linkek, aktív navigáció |
+| Ibolya | `#A78BFA` | Másodlagos akcentus, AI-réteg |
+| Smaragd | `#34D399` | Pozitív értékek, egészséges állapot |
+| Rózsa | `#FF7A8A` | Negatív értékek, hibák |
+| Borostyán | `#F5D77A` | Figyelmeztetések és demó jelölés |
 
-A szín sosem hordoz egyedül jelentést: a pozitív és negatív érték plusz- vagy mínuszjelet is kap, az állapotok szöveges címkét és ikont.
+A szín sosem hordoz egyedül jelentést: a pozitív/negatív értékek előjelesek, az állapotok szöveges címkét kapnak. Kontrasztcél: 4,5:1 törzsszövegre, 3:1 nagy szövegre és UI-határokra.
 
 ## Tipográfia
 
-A rendszer önálló, webes betűtípus nélkül:
+Önálló rendszerstackek, külső webfont nélkül:
 
-- Címsorok: `"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif`.
-- Szöveg és UI: `system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`.
+- Címek: `"Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif`.
+- Szöveg és UI: `"Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif`.
 - Azonosítók és kód: `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`.
 
-A számok táblázatos számjegyeket használnak. A táblázat szövege legalább 14 px, a folyószöveg 15 px. Mobilon a címsorok legalább 20 px-esek. Mondatot ne írj csupa nagybetűvel; kis, ritkított nagybetű csak címkékben és navigációs chipekben.
+A hero címek szoros betűközt és 750-800 súlyt használnak. A számok táblázatos számjegyek. A törzsszöveg sűrű táblázatokban legalább 13 px, prózában 14-15 px; kis nagybetűs, ritkított címkék csak navigációs csoportokhoz, táblázatfejlécekhez és állapotchipekhez.
 
 ## Elrendezés és komponensek
 
-- Maximális tartalomszélesség 1440 px; bőkezű függőleges ritmus a szakaszok között.
-- A szakaszok serif címsort és vékony felső hajszálvonalat használnak, nyomtatott riport mintájára.
-- A táblázatok lekerekített, keretezett görgető konténerben vannak. A fejléc halvány, kis, ritkított nagybetűs. Az első oszlop balra, a számoszlopok jobbra igazítottak.
-- A kártyáknak egyetlen Finom keretük és 8-10 px sugaruk van. Nincs nagy árnyék, üveghatás és gradiens szöveg.
-- A chipek és jelvények pirula alakúak, és nem támaszkodnak csak színre.
-- Fókuszgyűrű: 2 px petrol, 2 px eltolással. Az interaktív célok legalább 44 px-esek.
-- A mozgás minimális; a `prefers-reduced-motion` kikapcsolja az átmeneteket.
+- A termék/irányítópult app shellt használ: ragadós felső sáv, csoportosított bal navigáció asztali nézetben és vízszintes navigáció mobilon, legfeljebb 1560 px tartalmi szélesség.
+- A kártyák 12-14 px lekerekítésűek, egyetlen finom kerettel és visszafogott árnyékkal. Nincs nehéz gradiens, üveghatás vagy neon izzás.
+- A nyilvános landoló oldalon erős hero, termék-előnézet, tömör funkciókártyák, helyi AI folyamat, architektúra-diagram, kutatási bizonyítékok és demó CTA található.
+- A táblázatok lekerekített, keretezett görgető konténerben vannak; a fejlécek halvány kis nagybetűs címkék; a számoszlopok jobbra igazítottak; a hover finom.
+- A chipek és badge-ek tömör téglalapok vagy pirulák, és sosem támaszkodnak egyedül színre.
+- Fókuszgyűrű: 2 px elektromos kék, 2 px eltolással. Az interaktív célok érintésen legalább 44 px-esek.
+- A mozgás minimális: rövid, 150 ms hover/fókusz átmenetek; a `prefers-reduced-motion` kikapcsolja az átmeneteket.
 
 ## Irányítópult identitás
 
-Az irányítópult a tokeneket CSS-változókként közvetlenül megvalósítja. Világos kutatási felület; a bannereknek, közösségi előnézeteknek és logóknak van sötét változatuk sötét kontextushoz. Az architektúra-ábra ugyanazt a palettát használja: petrol a determinisztikus folyamnak, sárgaréz a nem megbízható AI-határnak.
+Az irányítópult az `assets/brand/design-tokens.css` tokeneket CSS-változókon keresztül valósítja meg. Sötét-első kialakítás. A nyilvános demó a felső sávban és a szalagcímen **DEMÓ** jelölést visel; a termelési irányítópulton nincs DEMÓ badge. Az architektúra-diagram elektromos kéket használ a determinisztikus folyamra, ibolyát a helyi AI-rétegre és borostyánt a nem megbízható és validált közötti határra.
 
-## Képek
+## Képi elemek
 
-- Valós képernyőképek a felépített demóról, mindig szintetikus demóadatként jelölve.
-- Inline SVG és vektoros eszközök előnyben. Könnyű fájlok.
-- Nincs stock fotó, általános AI-kép, izzó agy, robot kabala, hamis grafikon vagy kitalált metrika.
-- A dekoratív allokációs sávok absztrakt formák, nem teljesítménygrafikonok.
+- Valódi képernyőképek a felépített demóról, szintetikus demóadatként jelölve.
+- Inline SVG és vektoros eszközök előnyben, könnyű fájlméretek.
+- Nincs stock fotó, generikus AI-kép, robotmaszkott vagy kitalált metrika.
+- A brand eszközök dekoratív diagramvonalai absztrakt felületi illusztrációk, nem teljesítményadatok.
+
+## Eszközkészlet
+
+| Eszköz | Fájl | Méret |
+|---|---|---|
+| GitHub hero banner (sötét) | `banners/github-hero.svg`, `.png` | 1600 x 420 |
+| GitHub hero banner (világos) | `banners/github-hero-light.svg`, `.png` | 1600 x 420 |
+| Közösségi előnézet (sötét) | `social/social-preview.svg`, `.png` | 1280 x 640 |
+| Közösségi előnézet (világos) | `social/social-preview-light.svg`, `.png` | 1280 x 640 |
+| Architektúra-diagram | `diagram/architecture.svg` | 1400 x 820 |
+| Design tokenek | `design-tokens.json`, `design-tokens.css` | |
+| Képernyőképek | `screenshots/*.png` | 1440, 768 és 375 px |

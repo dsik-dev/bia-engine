@@ -10,7 +10,7 @@ A zárt mag **nem** része ennek a repónak, és zárt marad, minden jog fenntar
 
 A tulajdonos 2026-12-19-én megerősítette, hogy a nyilvános showcase tartalma saját szerzői munka, hogy munkaviszonyból vagy szerződésből eredő szellemi tulajdoni kötelezettség nem akadályozza a közzétételt, hogy a nyilvános bemutató rétegre az MIT licenc vonatkozik, és hogy a nyilvános szerzői jogtulajdonos és szerzői név: `BIA Maintainer`.
 
-Harmadik féltől származó forráskódot nem másoltunk a BIA-ba. Lásd [HARMADIK_FELEK.md](HARMADIK_FELEK.md). Az MIT licenc csak az ebben a repóban található fájlokra ad jogokat; harmadik féltől származó modellsúlyokra, piaci adatokra, nevekre vagy védjegyekre nem.
+Harmadik féltől származó forráskódot nem másoltunk a BIA Engine-be. Lásd [HARMADIK_FELEK.md](HARMADIK_FELEK.md). Az MIT licenc csak az ebben a repóban található fájlokra ad jogokat; harmadik féltől származó modellsúlyokra, piaci adatokra, nevekre vagy védjegyekre nem.
 
 ## Open-core modell
 
@@ -22,8 +22,8 @@ Harmadik féltől származó forráskódot nem másoltunk a BIA-ba. Lásd [HARMA
 
 1. **Harmadik felek licencjei.** Két MIT licencű külső repót csak olvashatóan néztünk át. Kódot nem másoltunk. Ha kód mégis átkerülne, az MIT szerzői jogi közleményeket és a WorldQuant képlet szöveg kivételét tiszteletben kell tartani.
 2. **Adatlicencek és feltételek.** A Yahoo Finance, FRED, US Treasury és SEC EDGAR adatnak saját felhasználási feltételei vannak. A nyilvános demó csak szintetikus adatot használ. Ne terjeszd a gyorsítótárazott harmadik féltől származó piaci adatot ezek ellenőrzése nélkül.
-3. **Modelllicencek.** Az Ollama modellcsaládok (Qwen, gpt-oss, Llama) saját licencekkel rendelkeznek. A BIA dokumentáció nem terjeszt modellsúlyokat.
-4. **Védjegyek.** A „BIA” zsúfolt betűszó a pénzügyben és a szoftverben. Ez a bemutató az összetett jelvényt és a szlogent használja, és nem állít kizárólagos jogot a „BIA” betűkre önmagukban. Kereskedelmi használat vagy bejelentés előtt ellenőrizd a védjegyeket a releváns piacokon. Ez a dokumentum nem jogi tanács.
+3. **Modelllicencek.** Az Ollama modellcsaládok (Qwen, gpt-oss, Llama) saját licencekkel rendelkeznek. A BIA Engine dokumentáció nem terjeszt modellsúlyokat.
+4. **Védjegyek.** A „BIA Engine” zsúfolt betűszó a pénzügyben és a szoftverben. Ez a bemutató az összetett jelvényt és a szlogent használja, és nem állít kizárólagos jogot a „BIA Engine” betűkre önmagukban. Kereskedelmi használat vagy bejelentés előtt ellenőrizd a védjegyeket a releváns piacokon. Ez a dokumentum nem jogi tanács.
 
 Ez a dokumentum nem jogi tanács.
 

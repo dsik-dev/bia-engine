@@ -2,7 +2,7 @@
 
 [English](INSTALLATION_AND_DEMO.md) | [Magyar](hu/TELEPITES_ES_DEMO.md)
 
-The public repository ships a deterministic synthetic demonstration. It needs no network, no API keys and no third-party Python packages.
+The public repository ships a dark-first product landing page (`site/index.html`) and a deterministic synthetic dashboard demonstration. It needs no network, no API keys and no third-party Python packages. The GitHub Pages workflow assembles `site/index.html` as the root page, `demo/` as `/demo/`, and `assets/` for screenshots, logos, diagrams and brand assets.
 
 ## Requirements
 
@@ -39,7 +39,8 @@ The public tests cover:
 - single-language and bilingual rendering, anchor parity, pane visibility and selector logic markers;
 - escaping of untrusted report text in both languages;
 - AI section showing canonical English in English and verified Hungarian translation in Hungarian;
-- deterministic demo build with 16 portfolios (including the AI portfolios section) and absence of private paths, hostnames or credentials.
+- deterministic demo build with 16 portfolios (including the AI portfolios section) and absence of private paths, hostnames or credentials;
+- the bilingual public landing page, its demo link, synthetic-data labeling and absence of external scripts, styles or images.
 
 In the private repository a larger suite covers the deterministic engine, holdout protocol, data fallback, cost assumptions, mailer and AI gate.
 

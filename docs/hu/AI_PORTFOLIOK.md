@@ -2,7 +2,7 @@
 
 [English](../AI_PORTFOLIOS.md) | [Magyar](AI_PORTFOLIOK.md)
 
-A BIA három helyi LLM-modellt futtat önálló papír-portfólió-kezelőként, valamint egy egyenlő súlyú bizottság-portfóliót, amely kizárólag a validált döntéseikből épül. A funkció kísérleti, csak papír-kereskedésre épül, és nem tartalmaz teljesítményállítást.
+A BIA Engine három helyi LLM-modellt futtat önálló papír-portfólió-kezelőként, valamint egy egyenlő súlyú bizottság-portfóliót, amely kizárólag a validált döntéseikből épül. A funkció kísérleti, csak papír-kereskedésre épül, és nem tartalmaz teljesítményállítást.
 
 ## Portfóliók
 

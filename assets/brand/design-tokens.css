@@ -1,12 +1,10 @@
 :root{
-  --bia-ink:#0F1B2D; --bia-paper:#F5F2EC; --bia-white:#FFFFFF; --bia-petrol:#0B4F6C; --bia-petrol-500:#1D5B79;
-  --bia-brass:#B5851B; --bia-teal:#0C6B58; --bia-rust:#B23A2B; --bia-slate:#55636E; --bia-line:#DDD8CE; --bia-panel:#F1EEE7;
-  --bia-font-display:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
-  --bia-font-sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --bia-bg:#06080D; --bia-surface:#0D131F; --bia-panel:#111A29; --bia-text:#DCE5F2; --bia-heading:#F1F5FB; --bia-muted:#9AA8BD;
+  --bia-border:#1C2839; --bia-border-strong:#2A3B52; --bia-accent:#5C9DFF; --bia-accent-2:#A78BFA; --bia-positive:#34D399; --bia-negative:#FF7A8A;
+  --bia-warning-bg:#1F1808; --bia-warning-border:#5F4A14; --bia-warning-text:#F5D77A;
+  --bia-font-display:"Inter","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --bia-font-sans:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
   --bia-font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --bia-radius-sm:4px; --bia-radius-md:6px; --bia-radius-lg:10px; --bia-radius-pill:999px;
-  --bia-space-1:4px; --bia-space-2:8px; --bia-space-3:12px; --bia-space-4:16px; --bia-space-5:24px; --bia-space-6:32px; --bia-space-7:48px; --bia-space-8:64px;
-  --bia-bg:var(--bia-paper); --bia-surface:var(--bia-white); --bia-text:var(--bia-ink); --bia-muted:var(--bia-slate);
-  --bia-border:var(--bia-line); --bia-accent:var(--bia-petrol); --bia-positive:var(--bia-teal); --bia-negative:var(--bia-rust);
-  --bia-warning-bg:#FBF4E2; --bia-warning-border:#D9B25F; --bia-warning-text:#5C4500;
+  --bia-radius-sm:6px; --bia-radius-md:8px; --bia-radius-lg:12px; --bia-radius-xl:16px; --bia-radius-pill:999px;
+  --bia-space-1:4px; --bia-space-2:8px; --bia-space-3:12px; --bia-space-4:16px; --bia-space-5:20px; --bia-space-6:24px; --bia-space-7:32px; --bia-space-8:48px; --bia-space-9:64px;
 }

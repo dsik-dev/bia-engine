@@ -2,7 +2,7 @@
 
 [English](../INSTALLATION_AND_DEMO.md) | [Magyar](TELEPITES_ES_DEMO.md)
 
-A nyilvános repó determinisztikus, szintetikus demót tartalmaz. Nem igényel hálózatot, API-kulcsot és külső Python-csomagot.
+A nyilvános repó sötét-első termék-landoló oldalt (`site/index.html`) és determinisztikus szintetikus irányítópult-demót tartalmaz. Nem igényel hálózatot, API-kulcsot és külső Python-csomagot. A GitHub Pages workflow a `site/index.html`-t teszi gyökéroldallá, a `demo/` a `/demo/` alá, az `assets/` pedig a képernyőképekhez, logókhoz, diagramhoz és brand eszközökhöz kerül.
 
 ## Követelmények
 
@@ -39,7 +39,8 @@ A nyilvános tesztek lefedik:
 - az egynyelvű és kétnyelvű renderelést, a horgonyok egyezését, a panelek láthatóságát és a választó jeleit;
 - a nem megbízható riportszöveg escape-elését mindkét nyelven;
 - azt, hogy az AI szakasz angolul a kanonikus angolt, magyarul a validált magyar fordítást mutatja;
-- a determinisztikus demóépítést és a zárt útvonalak, hosztnevek és hitelesítő adatok hiányát.
+- a determinisztikus demóépítést és a zárt útvonalak, hosztnevek és hitelesítő adatok hiányát;
+- a kétnyelvű nyilvános landoló oldalt, demólinkjét, szintetikus adat jelölését és külső szkriptek, stílusok vagy képek hiányát.
 
 A zárt repó nagyobb készlete fedi a determinisztikus motort, a holdout-protokollt, az adattartalékot, a költségfeltételezéseket, a levelezőt és az AI-kaput.
 

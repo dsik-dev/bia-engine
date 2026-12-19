@@ -2,7 +2,7 @@
 
 [English](RESEARCH_METHODOLOGY.md) | [Magyar](hu/KUTATASI_MODSZERTAN.md)
 
-BIA exists to test investment ideas honestly on a small HUF retail account. The methodology is designed to make failures visible and to prevent after-the-fact selection from looking like skill.
+BIA Engine exists to test investment ideas honestly on a small HUF retail account. The methodology is designed to make failures visible and to prevent after-the-fact selection from looking like skill.
 
 ## Evaluation protocol
 

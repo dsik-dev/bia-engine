@@ -2,7 +2,7 @@
 
 [English](LOCAL_AI.md) | [Magyar](hu/HELYI_AI.md)
 
-BIA can use a local model through Ollama to produce an advisory, structured review of the deterministic snapshot. The analyst is optional, experimental and strictly separated from the deterministic engine. The Raspberry Pi never calls an LLM during its daily run.
+BIA Engine can use a local model through Ollama to produce an advisory, structured review of the deterministic snapshot. The analyst is optional, experimental and strictly separated from the deterministic engine. The Raspberry Pi never calls an LLM during its daily run.
 
 ## Pipeline
 

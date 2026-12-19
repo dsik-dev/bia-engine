@@ -2,7 +2,7 @@
 
 [English](../ARCHITECTURE.md) | [Magyar](ARCHITEKTURA.md)
 
-A BIA külön rétegekbe választja a determinisztikus számvitelt, a kutatási bizonyítékokat, a megjelenítést és az opcionális AI-tanácsadást, explicit bizalmi határokkal. A nyilvános repó a megjelenítési réteget, a dokumentációt, a brand eszközöket és egy szintetikus demót tartalmaz. A magmotor, a stratégiai definíciók, a kutatási adatgyorsítótárak, a zárt papír-állapot és a telepítési szkriptek a zárt repóban maradnak.
+A BIA Engine külön rétegekbe választja a determinisztikus számvitelt, a kutatási bizonyítékokat, a megjelenítést és az opcionális AI-tanácsadást, explicit bizalmi határokkal. A nyilvános repó a megjelenítési réteget, a dokumentációt, a brand eszközöket és egy szintetikus demót tartalmaz. A magmotor, a stratégiai definíciók, a kutatási adatgyorsítótárak, a zárt papír-állapot és a telepítési szkriptek a zárt repóban maradnak.
 
 ## Rétegek
 
