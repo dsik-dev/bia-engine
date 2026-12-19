@@ -1,0 +1,1 @@
+{"decision_date": "2026-12-18", "executes": "next bar close", "targets": {"BTC-USD": 1.0}, "cash": 0.0, "rule_en": "BTC buy-and-hold benchmark", "rule_hu": "BTC vétel-és-tartás benchmark", "features": {"BTC-USD": {"ret_126d": 0.12, "ret_252d": 0.34, "above_sma200": true, "vol_60d_ann": 0.42}}}

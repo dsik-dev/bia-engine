@@ -1,0 +1,1 @@
+{"decision_date": "2026-12-18", "executes": "next bar close", "targets": {"VWCE.DE": 1.0}, "cash": 0.0, "rule_en": "VWCE buy-and-hold benchmark", "rule_hu": "VWCE vétel-és-tartás benchmark", "features": {"VWCE.DE": {"ret_126d": 0.04, "ret_252d": 0.1, "above_sma200": true, "vol_60d_ann": 0.14}}}

@@ -1,0 +1,201 @@
+{
+ "benchmarks": {
+  "B_60_40": {
+   "diagnostic": {
+    "cagr": 0.095,
+    "sharpe": 0.13
+   },
+   "discovery": {
+    "cagr": 0.085,
+    "sharpe": 0.25
+   },
+   "validation": {
+    "cagr": 0.156,
+    "sharpe": 0.79
+   }
+  },
+  "B_cash": {
+   "diagnostic": {
+    "cagr": 0.087,
+    "sharpe": 0.0
+   },
+   "discovery": {
+    "cagr": 0.056,
+    "sharpe": 0.0
+   },
+   "validation": {
+    "cagr": 0.031,
+    "sharpe": 0.0
+   }
+  },
+  "B_world_eq": {
+   "diagnostic": {
+    "cagr": 0.14,
+    "sharpe": 0.38
+   },
+   "discovery": {
+    "cagr": 0.087,
+    "sharpe": 0.24
+   },
+   "validation": {
+    "cagr": 0.173,
+    "sharpe": 0.71
+   }
+  }
+ },
+ "configs": [
+  {
+   "cost_drag_pa": 0.0154,
+   "diagnostic": {
+    "cagr": 0.066,
+    "sharpe": -0.07
+   },
+   "discovery": {
+    "cagr": 0.061,
+    "sharpe": 0.09
+   },
+   "id": "L01",
+   "label_en": "Century trend (demo)",
+   "label_hu": "Százados trend (demó)",
+   "turnover_pa": 1.49,
+   "validation": {
+    "cagr": 0.07200000000000001,
+    "maxdd": -0.102,
+    "sharpe": 0.48
+   },
+   "verdict": "rejected"
+  },
+  {
+   "cost_drag_pa": 0.0103,
+   "diagnostic": {
+    "cagr": 0.08199999999999999,
+    "sharpe": 0.14
+   },
+   "discovery": {
+    "cagr": 0.069,
+    "sharpe": 0.18
+   },
+   "id": "L02",
+   "label_en": "Trend filter, 10% vol target (demo)",
+   "label_hu": "Trendszűrő, 10% célvol (demó)",
+   "turnover_pa": 0.95,
+   "validation": {
+    "cagr": 0.094,
+    "maxdd": -0.134,
+    "sharpe": 0.61
+   },
+   "verdict": "rejected"
+  },
+  {
+   "cost_drag_pa": 0.006500000000000001,
+   "diagnostic": {
+    "cagr": 0.125,
+    "sharpe": 0.5
+   },
+   "discovery": {
+    "cagr": 0.078,
+    "sharpe": 0.26
+   },
+   "id": "L03",
+   "label_en": "Permanent portfolio + filter (demo)",
+   "label_hu": "Permanent portfólió + szűrő (demó)",
+   "turnover_pa": 1.36,
+   "validation": {
+    "cagr": 0.11199999999999999,
+    "maxdd": -0.10099999999999999,
+    "sharpe": 0.8
+   },
+   "verdict": "weak"
+  },
+  {
+   "cost_drag_pa": 0.0013,
+   "diagnostic": {
+    "cagr": 0.157,
+    "sharpe": 0.43
+   },
+   "discovery": {
+    "cagr": 0.10400000000000001,
+    "sharpe": 0.5
+   },
+   "id": "L04",
+   "label_en": "VRP rule (demo)",
+   "label_hu": "VRP szabály (demó)",
+   "turnover_pa": 0.66,
+   "validation": {
+    "cagr": 0.175,
+    "maxdd": -0.309,
+    "sharpe": 0.68
+   },
+   "verdict": "weak"
+  },
+  {
+   "cost_drag_pa": 0.0127,
+   "diagnostic": {
+    "cagr": 0.061,
+    "sharpe": 0.1
+   },
+   "discovery": {
+    "cagr": 0.071,
+    "sharpe": 0.18
+   },
+   "id": "L05",
+   "label_en": "Equal-weight trend (demo)",
+   "label_hu": "Egyenlő súlyú trend (demó)",
+   "turnover_pa": 1.09,
+   "validation": {
+    "cagr": 0.085,
+    "maxdd": -0.114,
+    "sharpe": 0.59
+   },
+   "verdict": "rejected"
+  },
+  {
+   "cost_drag_pa": 0.0077,
+   "diagnostic": {
+    "cagr": 0.095,
+    "sharpe": 0.14
+   },
+   "discovery": {
+    "cagr": 0.066,
+    "sharpe": 0.16
+   },
+   "id": "L06",
+   "label_en": "Quarterly trend (demo)",
+   "label_hu": "Negyedéves trend (demó)",
+   "turnover_pa": 0.74,
+   "validation": {
+    "cagr": 0.07,
+    "maxdd": -0.081,
+    "sharpe": 0.53
+   },
+   "verdict": "rejected"
+  }
+ ],
+ "counts": {
+  "candidate": 0,
+  "error": 0,
+  "rejected": 4,
+  "runs_recorded": 24,
+  "total": 6,
+  "weak": 2
+ },
+ "generated_utc": "2026-12-19T12:00:00Z",
+ "schema_version": "bia.lab_summary/1",
+ "tag": "demo_synthetic",
+ "tax": {
+  "breakeven_gross_cagr_to_match_taxfree_gov_bond": {
+   "h1": 0.0647,
+   "h10": 0.0625,
+   "h20": 0.0608,
+   "h3": 0.0641,
+   "h5": 0.0636
+  },
+  "tbsz_breakeven_gross_cagr": {
+   "h1": 0.055,
+   "h10": 0.055,
+   "h20": 0.055,
+   "h3": 0.055,
+   "h5": 0.055
+  }
+ }
+}

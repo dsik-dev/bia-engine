@@ -1,0 +1,425 @@
+{
+ "comparison": {
+  "common_start": "2026-12-17",
+  "note": "Demo synthetic common window.",
+  "portfolios": {
+   "B_60_40": {
+    "days": 0,
+    "kind": "benchmark",
+    "ret": null,
+    "start": null
+   },
+   "B_vwce": {
+    "days": 2,
+    "kind": "benchmark",
+    "ret": 0.0012,
+    "start": "2026-12-17"
+   },
+   "LLM_COMMITTEE_v1": {
+    "days": 2,
+    "kind": "ai",
+    "ret": 0.00018,
+    "start": "2026-12-17"
+   },
+   "LLM_GPTOSS_20B_v1": {
+    "days": 2,
+    "kind": "ai",
+    "ret": 0.0003,
+    "start": "2026-12-17"
+   },
+   "LLM_Q35_9B_v1": {
+    "days": 2,
+    "kind": "ai",
+    "ret": -0.00024,
+    "start": "2026-12-17"
+   },
+   "LLM_Q3_8B_v1": {
+    "days": 2,
+    "kind": "ai",
+    "ret": 0.00048,
+    "start": "2026-12-17"
+   }
+  }
+ },
+ "data_asof": "2026-12-18",
+ "generated": "2026-12-19T12:00:00Z",
+ "policy": "Demo synthetic data. Paper-only; LLM decisions are validated deterministically; execution at the first close strictly after the decision snapshot date and decision creation/acceptance timestamp; after-close decisions wait, never backdated.",
+ "portfolios": {
+  "LLM_COMMITTEE_v1": {
+   "benchmark": "B_vwce",
+   "blocked": null,
+   "capital": 500000,
+   "cash_weight": 0.0166,
+   "cost_pct_of_capital": 0.0152,
+   "cost_total_huf": 7600.0,
+   "days": 3,
+   "label_en": "AI committee – equal-weight average of 3 models (v1)",
+   "label_hu": "AI bizottság – 3 modell átlaga (v1)",
+   "last_bar": "2026-12-18",
+   "last_decision": {
+    "cash_weight": 0.0166,
+    "data_asof": "2026-12-17",
+    "normalized": false,
+    "provenance": {
+     "attempts": 0,
+     "model_source": "deterministic_average",
+     "normalized": false,
+     "raw_sha256": "demo3333333333333333333333333333",
+     "repaired": false
+    },
+    "rationale": "Synthetic demo rationale: diversified allocation within the allowed universe and risk caps.",
+    "targets": {
+     "CSPX.L": 0.23,
+     "EIMI.L": 0.0667,
+     "ICOM.L": 0.065,
+     "IDTL.L": 0.065,
+     "IGLN.L": 0.065,
+     "IWDP.L": 0.065,
+     "VRT": 0.0325,
+     "VST": 0.0325,
+     "VWCE.DE": 0.3617
+    }
+   },
+   "last_decision_data_asof": "2026-12-17",
+   "last_execution": {
+    "cost_huf": 7600.0,
+    "decision_data_asof": "2026-12-17",
+    "execution_date": "2026-12-18",
+    "trades": 15
+   },
+   "maxdd": -0.0015,
+   "model": "committee (equal-weight average of validated model decisions)",
+   "nav": 500090.0,
+   "nav_tail": [
+    [
+     "2026-12-16",
+     500000.0
+    ],
+    [
+     "2026-12-17",
+     500050.0
+    ],
+    [
+     "2026-12-18",
+     500090.0
+    ]
+   ],
+   "net_pnl_huf": 90.0,
+   "pending_decision": {
+    "cash_weight": 0.0166,
+    "data_asof": "2026-12-18",
+    "normalized": false,
+    "provenance": {
+     "attempts": 1,
+     "raw_sha256": "demo1111111111111111111111111111",
+     "repaired": false
+    },
+    "rationale": "Synthetic demo rationale: hold the current allocation; the next close will execute this decision.",
+    "targets": {
+     "CSPX.L": 0.23,
+     "EIMI.L": 0.0667,
+     "ICOM.L": 0.065,
+     "IDTL.L": 0.065,
+     "IGLN.L": 0.065,
+     "IWDP.L": 0.065,
+     "VRT": 0.0325,
+     "VST": 0.0325,
+     "VWCE.DE": 0.3617
+    }
+   },
+   "pending_decision_data_asof": "2026-12-18",
+   "prompt_version": "bia.ai.portfolio_prompt/1.0",
+   "registered_asof_bar": "2026-12-16",
+   "ret_since_start": 0.00018,
+   "role": "ai_challenger",
+   "trades_count": 15,
+   "weights": {
+    "CSPX.L": 0.23,
+    "EIMI.L": 0.0667,
+    "ICOM.L": 0.065,
+    "IDTL.L": 0.065,
+    "IGLN.L": 0.065,
+    "IWDP.L": 0.065,
+    "VRT": 0.0325,
+    "VST": 0.0325,
+    "VWCE.DE": 0.3617
+   }
+  },
+  "LLM_GPTOSS_20B_v1": {
+   "benchmark": "B_vwce",
+   "blocked": null,
+   "capital": 500000,
+   "cash_weight": 0.0,
+   "cost_pct_of_capital": 0.0036,
+   "cost_total_huf": 1800.0,
+   "days": 3,
+   "label_en": "AI portfolio – GPT-OSS 20B (v1)",
+   "label_hu": "AI portfólió – GPT-OSS 20B (v1)",
+   "last_bar": "2026-12-18",
+   "last_decision": {
+    "cash_weight": 0.0,
+    "data_asof": "2026-12-17",
+    "normalized": false,
+    "provenance": {
+     "attempts": 1,
+     "raw_sha256": "demo0000000000000000000000000000",
+     "repaired": false
+    },
+    "rationale": "Synthetic demo rationale: diversified allocation within the allowed universe and risk caps.",
+    "targets": {
+     "CSPX.L": 0.3,
+     "EIMI.L": 0.2,
+     "VWCE.DE": 0.5
+    }
+   },
+   "last_decision_data_asof": "2026-12-17",
+   "last_execution": {
+    "cost_huf": 1800.0,
+    "decision_data_asof": "2026-12-17",
+    "execution_date": "2026-12-18",
+    "trades": 3
+   },
+   "maxdd": -0.0009,
+   "model": "gpt-oss:20b",
+   "nav": 500150.0,
+   "nav_tail": [
+    [
+     "2026-12-16",
+     500000.0
+    ],
+    [
+     "2026-12-17",
+     500110.0
+    ],
+    [
+     "2026-12-18",
+     500150.0
+    ]
+   ],
+   "net_pnl_huf": 150.0,
+   "pending_decision": {
+    "cash_weight": 0.0,
+    "data_asof": "2026-12-18",
+    "normalized": false,
+    "provenance": {
+     "attempts": 1,
+     "raw_sha256": "demo1111111111111111111111111111",
+     "repaired": false
+    },
+    "rationale": "Synthetic demo rationale: hold the current allocation; the next close will execute this decision.",
+    "targets": {
+     "CSPX.L": 0.3,
+     "EIMI.L": 0.2,
+     "VWCE.DE": 0.5
+    }
+   },
+   "pending_decision_data_asof": "2026-12-18",
+   "prompt_version": "bia.ai.portfolio_prompt/1.0",
+   "registered_asof_bar": "2026-12-16",
+   "ret_since_start": 0.0003,
+   "role": "ai_challenger",
+   "trades_count": 3,
+   "weights": {
+    "CSPX.L": 0.3,
+    "EIMI.L": 0.2,
+    "VWCE.DE": 0.5
+   }
+  },
+  "LLM_Q35_9B_v1": {
+   "benchmark": "B_vwce",
+   "blocked": null,
+   "capital": 500000,
+   "cash_weight": 0.05,
+   "cost_pct_of_capital": 0.0084,
+   "cost_total_huf": 4200.0,
+   "days": 3,
+   "label_en": "AI portfolio – Qwen3.5 9B (v1)",
+   "label_hu": "AI portfólió – Qwen3.5 9B (v1)",
+   "last_bar": "2026-12-18",
+   "last_decision": {
+    "cash_weight": 0.05,
+    "data_asof": "2026-12-17",
+    "normalized": true,
+    "provenance": {
+     "attempts": 2,
+     "raw_sha256": "demo2222222222222222222222222222",
+     "repaired": true
+    },
+    "rationale": "Synthetic demo rationale: diversified allocation within the allowed universe and risk caps.",
+    "targets": {
+     "CSPX.L": 0.19,
+     "ICOM.L": 0.095,
+     "IDTL.L": 0.095,
+     "IGLN.L": 0.095,
+     "IWDP.L": 0.095,
+     "VRT": 0.0475,
+     "VST": 0.0475,
+     "VWCE.DE": 0.285
+    }
+   },
+   "last_decision_data_asof": "2026-12-17",
+   "last_execution": {
+    "cost_huf": 4200.0,
+    "decision_data_asof": "2026-12-17",
+    "execution_date": "2026-12-18",
+    "trades": 8
+   },
+   "maxdd": -0.0021,
+   "model": "qwen3.5:9b",
+   "nav": 499880.0,
+   "nav_tail": [
+    [
+     "2026-12-16",
+     500000.0
+    ],
+    [
+     "2026-12-17",
+     499840.0
+    ],
+    [
+     "2026-12-18",
+     499880.0
+    ]
+   ],
+   "net_pnl_huf": -120.0,
+   "pending_decision": {
+    "cash_weight": 0.05,
+    "data_asof": "2026-12-18",
+    "normalized": false,
+    "provenance": {
+     "attempts": 1,
+     "raw_sha256": "demo1111111111111111111111111111",
+     "repaired": false
+    },
+    "rationale": "Synthetic demo rationale: hold the current allocation; the next close will execute this decision.",
+    "targets": {
+     "CSPX.L": 0.19,
+     "ICOM.L": 0.095,
+     "IDTL.L": 0.095,
+     "IGLN.L": 0.095,
+     "IWDP.L": 0.095,
+     "VRT": 0.0475,
+     "VST": 0.0475,
+     "VWCE.DE": 0.285
+    }
+   },
+   "pending_decision_data_asof": "2026-12-18",
+   "prompt_version": "bia.ai.portfolio_prompt/1.0",
+   "registered_asof_bar": "2026-12-16",
+   "ret_since_start": -0.00024,
+   "role": "ai_challenger",
+   "trades_count": 8,
+   "weights": {
+    "CSPX.L": 0.19,
+    "ICOM.L": 0.095,
+    "IDTL.L": 0.095,
+    "IGLN.L": 0.095,
+    "IWDP.L": 0.095,
+    "VRT": 0.0475,
+    "VST": 0.0475,
+    "VWCE.DE": 0.285
+   }
+  },
+  "LLM_Q3_8B_v1": {
+   "benchmark": "B_vwce",
+   "blocked": null,
+   "capital": 500000,
+   "cash_weight": 0.0,
+   "cost_pct_of_capital": 0.00864,
+   "cost_total_huf": 4320.0,
+   "days": 3,
+   "label_en": "AI portfolio – Qwen3 8B (v1)",
+   "label_hu": "AI portfólió – Qwen3 8B (v1)",
+   "last_bar": "2026-12-18",
+   "last_decision": {
+    "cash_weight": 0.0,
+    "data_asof": "2026-12-17",
+    "normalized": false,
+    "provenance": {
+     "attempts": 1,
+     "raw_sha256": "demo0000000000000000000000000000",
+     "repaired": false
+    },
+    "rationale": "Synthetic demo rationale: diversified allocation within the allowed universe and risk caps.",
+    "targets": {
+     "CSPX.L": 0.2,
+     "ICOM.L": 0.1,
+     "IDTL.L": 0.1,
+     "IGLN.L": 0.1,
+     "IWDP.L": 0.1,
+     "VRT": 0.05,
+     "VST": 0.05,
+     "VWCE.DE": 0.3
+    }
+   },
+   "last_decision_data_asof": "2026-12-17",
+   "last_execution": {
+    "cost_huf": 4320.0,
+    "decision_data_asof": "2026-12-17",
+    "execution_date": "2026-12-18",
+    "trades": 8
+   },
+   "maxdd": -0.0012,
+   "model": "qwen3:8b",
+   "nav": 500240.0,
+   "nav_tail": [
+    [
+     "2026-12-16",
+     500000.0
+    ],
+    [
+     "2026-12-17",
+     500200.0
+    ],
+    [
+     "2026-12-18",
+     500240.0
+    ]
+   ],
+   "net_pnl_huf": 240.0,
+   "pending_decision": {
+    "cash_weight": 0.0,
+    "data_asof": "2026-12-18",
+    "normalized": false,
+    "provenance": {
+     "attempts": 1,
+     "raw_sha256": "demo1111111111111111111111111111",
+     "repaired": false
+    },
+    "rationale": "Synthetic demo rationale: hold the current allocation; the next close will execute this decision.",
+    "targets": {
+     "CSPX.L": 0.2,
+     "ICOM.L": 0.1,
+     "IDTL.L": 0.1,
+     "IGLN.L": 0.1,
+     "IWDP.L": 0.1,
+     "VRT": 0.05,
+     "VST": 0.05,
+     "VWCE.DE": 0.3
+    }
+   },
+   "pending_decision_data_asof": "2026-12-18",
+   "prompt_version": "bia.ai.portfolio_prompt/1.0",
+   "registered_asof_bar": "2026-12-16",
+   "ret_since_start": 0.00048,
+   "role": "ai_challenger",
+   "trades_count": 8,
+   "weights": {
+    "CSPX.L": 0.2,
+    "ICOM.L": 0.1,
+    "IDTL.L": 0.1,
+    "IGLN.L": 0.1,
+    "IWDP.L": 0.1,
+    "VRT": 0.05,
+    "VST": 0.05,
+    "VWCE.DE": 0.3
+   }
+  }
+ },
+ "reconciliation": {
+  "errors": [],
+  "ok": true,
+  "portfolios_checked": 4
+ },
+ "schema_version": "bia.ai_portfolios/1"
+}

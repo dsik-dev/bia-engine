@@ -1,0 +1,75 @@
+{
+ "analyst": {
+  "errors": [],
+  "generated_utc": "2026-12-19T07:09:00Z",
+  "model": "demo-local-model",
+  "ok": true,
+  "pushed": true,
+  "reused": true
+ },
+ "data_asof": "2026-12-18",
+ "decisions": {
+  "LLM_COMMITTEE_v1": {
+   "attempts": 0,
+   "errors": [],
+   "ok": true,
+   "reused": true
+  },
+  "LLM_GPTOSS_20B_v1": {
+   "attempts": 0,
+   "errors": [],
+   "ok": true,
+   "reused": true
+  },
+  "LLM_Q35_9B_v1": {
+   "attempts": 0,
+   "errors": [],
+   "ok": true,
+   "reused": true
+  },
+  "LLM_Q3_8B_v1": {
+   "attempts": 0,
+   "errors": [],
+   "ok": true,
+   "reused": true
+  }
+ },
+ "decisions_pushed": [
+  "LLM_Q3_8B_v1",
+  "LLM_Q35_9B_v1",
+  "LLM_GPTOSS_20B_v1",
+  "LLM_COMMITTEE_v1"
+ ],
+ "decisions_pushed_ok": true,
+ "errors": [],
+ "generated_utc": "2026-12-19T07:10:00Z",
+ "ollama": {
+  "available": null,
+  "error": null,
+  "models_available": [
+   "demo-local-model"
+  ],
+  "models_missing": [],
+  "needed": false,
+  "started_by_pipeline": false,
+  "version": "demo"
+ },
+ "outcome": "ok",
+ "policy": "Synthetic demo status; not a live PC pipeline report.",
+ "pull": {
+  "attempts": 1,
+  "error": null,
+  "ok": true
+ },
+ "schema_version": "bia.ai_pc_status/1",
+ "snapshot": {
+  "data_asof": "2026-12-18",
+  "last_run_finished": "2026-12-19T07:05:00Z",
+  "last_run_ok": true,
+  "ok": true
+ },
+ "started_local": "2026-12-19T08:08:00+01:00",
+ "started_utc": "2026-12-19T07:08:00Z",
+ "status_push_ok": true,
+ "timezone": "Europe/Budapest"
+}

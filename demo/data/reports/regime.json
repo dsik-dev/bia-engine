@@ -1,0 +1,18 @@
+{
+ "asof": "2026-12-18",
+ "btc_above_sma200": false,
+ "btc_vs_sma200_pct": -0.12,
+ "huf_3m_interbank_pct": 6.5,
+ "label": "vegyes",
+ "label_rule": "pontszám: SPY>SMA200, VIX<25, USA hozamgörbe(10y-3m)>0, +0,5 BTC>SMA200, +0,5 arany>SMA200; >=3 kockázatvállaló, >=2 vegyes, különben védekező",
+ "score": 2.0,
+ "spy_above_sma200": true,
+ "spy_drawdown_from_high": -0.043,
+ "spy_vs_sma200_pct": 0.021,
+ "us10y": 4.21,
+ "us_curve_10y_3m": 0.28,
+ "usdhuf": 352.4,
+ "usdhuf_3m_change": 0.012,
+ "vix": 17.9,
+ "vix_1y_percentile": 0.52
+}

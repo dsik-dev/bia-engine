@@ -1,0 +1,12 @@
+{"discovery_cagr": 0.11, "discovery_sharpe": 0.14, "family": "trend", "id": "demo:acfe82bbeb50", "tag": "demo_synthetic", "validation_cagr": 0.127, "validation_sharpe": 0.15}
+{"discovery_cagr": 0.08, "discovery_sharpe": 0.1, "family": "xsmom", "id": "demo:d20986a493e9", "tag": "demo_synthetic", "validation_cagr": 0.092, "validation_sharpe": 0.11}
+{"discovery_cagr": 0.07, "discovery_sharpe": 0.09, "family": "gtaa", "id": "demo:30d2c15a218b", "tag": "demo_synthetic", "validation_cagr": 0.081, "validation_sharpe": 0.1}
+{"discovery_cagr": null, "discovery_sharpe": null, "family": "static_eqw", "id": "demo:1e17ff261abe", "tag": "demo_synthetic", "validation_cagr": null, "validation_sharpe": null}
+{"discovery_cagr": null, "discovery_sharpe": null, "family": "trend", "id": "demo:397b5492f609", "tag": "demo_synthetic", "validation_cagr": null, "validation_sharpe": null}
+{"discovery_cagr": null, "discovery_sharpe": null, "family": "blend", "id": "demo:bd36d3530f06", "tag": "demo_synthetic", "validation_cagr": null, "validation_sharpe": null}
+{"discovery_cagr": 0.1, "discovery_sharpe": 0.2, "family": "static", "id": "demo:ecb886689a2c", "tag": "demo_synthetic", "validation_cagr": 0.115, "validation_sharpe": 0.22}
+{"discovery_cagr": 0.05, "discovery_sharpe": null, "family": "cash", "id": "demo:62adc6dc9ff5", "tag": "demo_synthetic", "validation_cagr": 0.057, "validation_sharpe": null}
+{"discovery_cagr": 0.09, "discovery_sharpe": 0.12, "family": "riskparity", "id": "demo:d6a72871b7ce", "tag": "demo_synthetic", "validation_cagr": 0.103, "validation_sharpe": 0.13}
+{"discovery_cagr": 0.09, "discovery_sharpe": 0.19, "family": "static", "id": "demo:ebe811257832", "tag": "demo_synthetic", "validation_cagr": 0.103, "validation_sharpe": 0.21}
+{"discovery_cagr": 0.08, "discovery_sharpe": 0.18, "family": "static", "id": "demo:f6979b04171f", "tag": "demo_synthetic", "validation_cagr": 0.092, "validation_sharpe": 0.2}
+{"discovery_cagr": 0.15, "discovery_sharpe": 0.28, "family": "static", "id": "demo:46b6801c9302", "tag": "demo_synthetic", "validation_cagr": 0.172, "validation_sharpe": 0.31}

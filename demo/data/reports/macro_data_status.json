@@ -1,0 +1,20 @@
+{
+ "generated": "2026-12-19T12:00:00Z",
+ "series": {
+  "DGS10": {
+   "cache_age_days": 0,
+   "last_observation": "2026-12-17",
+   "source": "treasury-live"
+  },
+  "DGS3MO": {
+   "cache_age_days": 0,
+   "last_observation": "2026-12-17",
+   "source": "treasury-live"
+  },
+  "IR3TIB01HUM156N": {
+   "cache_age_days": 0.4,
+   "last_observation": "2026-11-01",
+   "source": "cache-fresh"
+  }
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "portfolios": {
+  "60/40 vilag/kotveny": {
+   "cagr": 0.08399999999999999,
+   "maxdd": -0.2,
+   "vol": 0.19,
+   "worst_12m": -0.12
+  },
+  "BTC_buy_hold": {
+   "cagr": 0.08399999999999999,
+   "maxdd": -0.25,
+   "vol": 0.24000000000000002,
+   "worst_12m": -0.08
+  },
+  "HUF_penzpiac": {
+   "cagr": 0.096,
+   "maxdd": -0.25,
+   "vol": 0.24000000000000002,
+   "worst_12m": -0.04
+  },
+  "aktiv_multiasset C3 (kozepes koltseg)": {
+   "cagr": 0.072,
+   "maxdd": -0.2,
+   "vol": 0.19,
+   "worst_12m": -0.04
+  },
+  "aktiv_multiasset C3 (olcso bróker)": {
+   "cagr": 0.06,
+   "maxdd": -0.15000000000000002,
+   "vol": 0.14,
+   "worst_12m": -0.12
+  },
+  "core_satellite 10% BTC buy&hold, maradek vilag reszveny": {
+   "cagr": 0.08399999999999999,
+   "maxdd": -0.1,
+   "vol": 0.09,
+   "worst_12m": -0.04
+  },
+  "core_satellite 10% C1 trend, maradek vilag reszveny": {
+   "cagr": 0.108,
+   "maxdd": -0.15000000000000002,
+   "vol": 0.14,
+   "worst_12m": -0.04
+  },
+  "core_satellite 20% C1 trend, maradek vilag reszveny": {
+   "cagr": 0.06,
+   "maxdd": -0.2,
+   "vol": 0.19,
+   "worst_12m": -0.08
+  },
+  "core_satellite 5% BTC buy&hold, maradek vilag reszveny": {
+   "cagr": 0.072,
+   "maxdd": -0.25,
+   "vol": 0.24000000000000002,
+   "worst_12m": -0.12
+  },
+  "core_satellite 5% C1 trend, maradek vilag reszveny": {
+   "cagr": 0.096,
+   "maxdd": -0.1,
+   "vol": 0.09,
+   "worst_12m": -0.12
+  },
+  "krypto_trend C1 (olcso)": {
+   "cagr": 0.108,
+   "maxdd": -0.1,
+   "vol": 0.09,
+   "worst_12m": -0.08
+  },
+  "novekedesi_ETF (50% Nasdaq-100 + 50% vilag)": {
+   "cagr": 0.072,
+   "maxdd": -0.15000000000000002,
+   "vol": 0.14,
+   "worst_12m": -0.08
+  },
+  "passziv_vilag_reszveny": {
+   "cagr": 0.06,
+   "maxdd": -0.1,
+   "vol": 0.09,
+   "worst_12m": -0.04
+  }
+ },
+ "sample": "2018-01-31..2026-11-30 (demo, synthetic)",
+ "sample_en": "2018-01-31..2026-11-30 (demo, synthetic)",
+ "sample_hu": "2018-01-31..2026-11-30 (demó, szintetikus)"
+}

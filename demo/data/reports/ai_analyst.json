@@ -1,0 +1,169 @@
+{
+ "calls": [
+  {
+   "eval_count": 950,
+   "latency_s": 12.4
+  }
+ ],
+ "decision": {
+  "limitations": [
+   "Demo limitation: synthetic values",
+   "Demo limitation: not investment advice"
+  ],
+  "market_assessment": {
+   "confidence": 0.55,
+   "key_risks": [
+    "Demo risk: short forward history",
+    "Demo risk: currency exposure",
+    "Demo risk: cost assumptions"
+   ],
+   "view": "Mixed market with neutral signals; demo snapshot."
+  },
+  "proposed_virtual_allocation": {
+   "capital_huf": 500000,
+   "cash_weight": 0.3,
+   "portfolio_id": "LLM_DEMO_01",
+   "rationale": "Demo rationale: a simple balanced paper proposal used to show the deterministic gate and rendering.",
+   "weights": {
+    "IEF": 0.3,
+    "SPY": 0.4
+   }
+  },
+  "research_opportunities": [
+   {
+    "data_needed": "Broker fee schedules",
+    "rationale": "Fixed fees dominate small orders in the demo model.",
+    "topic": "Demo topic: cost sensitivity at small capital"
+   }
+  ],
+  "schema_version": "bia.decision/1",
+  "snapshot_ref": {
+   "data_asof": "2026-12-18",
+   "generated_utc": "2026-12-19T12:00:00Z"
+  },
+  "strategy_comparison": [
+   {
+    "assessment": "Demo assessment: C1_crypto_trend_vt10 is in warm-up; not enough forward evidence.",
+    "evidence_strength": "none_warmup",
+    "portfolio_id": "C1_crypto_trend_vt10"
+   },
+   {
+    "assessment": "Demo assessment: C3_core6_dual_mom is in warm-up; not enough forward evidence.",
+    "evidence_strength": "none_warmup",
+    "portfolio_id": "C3_core6_dual_mom"
+   },
+   {
+    "assessment": "Demo assessment: C4_gtaa5_sma200 is in warm-up; not enough forward evidence.",
+    "evidence_strength": "none_warmup",
+    "portfolio_id": "C4_gtaa5_sma200"
+   },
+   {
+    "assessment": "Demo assessment: AI1_infra_eqw is in warm-up; not enough forward evidence.",
+    "evidence_strength": "none_warmup",
+    "portfolio_id": "AI1_infra_eqw"
+   },
+   {
+    "assessment": "Demo assessment: C5_riskparity_aw_vt10 is in warm-up; not enough forward evidence.",
+    "evidence_strength": "none_warmup",
+    "portfolio_id": "C5_riskparity_aw_vt10"
+   },
+   {
+    "assessment": "Demo assessment: E1_spy_sma200 is in warm-up; not enough forward evidence.",
+    "evidence_strength": "none_warmup",
+    "portfolio_id": "E1_spy_sma200"
+   },
+   {
+    "assessment": "Demo assessment: E2_blend_C1_C3 is in warm-up; not enough forward evidence.",
+    "evidence_strength": "none_warmup",
+    "portfolio_id": "E2_blend_C1_C3"
+   },
+   {
+    "assessment": "Demo assessment: B_vwce is in warm-up; not enough forward evidence.",
+    "evidence_strength": "none_warmup",
+    "portfolio_id": "B_vwce"
+   },
+   {
+    "assessment": "Demo assessment: B_60_40 is in warm-up; not enough forward evidence.",
+    "evidence_strength": "none_warmup",
+    "portfolio_id": "B_60_40"
+   },
+   {
+    "assessment": "Demo assessment: B_btc is in warm-up; not enough forward evidence.",
+    "evidence_strength": "none_warmup",
+    "portfolio_id": "B_btc"
+   },
+   {
+    "assessment": "Demo assessment: B_world_eq_proxy is in warm-up; not enough forward evidence.",
+    "evidence_strength": "none_warmup",
+    "portfolio_id": "B_world_eq_proxy"
+   },
+   {
+    "assessment": "Demo assessment: B_cash_HUF is in warm-up; not enough forward evidence.",
+    "evidence_strength": "none_warmup",
+    "portfolio_id": "B_cash_HUF"
+   }
+  ],
+  "summary_en": "Demo output: the virtual portfolios are in warm-up, macro data is fresh, and no strategy has proven evidence yet.",
+  "summary_hu": "Demo output: the virtual portfolios are in warm-up, macro data is fresh, and no strategy has proven evidence yet."
+ },
+ "error": null,
+ "facts": {
+  "data_asof": "2026-12-18"
+ },
+ "generated_utc": "2026-12-19T12:00:00Z",
+ "host": "local",
+ "language": "en",
+ "localization": {
+  "ok": true,
+  "translation": {
+   "allocation_rationale_hu": "Demó indoklás: egyszerű kiegyensúlyozott papír-javaslat a determinisztikus kapu és a megjelenítés bemutatásához.",
+   "key_risks_hu": [
+    "Demó kockázat: rövid előretekintő történet",
+    "Demó kockázat: devizakitettség",
+    "Demó kockázat: költségfeltételezések"
+   ],
+   "limitations_hu": [
+    "Demó korlát: szintetikus értékek",
+    "Demó korlát: nem befektetési tanács"
+   ],
+   "market_view_hu": "Vegyes piac semleges jelekkel; demó pillanatkép.",
+   "research_opportunities_hu": [
+    {
+     "data_needed": "Bróker díjszabások",
+     "rationale": "A fix díjak uralják a kis megbízásokat a demó modellben.",
+     "topic": "Demó téma: költségérzékenység kis tőkén"
+    }
+   ],
+   "strategy_assessments_hu": {
+    "AI1_infra_eqw": "Demó értékelés: AI1_infra_eqw bemelegítés alatt áll; nincs elég előretekintő bizonyíték.",
+    "B_60_40": "Demó értékelés: B_60_40 bemelegítés alatt áll; nincs elég előretekintő bizonyíték.",
+    "B_btc": "Demó értékelés: B_btc bemelegítés alatt áll; nincs elég előretekintő bizonyíték.",
+    "B_cash_HUF": "Demó értékelés: B_cash_HUF bemelegítés alatt áll; nincs elég előretekintő bizonyíték.",
+    "B_vwce": "Demó értékelés: B_vwce bemelegítés alatt áll; nincs elég előretekintő bizonyíték.",
+    "B_world_eq_proxy": "Demó értékelés: B_world_eq_proxy bemelegítés alatt áll; nincs elég előretekintő bizonyíték.",
+    "C1_crypto_trend_vt10": "Demó értékelés: C1_crypto_trend_vt10 bemelegítés alatt áll; nincs elég előretekintő bizonyíték.",
+    "C3_core6_dual_mom": "Demó értékelés: C3_core6_dual_mom bemelegítés alatt áll; nincs elég előretekintő bizonyíték.",
+    "C4_gtaa5_sma200": "Demó értékelés: C4_gtaa5_sma200 bemelegítés alatt áll; nincs elég előretekintő bizonyíték.",
+    "C5_riskparity_aw_vt10": "Demó értékelés: C5_riskparity_aw_vt10 bemelegítés alatt áll; nincs elég előretekintő bizonyíték.",
+    "E1_spy_sma200": "Demó értékelés: E1_spy_sma200 bemelegítés alatt áll; nincs elég előretekintő bizonyíték.",
+    "E2_blend_C1_C3": "Demó értékelés: E2_blend_C1_C3 bemelegítés alatt áll; nincs elég előretekintő bizonyíték."
+   },
+   "summary_hu": "Demó kimenet: a virtuális portfóliók bemelegítés alatt állnak, a makró-adat friss, és egyetlen stratégia sem rendelkezik bizonyított előnnyel."
+  }
+ },
+ "model": "demo-local-model",
+ "ok": true,
+ "policy": "Demo output, synthetic values, paper only.",
+ "prompt_version": "bia.ai.prompt.en/1.0",
+ "schema_version": "bia.ai_analyst_report/1",
+ "snapshot": {
+  "data_asof": "2026-12-18",
+  "generated_utc": "2026-12-19T12:00:00Z"
+ },
+ "validation": {
+  "attempts": 1,
+  "errors": [],
+  "ok": true,
+  "schema": "bia.decision/1"
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "benchmarks": {
+  "B_60_40": [
+   "static",
+   {
+    "weights": {
+     "IEF": 0.4,
+     "SPY": 0.6
+    }
+   }
+  ],
+  "B_btc": [
+   "static",
+   {
+    "weights": {
+     "BTC-USD": 1.0
+    }
+   }
+  ],
+  "B_cash_HUF": [
+   "cash",
+   {
+    "rate": "huf_3m"
+   }
+  ],
+  "B_vwce": [
+   "static",
+   {
+    "weights": {
+     "VWCE.DE": 1.0
+    }
+   }
+  ],
+  "B_world_eq_proxy": [
+   "static",
+   {
+    "weights": {
+     "EEM": 0.1,
+     "EFA": 0.3,
+     "SPY": 0.6
+    }
+   }
+  ]
+ },
+ "candidates": {
+  "AI1_infra_eqw": [
+   "static_eqw",
+   {
+    "assets": "infra3",
+    "rebal": "Q"
+   }
+  ],
+  "C1_crypto_trend_vt10": [
+   "trend",
+   {
+    "assets": "crypto3",
+    "kind": "sma",
+    "lookback": 200,
+    "vt": 0.1
+   }
+  ],
+  "C3_core6_dual_mom": [
+   "xsmom",
+   {
+    "assets": "core6",
+    "k": 3,
+    "lookback": 189
+   }
+  ],
+  "C4_gtaa5_sma200": [
+   "gtaa",
+   {
+    "assets": "gtaa5",
+    "lookback": 200
+   }
+  ],
+  "C5_riskparity_aw_vt10": [
+   "riskparity",
+   {
+    "assets": "allweather",
+    "rebal": "Q",
+    "vt": 0.1
+   }
+  ],
+  "E1_spy_sma200": [
+   "trend",
+   {
+    "assets": "spy",
+    "lookback": 200
+   }
+  ],
+  "E2_blend_C1_C3": [
+   "blend",
+   {
+    "a": "C1",
+    "b": "C3",
+    "w": 0.5
+   }
+  ]
+ },
+ "explore_end": "2022-12-31",
+ "frozen_at": "2026-01-15T00:00:00Z",
+ "settings": {
+  "demo": true
+ },
+ "sha256": "demo000000000000000000000000000000000000000000000000000000000000"
+}

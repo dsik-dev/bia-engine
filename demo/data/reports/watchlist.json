@@ -1,0 +1,269 @@
+{
+ "generated": "2026-12-19T12:00:00Z",
+ "items": {
+  "ANTHROPIC": {
+   "ccy": "USD",
+   "fundamentals": {
+    "available": false,
+    "note": "private company: no public financial data"
+   },
+   "kind": "private",
+   "listing_en": "Private company (no public ticker)",
+   "listing_hu": "Privát társaság (nincs nyilvános ticker)",
+   "name": "Anthropic PBC",
+   "note_en": "Private company; not a directly investable security, no public exchange price, SEC 10-K or market capitalisation. The radar tracks it as a theme.",
+   "note_hu": "Privát társaság; nem közvetlenül befektethető értékpapír, nincs nyilvános tőzsdei árfolyam, SEC 10-K vagy piaci kapitalizáció. A radar téma-követésként tartja nyilván.",
+   "price_metrics": {},
+   "status_en": "Private company – not directly investable",
+   "status_hu": "Privát cég – nem közvetlenül befektethető",
+   "status_reasons_en": [
+    "no public market price or SEC data",
+    "theme tracking; no direct investment vehicle in the BIA universe"
+   ],
+   "status_reasons_hu": [
+    "nincs nyilvános tőzsdei ár és SEC-adat",
+    "téma-követés; közvetlen befektetési eszköz nincs a BIA univerzumában"
+   ],
+   "sym": null,
+   "theme_en": "AI laboratories / large language models (Claude)",
+   "theme_hu": "AI-laboratóriumok / nagy nyelvi modellek (Claude)"
+  },
+  "ETN": {
+   "ccy": "USD",
+   "fundamentals": {
+    "available": true,
+    "fcf": 3400000000.0,
+    "filed": "2026-02-20",
+    "fiscal_year_end": "2025-12-31",
+    "op_margin": 0.18,
+    "revenue": 26400000000.0,
+    "revenue_growth": 0.08
+   },
+   "kind": "stock",
+   "name": "Eaton Corp plc",
+   "price_metrics": {
+    "dd_from_52w_high": -0.07,
+    "last_date": "2026-12-18",
+    "price": 284.1,
+    "ret_12m_huf": 0.112,
+    "ret_1d": 0.002,
+    "ret_1m": 0.026,
+    "ret_3m": 0.051,
+    "stale": false,
+    "vol_60d": 0.24
+   },
+   "sec": {
+    "facts_en": [
+     "Demo facts: diversified electrical equipment maker."
+    ],
+    "facts_hu": [
+     "Demó tények: diverzifikált elektromos berendezésgyártó."
+    ],
+    "risks_en": [
+     "Demo risks: cyclical industrial demand."
+    ],
+    "risks_hu": [
+     "Demó kockázatok: ciklikus ipari kereslet."
+    ],
+    "url": "https://www.sec.gov/Archives/edgar/data/0000000001/demo-10k.htm"
+   },
+   "status": "Emelt lefelé-kockázat",
+   "status_en": "Elevated downside risk",
+   "status_hu": "Emelt lefelé-kockázat",
+   "status_reasons_en": [
+    "below SMA200, -7% from the 52-week high"
+   ],
+   "status_reasons_hu": [
+    "az SMA200 alatt, a 52 hetes csúcstól -7%"
+   ],
+   "sym": "ETN",
+   "theme": "electrical power distribution and management; data-centre electrification; Aerospace, Vehicle, eMobility segments too",
+   "theme_en": "electrical power distribution and management; data-centre electrification; Aerospace, Vehicle, eMobility segments too",
+   "theme_hu": "villamos energia-elosztás és -menedzsment; adatközpont-villamosítás; Aerospace, Vehicle, eMobility üzletágak is",
+   "valuation": {
+    "market_cap_usd": 112000000000.0,
+    "net_debt": 7800000000.0,
+    "p_fcf": 35.0,
+    "p_sales": 4.5,
+    "pe": 31.5
+   },
+   "vwce_overlap_est": {
+    "approx_weight_pct": 0.09,
+    "assumption": "demo estimate",
+    "assumption_en": "demo estimate",
+    "assumption_hu": "demó becslés"
+   }
+  },
+  "VRT": {
+   "ccy": "USD",
+   "fundamentals": {
+    "available": true,
+    "fcf": 1100000000.0,
+    "filed": "2026-02-14",
+    "fiscal_year_end": "2025-12-31",
+    "op_margin": 0.19,
+    "revenue": 8100000000.0,
+    "revenue_growth": 0.14
+   },
+   "kind": "stock",
+   "name": "Vertiv Holdings Co",
+   "price_metrics": {
+    "dd_from_52w_high": -0.18,
+    "last_date": "2026-12-18",
+    "price": 88.4,
+    "ret_12m_huf": 0.071,
+    "ret_1d": -0.006,
+    "ret_1m": 0.012,
+    "ret_3m": 0.045,
+    "stale": false,
+    "vol_60d": 0.39
+   },
+   "sec": {
+    "facts_en": [
+     "Demo facts: data-centre power and cooling products.",
+     "Demo facts: quarterly revenue grew double digits."
+    ],
+    "facts_hu": [
+     "Demó tények: adatközponti áramellátási és hűtési termékek.",
+     "Demó tények: a negyedéves árbevétel kétszámjegyű ütemben nőtt."
+    ],
+    "risks_en": [
+     "Demo risks: customer concentration and valuation.",
+     "Demo risks: supply-chain constraints."
+    ],
+    "risks_hu": [
+     "Demó kockázatok: vevőkoncentráció és értékeltség.",
+     "Demó kockázatok: ellátásilánc-korlátok."
+    ],
+    "url": "https://www.sec.gov/Archives/edgar/data/0000000000/demo-10k.htm"
+   },
+   "status": "Emelt lefelé-kockázat és értékeltségi kockázat",
+   "status_en": "Elevated downside and valuation risk",
+   "status_hu": "Emelt lefelé-kockázat és értékeltségi kockázat",
+   "status_reasons_en": [
+    "elevated valuation (P/E 28, P/FCF 31)",
+    "below SMA200, -18% from the 52-week high"
+   ],
+   "status_reasons_hu": [
+    "emelt értékeltség (P/E 28, P/FCF 31)",
+    "az SMA200 alatt, a 52 hetes csúcstól -18%"
+   ],
+   "sym": "VRT",
+   "theme": "data-centre infrastructure: power management and air/liquid thermal management, AI rack-scale computing",
+   "theme_en": "data-centre infrastructure: power management and air/liquid thermal management, AI rack-scale computing",
+   "theme_hu": "adatközpont-infrastruktúra: áram-menedzsment és léghűtéses/folyadékhűtéses termikus menedzsment, AI rack-méretű számítás",
+   "valuation": {
+    "market_cap_usd": 33500000000.0,
+    "net_debt": 1200000000.0,
+    "p_fcf": 31.2,
+    "p_sales": 3.8,
+    "pe": 28.4
+   },
+   "vwce_overlap_est": {
+    "approx_weight_pct": 0.08,
+    "assumption": "demo estimate",
+    "assumption_en": "demo estimate",
+    "assumption_hu": "demó becslés"
+   }
+  },
+  "VST": {
+   "ccy": "USD",
+   "fundamentals": {
+    "available": true,
+    "fcf": 2200000000.0,
+    "filed": "2026-02-27",
+    "fiscal_year_end": "2025-12-31",
+    "op_margin": 0.16,
+    "revenue": 17200000000.0,
+    "revenue_growth": 0.06
+   },
+   "kind": "stock",
+   "name": "Vistra Corp",
+   "price_metrics": {
+    "dd_from_52w_high": -0.14,
+    "last_date": "2026-12-18",
+    "price": 71.25,
+    "ret_12m_huf": 0.064,
+    "ret_1d": -0.001,
+    "ret_1m": 0.018,
+    "ret_3m": 0.039,
+    "stale": false,
+    "vol_60d": 0.33
+   },
+   "sec": {
+    "facts_en": [
+     "Demo facts: integrated power producer and retailer."
+    ],
+    "facts_hu": [
+     "Demó tények: integrált áramtermelő és kiskereskedő."
+    ],
+    "risks_en": [
+     "Demo risks: commodity and regulatory exposure."
+    ],
+    "risks_hu": [
+     "Demó kockázatok: árupiaci és szabályozási kitettség."
+    ],
+    "url": "https://www.sec.gov/Archives/edgar/data/0000000002/demo-10k.htm"
+   },
+   "status": "Emelt lefelé-kockázat és értékeltségi kockázat",
+   "status_en": "Elevated downside and valuation risk",
+   "status_hu": "Emelt lefelé-kockázat és értékeltségi kockázat",
+   "status_reasons_en": [
+    "elevated valuation (P/E 22, P/FCF 19)",
+    "below SMA200, -14% from the 52-week high"
+   ],
+   "status_reasons_hu": [
+    "emelt értékeltség (P/E 22, P/FCF 19)",
+    "az SMA200 alatt, a 52 hetes csúcstól -14%"
+   ],
+   "sym": "VST",
+   "theme": "power generation and retail/wholesale supply (ERCOT, PJM); nuclear (Comanche Peak), gas, coal, solar+storage",
+   "theme_en": "power generation and retail/wholesale supply (ERCOT, PJM); nuclear (Comanche Peak), gas, coal, solar+storage",
+   "theme_hu": "áramtermelés és lakossági/üzleti kiskereskedelem (ERCOT, PJM); nukleáris (Comanche Peak), gáz, szén, nap+tároló",
+   "valuation": {
+    "market_cap_usd": 24000000000.0,
+    "net_debt": 12400000000.0,
+    "p_fcf": 19.0,
+    "p_sales": 2.1,
+    "pe": 22.0
+   },
+   "vwce_overlap_est": {
+    "approx_weight_pct": 0.04,
+    "assumption": "demo estimate",
+    "assumption_en": "demo estimate",
+    "assumption_hu": "demó becslés"
+   }
+  },
+  "VWCE": {
+   "ccy": "EUR",
+   "isin": "IE00BK5BQT80",
+   "kind": "etf",
+   "listing": "Xetra (VWCE), EUR",
+   "name": "Vanguard FTSE All-World UCITS ETF (USD) Acc",
+   "note": "Passive global equity reference; TER 0.14%, accumulating (justETF, 2026-12-17).",
+   "note_en": "Passive global equity reference; TER 0.14%, accumulating (justETF, 2026-12-17).",
+   "note_hu": "Passzív globális részvény-referencia; TER 0,14%, akkumuláló (justETF, 2026-12-17).",
+   "price_metrics": {
+    "dd_from_52w_high": -0.032,
+    "last_date": "2026-12-18",
+    "price": 142.5,
+    "ret_12m_huf": 0.098,
+    "ret_1d": 0.004,
+    "ret_1m": 0.021,
+    "ret_3m": 0.034,
+    "stale": false,
+    "vol_60d": 0.11
+   },
+   "status": "Megfigyelés (passzív referencia)",
+   "status_reasons": [
+    "hosszú távú globális részvény-benchmark; nem kereskedési jel"
+   ],
+   "sym": "VWCE.DE"
+  }
+ },
+ "thresholds": {
+  "P_E": 40.0,
+  "P_FCF": 50.0,
+  "stale_days": 5
+ }
+}

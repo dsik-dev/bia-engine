@@ -1,0 +1,95 @@
+{
+  "name": "BIA",
+  "version": "1.0.0",
+  "positioning": "Beyond Investment Algorithms",
+  "primitive": {
+    "color": {
+      "ink-900": "#0F1B2D",
+      "paper-50": "#F5F2EC",
+      "paper-0": "#FFFFFF",
+      "petrol-700": "#0B4F6C",
+      "petrol-500": "#1D5B79",
+      "brass-600": "#B5851B",
+      "teal-700": "#0C6B58",
+      "rust-700": "#B23A2B",
+      "slate-600": "#55636E",
+      "line-200": "#DDD8CE",
+      "panel-100": "#F1EEE7"
+    },
+    "font": {
+      "display": "'Iowan Old Style','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif",
+      "sans": "system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif",
+      "mono": "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+    },
+    "space": {
+      "1": "4px",
+      "2": "8px",
+      "3": "12px",
+      "4": "16px",
+      "5": "24px",
+      "6": "32px",
+      "7": "48px",
+      "8": "64px"
+    },
+    "radius": {
+      "sm": "4px",
+      "md": "6px",
+      "lg": "10px",
+      "pill": "999px"
+    }
+  },
+  "semantic": {
+    "color": {
+      "bg": "{primitive.color.paper-50}",
+      "surface": "{primitive.color.paper-0}",
+      "panel": "{primitive.color.panel-100}",
+      "text": "{primitive.color.ink-900}",
+      "muted": "{primitive.color.slate-600}",
+      "border": "{primitive.color.line-200}",
+      "accent": "{primitive.color.petrol-700}",
+      "brand": "{primitive.color.ink-900}",
+      "brand-contrast": "{primitive.color.paper-50}",
+      "highlight": "{primitive.color.brass-600}",
+      "positive": "{primitive.color.teal-700}",
+      "negative": "{primitive.color.rust-700}",
+      "warning-bg": "#FBF4E2",
+      "warning-border": "#D9B25F",
+      "warning-text": "#5C4500"
+    },
+    "font": {
+      "heading": "{primitive.font.display}",
+      "body": "{primitive.font.sans}",
+      "code": "{primitive.font.mono}"
+    },
+    "text": {
+      "h1": "27px/1.15 display 700",
+      "h2": "25px/1.2 display 700",
+      "h3": "18.5px/1.3 display 700",
+      "body": "15px/1.5 sans 400",
+      "small": "13px/1.45 sans 400"
+    }
+  },
+  "component": {
+    "table": {
+      "header-bg": "{semantic.color.surface}",
+      "header-fg": "{semantic.color.muted}",
+      "row-border": "{semantic.color.border}",
+      "cell-pad": "9px 11px"
+    },
+    "badge": {
+      "radius": "{primitive.radius.pill}",
+      "pad": "3px 10px",
+      "font": "13px sans 600"
+    },
+    "button-lang": {
+      "min-height": "44px",
+      "min-width": "48px",
+      "active-bg": "{semantic.color.brand}",
+      "active-fg": "{semantic.color.brand-contrast}"
+    },
+    "focus-ring": {
+      "outline": "2px solid {semantic.color.accent}",
+      "offset": "2px"
+    }
+  }
+}

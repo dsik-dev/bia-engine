@@ -1,0 +1,887 @@
+{
+ "data_asof": "2026-12-18",
+ "generated": "2026-12-19T12:00:00Z",
+ "portfolios": {
+  "AI1_infra_eqw": {
+   "blocked": false,
+   "capital": 500000,
+   "cash_weight": 0.0001,
+   "cost_drag_pa": 0.02,
+   "current_targets": {
+    "ETN": 0.3333,
+    "VRT": 0.3333,
+    "VST": 0.3333
+   },
+   "days": 60,
+   "exec_map": {
+    "ETN": [
+     "ETN",
+     "native"
+    ],
+    "VRT": [
+     "VRT",
+     "native"
+    ],
+    "VST": [
+     "VST",
+     "native"
+    ]
+   },
+   "family": "demo",
+   "id": "AI1_infra_eqw",
+   "last_decision": "2026-12-18",
+   "maxdd": -0.028,
+   "nav": 503750.0,
+   "nav_tail": [
+    [
+     "2026-12-07",
+     498745.39
+    ],
+    [
+     "2026-12-08",
+     501419.49
+    ],
+    [
+     "2026-12-09",
+     495006.86
+    ],
+    [
+     "2026-12-10",
+     499326.5
+    ],
+    [
+     "2026-12-11",
+     502101.58
+    ],
+    [
+     "2026-12-14",
+     515366.4
+    ],
+    [
+     "2026-12-15",
+     515034.46
+    ],
+    [
+     "2026-12-16",
+     507724.44
+    ],
+    [
+     "2026-12-17",
+     504702.95
+    ],
+    [
+     "2026-12-18",
+     503750.0
+    ]
+   ],
+   "ret_since_start": 0.0075,
+   "role": "challenger",
+   "turnover_pa": 1.0
+  },
+  "B_60_40": {
+   "blocked": false,
+   "capital": 500000,
+   "cash_weight": 0.0,
+   "cost_drag_pa": 0.0,
+   "current_targets": {
+    "IEF": 0.4,
+    "SPY": 0.6
+   },
+   "days": 60,
+   "exec_map": {
+    "IEF": [
+     "CBU7.L",
+     "approx: 3-7y Treasury instead of 7-10y"
+    ],
+    "SPY": [
+     "CSPX.L",
+     "exact"
+    ]
+   },
+   "family": "demo",
+   "id": "B_60_40",
+   "last_decision": "2026-12-18",
+   "maxdd": -0.013,
+   "nav": 504800.0,
+   "nav_tail": [
+    [
+     "2026-12-07",
+     504312.17
+    ],
+    [
+     "2026-12-08",
+     505607.52
+    ],
+    [
+     "2026-12-09",
+     500903.92
+    ],
+    [
+     "2026-12-10",
+     502084.95
+    ],
+    [
+     "2026-12-11",
+     505021.81
+    ],
+    [
+     "2026-12-14",
+     507482.92
+    ],
+    [
+     "2026-12-15",
+     510895.49
+    ],
+    [
+     "2026-12-16",
+     506922.4
+    ],
+    [
+     "2026-12-17",
+     503474.98
+    ],
+    [
+     "2026-12-18",
+     504800.0
+    ]
+   ],
+   "ret_since_start": 0.0096,
+   "role": "benchmark",
+   "turnover_pa": 0.0
+  },
+  "B_btc": {
+   "blocked": false,
+   "capital": 500000,
+   "cash_weight": 0.0,
+   "cost_drag_pa": 0.0,
+   "current_targets": {
+    "BTC-USD": 1.0
+   },
+   "days": 60,
+   "exec_map": {
+    "BTC-USD": [
+     "BTC-USD",
+     "native"
+    ]
+   },
+   "family": "demo",
+   "id": "B_btc",
+   "last_decision": "2026-12-18",
+   "maxdd": -0.058,
+   "nav": 511200.0,
+   "nav_tail": [
+    [
+     "2026-12-07",
+     527244.2
+    ],
+    [
+     "2026-12-08",
+     514002.89
+    ],
+    [
+     "2026-12-09",
+     517403.48
+    ],
+    [
+     "2026-12-10",
+     519231.7
+    ],
+    [
+     "2026-12-11",
+     512804.19
+    ],
+    [
+     "2026-12-14",
+     505237.11
+    ],
+    [
+     "2026-12-15",
+     513478.28
+    ],
+    [
+     "2026-12-16",
+     502710.05
+    ],
+    [
+     "2026-12-17",
+     504589.67
+    ],
+    [
+     "2026-12-18",
+     511200.0
+    ]
+   ],
+   "ret_since_start": 0.0224,
+   "role": "benchmark",
+   "turnover_pa": 0.0
+  },
+  "B_cash_HUF": {
+   "blocked": false,
+   "capital": 500000,
+   "cash_weight": 1.0,
+   "cost_drag_pa": 0.0,
+   "current_targets": {},
+   "days": 60,
+   "exec_map": {},
+   "family": "demo",
+   "id": "B_cash_HUF",
+   "last_decision": "2026-12-18",
+   "maxdd": 0.0,
+   "nav": 500900.0,
+   "nav_tail": [
+    [
+     "2026-12-07",
+     501077.78
+    ],
+    [
+     "2026-12-08",
+     501099.12
+    ],
+    [
+     "2026-12-09",
+     501060.53
+    ],
+    [
+     "2026-12-10",
+     500960.1
+    ],
+    [
+     "2026-12-11",
+     500908.48
+    ],
+    [
+     "2026-12-14",
+     500902.25
+    ],
+    [
+     "2026-12-15",
+     500943.83
+    ],
+    [
+     "2026-12-16",
+     500920.16
+    ],
+    [
+     "2026-12-17",
+     500836.12
+    ],
+    [
+     "2026-12-18",
+     500900.0
+    ]
+   ],
+   "ret_since_start": 0.0018,
+   "role": "benchmark",
+   "turnover_pa": 0.0
+  },
+  "B_vwce": {
+   "blocked": false,
+   "capital": 500000,
+   "cash_weight": 0.0,
+   "cost_drag_pa": 0.0,
+   "current_targets": {
+    "VWCE.DE": 1.0
+   },
+   "days": 60,
+   "exec_map": {
+    "VWCE.DE": [
+     "VWCE.DE",
+     "exact"
+    ]
+   },
+   "family": "demo",
+   "id": "B_vwce",
+   "last_decision": "2026-12-18",
+   "maxdd": -0.02,
+   "nav": 505900.0,
+   "nav_tail": [
+    [
+     "2026-12-07",
+     516498.27
+    ],
+    [
+     "2026-12-08",
+     510556.87
+    ],
+    [
+     "2026-12-09",
+     511220.34
+    ],
+    [
+     "2026-12-10",
+     514806.6
+    ],
+    [
+     "2026-12-11",
+     512295.24
+    ],
+    [
+     "2026-12-14",
+     510896.83
+    ],
+    [
+     "2026-12-15",
+     514363.84
+    ],
+    [
+     "2026-12-16",
+     511364.11
+    ],
+    [
+     "2026-12-17",
+     508898.97
+    ],
+    [
+     "2026-12-18",
+     505900.0
+    ]
+   ],
+   "ret_since_start": 0.0118,
+   "role": "benchmark",
+   "turnover_pa": 0.0
+  },
+  "B_world_eq_proxy": {
+   "blocked": false,
+   "capital": 500000,
+   "cash_weight": 0.0,
+   "cost_drag_pa": 0.0,
+   "current_targets": {
+    "EEM": 0.1,
+    "EFA": 0.3,
+    "SPY": 0.6
+   },
+   "days": 60,
+   "exec_map": {
+    "EEM": [
+     "EIMI.L",
+     "exact"
+    ],
+    "EFA": [
+     "IMEU.L",
+     "approx: Europe only instead of EAFE"
+    ],
+    "SPY": [
+     "CSPX.L",
+     "exact"
+    ]
+   },
+   "family": "demo",
+   "id": "B_world_eq_proxy",
+   "last_decision": "2026-12-18",
+   "maxdd": -0.021,
+   "nav": 506300.0,
+   "nav_tail": [
+    [
+     "2026-12-07",
+     490926.06
+    ],
+    [
+     "2026-12-08",
+     490091.63
+    ],
+    [
+     "2026-12-09",
+     490281.23
+    ],
+    [
+     "2026-12-10",
+     493868.12
+    ],
+    [
+     "2026-12-11",
+     492789.71
+    ],
+    [
+     "2026-12-14",
+     495082.23
+    ],
+    [
+     "2026-12-15",
+     493059.23
+    ],
+    [
+     "2026-12-16",
+     502206.13
+    ],
+    [
+     "2026-12-17",
+     508245.05
+    ],
+    [
+     "2026-12-18",
+     506300.0
+    ]
+   ],
+   "ret_since_start": 0.0126,
+   "role": "benchmark",
+   "turnover_pa": 0.0
+  },
+  "C1_crypto_trend_vt10": {
+   "blocked": false,
+   "capital": 500000,
+   "cash_weight": 0.45,
+   "cost_drag_pa": 0.031,
+   "current_targets": {
+    "BTC-USD": 0.35,
+    "ETH-USD": 0.2
+   },
+   "days": 60,
+   "exec_map": {
+    "BTC-USD": [
+     "BTC-USD",
+     "native"
+    ],
+    "ETH-USD": [
+     "ETH-USD",
+     "native"
+    ]
+   },
+   "family": "demo",
+   "id": "C1_crypto_trend_vt10",
+   "last_decision": "2026-12-18",
+   "maxdd": -0.042,
+   "nav": 512400.0,
+   "nav_tail": [
+    [
+     "2026-12-07",
+     529718.87
+    ],
+    [
+     "2026-12-08",
+     525303.72
+    ],
+    [
+     "2026-12-09",
+     525226.7
+    ],
+    [
+     "2026-12-10",
+     529436.38
+    ],
+    [
+     "2026-12-11",
+     525901.12
+    ],
+    [
+     "2026-12-14",
+     516996.93
+    ],
+    [
+     "2026-12-15",
+     518839.76
+    ],
+    [
+     "2026-12-16",
+     524381.25
+    ],
+    [
+     "2026-12-17",
+     514059.74
+    ],
+    [
+     "2026-12-18",
+     512400.0
+    ]
+   ],
+   "ret_since_start": 0.0248,
+   "role": "challenger",
+   "turnover_pa": 1.8
+  },
+  "C3_core6_dual_mom": {
+   "blocked": false,
+   "capital": 500000,
+   "cash_weight": 0.0001,
+   "cost_drag_pa": 0.024,
+   "current_targets": {
+    "EEM": 0.3333,
+    "EFA": 0.3333,
+    "SPY": 0.3333
+   },
+   "days": 60,
+   "exec_map": {
+    "EEM": [
+     "EIMI.L",
+     "exact"
+    ],
+    "EFA": [
+     "IMEU.L",
+     "approx: Europe only instead of EAFE"
+    ],
+    "SPY": [
+     "CSPX.L",
+     "exact"
+    ]
+   },
+   "family": "demo",
+   "id": "C3_core6_dual_mom",
+   "last_decision": "2026-12-18",
+   "maxdd": -0.031,
+   "nav": 508900.0,
+   "nav_tail": [
+    [
+     "2026-12-07",
+     529498.09
+    ],
+    [
+     "2026-12-08",
+     526357.13
+    ],
+    [
+     "2026-12-09",
+     522083.64
+    ],
+    [
+     "2026-12-10",
+     513233.45
+    ],
+    [
+     "2026-12-11",
+     512887.78
+    ],
+    [
+     "2026-12-14",
+     509375.03
+    ],
+    [
+     "2026-12-15",
+     516522.26
+    ],
+    [
+     "2026-12-16",
+     513845.19
+    ],
+    [
+     "2026-12-17",
+     507629.82
+    ],
+    [
+     "2026-12-18",
+     508900.0
+    ]
+   ],
+   "ret_since_start": 0.0178,
+   "role": "challenger",
+   "turnover_pa": 1.2
+  },
+  "C4_gtaa5_sma200": {
+   "blocked": false,
+   "capital": 500000,
+   "cash_weight": 0.25,
+   "cost_drag_pa": 0.018,
+   "current_targets": {
+    "GLD": 0.25,
+    "IEF": 0.25,
+    "SPY": 0.25
+   },
+   "days": 60,
+   "exec_map": {
+    "GLD": [
+     "IGLN.L",
+     "exact"
+    ],
+    "IEF": [
+     "CBU7.L",
+     "approx: 3-7y Treasury instead of 7-10y"
+    ],
+    "SPY": [
+     "CSPX.L",
+     "exact"
+    ]
+   },
+   "family": "demo",
+   "id": "C4_gtaa5_sma200",
+   "last_decision": "2026-12-18",
+   "maxdd": -0.019,
+   "nav": 505200.0,
+   "nav_tail": [
+    [
+     "2026-12-07",
+     515255.26
+    ],
+    [
+     "2026-12-08",
+     511796.25
+    ],
+    [
+     "2026-12-09",
+     513869.09
+    ],
+    [
+     "2026-12-10",
+     517714.91
+    ],
+    [
+     "2026-12-11",
+     514900.21
+    ],
+    [
+     "2026-12-14",
+     511610.23
+    ],
+    [
+     "2026-12-15",
+     515486.91
+    ],
+    [
+     "2026-12-16",
+     510589.47
+    ],
+    [
+     "2026-12-17",
+     507234.85
+    ],
+    [
+     "2026-12-18",
+     505200.0
+    ]
+   ],
+   "ret_since_start": 0.0104,
+   "role": "challenger",
+   "turnover_pa": 0.8
+  },
+  "C5_riskparity_aw_vt10": {
+   "blocked": false,
+   "capital": 500000,
+   "cash_weight": 0.09,
+   "cost_drag_pa": 0.015,
+   "current_targets": {
+    "DBC": 0.12,
+    "GLD": 0.11,
+    "IEF": 0.3,
+    "SPY": 0.15,
+    "TLT": 0.23
+   },
+   "days": 60,
+   "exec_map": {
+    "DBC": [
+     "ICOM.L",
+     "approx: different commodity index"
+    ],
+    "GLD": [
+     "IGLN.L",
+     "exact"
+    ],
+    "IEF": [
+     "CBU7.L",
+     "approx: 3-7y Treasury instead of 7-10y"
+    ],
+    "SPY": [
+     "CSPX.L",
+     "exact"
+    ],
+    "TLT": [
+     "IDTL.L",
+     "exact"
+    ]
+   },
+   "family": "demo",
+   "id": "C5_riskparity_aw_vt10",
+   "last_decision": "2026-12-18",
+   "maxdd": -0.016,
+   "nav": 504100.0,
+   "nav_tail": [
+    [
+     "2026-12-07",
+     504705.96
+    ],
+    [
+     "2026-12-08",
+     503678.71
+    ],
+    [
+     "2026-12-09",
+     502653.47
+    ],
+    [
+     "2026-12-10",
+     502567.64
+    ],
+    [
+     "2026-12-11",
+     502572.01
+    ],
+    [
+     "2026-12-14",
+     503014.3
+    ],
+    [
+     "2026-12-15",
+     501006.28
+    ],
+    [
+     "2026-12-16",
+     503847.94
+    ],
+    [
+     "2026-12-17",
+     505101.95
+    ],
+    [
+     "2026-12-18",
+     504100.0
+    ]
+   ],
+   "ret_since_start": 0.0082,
+   "role": "challenger",
+   "turnover_pa": 0.6
+  },
+  "E1_spy_sma200": {
+   "blocked": false,
+   "capital": 500000,
+   "cash_weight": 0.0,
+   "cost_drag_pa": 0.012,
+   "current_targets": {
+    "SPY": 1.0
+   },
+   "days": 60,
+   "exec_map": {
+    "SPY": [
+     "CSPX.L",
+     "exact"
+    ]
+   },
+   "family": "demo",
+   "id": "E1_spy_sma200",
+   "last_decision": "2026-12-18",
+   "maxdd": -0.018,
+   "nav": 507700.0,
+   "nav_tail": [
+    [
+     "2026-12-07",
+     508974.85
+    ],
+    [
+     "2026-12-08",
+     508389.52
+    ],
+    [
+     "2026-12-09",
+     511178.76
+    ],
+    [
+     "2026-12-10",
+     512498.47
+    ],
+    [
+     "2026-12-11",
+     513854.73
+    ],
+    [
+     "2026-12-14",
+     507749.17
+    ],
+    [
+     "2026-12-15",
+     508598.09
+    ],
+    [
+     "2026-12-16",
+     514971.12
+    ],
+    [
+     "2026-12-17",
+     508111.77
+    ],
+    [
+     "2026-12-18",
+     507700.0
+    ]
+   ],
+   "ret_since_start": 0.0154,
+   "role": "challenger",
+   "turnover_pa": 0.5
+  },
+  "E2_blend_C1_C3": {
+   "blocked": false,
+   "capital": 500000,
+   "cash_weight": 0.2,
+   "cost_drag_pa": 0.019,
+   "current_targets": {
+    "BTC-USD": 0.1,
+    "EEM": 0.2,
+    "EFA": 0.2,
+    "ETH-USD": 0.1,
+    "SPY": 0.2
+   },
+   "days": 60,
+   "exec_map": {
+    "BTC-USD": [
+     "BTC-USD",
+     "native"
+    ],
+    "EEM": [
+     "EIMI.L",
+     "exact"
+    ],
+    "EFA": [
+     "IMEU.L",
+     "approx: Europe only instead of EAFE"
+    ],
+    "ETH-USD": [
+     "ETH-USD",
+     "native"
+    ],
+    "SPY": [
+     "CSPX.L",
+     "exact"
+    ]
+   },
+   "family": "demo",
+   "id": "E2_blend_C1_C3",
+   "last_decision": "2026-12-18",
+   "maxdd": -0.024,
+   "nav": 509600.0,
+   "nav_tail": [
+    [
+     "2026-12-07",
+     536440.8
+    ],
+    [
+     "2026-12-08",
+     532024.18
+    ],
+    [
+     "2026-12-09",
+     533487.94
+    ],
+    [
+     "2026-12-10",
+     531558.28
+    ],
+    [
+     "2026-12-11",
+     528774.01
+    ],
+    [
+     "2026-12-14",
+     524212.58
+    ],
+    [
+     "2026-12-15",
+     523615.97
+    ],
+    [
+     "2026-12-16",
+     519035.68
+    ],
+    [
+     "2026-12-17",
+     510891.86
+    ],
+    [
+     "2026-12-18",
+     509600.0
+    ]
+   ],
+   "ret_since_start": 0.0192,
+   "role": "challenger",
+   "turnover_pa": 1.1
+  }
+ },
+ "release": "demo-synthetic-2026.12",
+ "suspended": {
+  "C2_sector_mom_abs": "Zárolt holdout: Sharpe 0,02 (HUF-készpénz 8,7%/év felett csak 7,8%); költségérzékeny (mid költségnél negatív).",
+  "C6_regime_spy_ief": "Zárolt holdout: Sharpe -0,06, nem verte a készpénzt; validációban is gyenge volt (0,20).",
+  "C7_ensemble_C1_C2_C5": "Zárolt holdout: Sharpe -0,31; a C2 komponens rontotta; nem előnyösebb mint a komponensek külön."
+ }
+}

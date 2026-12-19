@@ -1,0 +1,461 @@
+{
+ "capital_needed": {
+  "100000": {
+   "3.0%": 40000000.0,
+   "3.5%": 34285714.28571428,
+   "4.0%": 30000000.0
+  },
+  "150000": {
+   "3.0%": 60000000.0,
+   "3.5%": 51428571.428571425,
+   "4.0%": 45000000.0
+  },
+  "250000": {
+   "3.0%": 100000000.0,
+   "3.5%": 85714285.7142857,
+   "4.0%": 75000000.0
+  },
+  "50000": {
+   "3.0%": 20000000.0,
+   "3.5%": 17142857.14285714,
+   "4.0%": 15000000.0
+  }
+ },
+ "cost_efficiency_last10y_world_equity": {
+  "Demo bank broker": {
+   "125000": {
+    "havi": {
+     "costs": 68400,
+     "xirr_net": 0.0498
+    },
+    "negyedeves": {
+     "costs": 51200,
+     "xirr_net": 0.0531
+    }
+   },
+   "label_en": "Demo bank broker",
+   "label_hu": "Demó bankbróker"
+  },
+  "Demo low-cost broker": {
+   "125000": {
+    "havi": {
+     "costs": 14500,
+     "xirr_net": 0.0615
+    },
+    "negyedeves": {
+     "costs": 9200,
+     "xirr_net": 0.0628
+    }
+   },
+   "label_en": "Demo low-cost broker",
+   "label_hu": "Demó olcsó bróker"
+  },
+  "Demo zero-fee": {
+   "125000": {
+    "havi": {
+     "costs": 0,
+     "xirr_net": 0.0663
+    },
+    "negyedeves": {
+     "costs": 0,
+     "xirr_net": 0.0663
+    }
+   },
+   "label_en": "Demo zero-fee",
+   "label_hu": "Demó díjmentes"
+  }
+ },
+ "note": "Demo simulation with synthetic inputs.",
+ "note_en": "Demo simulation with synthetic inputs for layout illustration only.",
+ "note_hu": "Demó szimuláció szintetikus bemenetekkel, kizárólag a megjelenítés illusztrálására.",
+ "profiles": {
+  "100%_HUF_cash": {
+   "bootstrap": {
+    "konzervativ_-3%/ev": {
+     "10": {
+      "125000": {
+       "deposited": 15000000,
+       "net_real": {
+        "p5": 11659839.0,
+        "p50": 17146822.0,
+        "p95": 23662614.0
+       },
+       "p_below_real_deposits": 0.39
+      }
+     },
+     "20": {
+      "125000": {
+       "deposited": 30000000,
+       "net_real": {
+        "p5": 27167954.0,
+        "p50": 39952874.0,
+        "p95": 55134966.0
+       },
+       "p_below_real_deposits": 0.39
+      }
+     },
+     "5": {
+      "125000": {
+       "deposited": 7500000,
+       "net_real": {
+        "p5": 5439803.0,
+        "p50": 7999711.0,
+        "p95": 11039601.0
+       },
+       "p_below_real_deposits": 0.39
+      }
+     }
+    },
+    "kozponti_-1.5%/ev": {
+     "10": {
+      "125000": {
+       "deposited": 15000000,
+       "net_real": {
+        "p5": 12602875.0,
+        "p50": 18533640.0,
+        "p95": 25576423.0
+       },
+       "p_below_real_deposits": 0.33
+      }
+     },
+     "20": {
+      "125000": {
+       "deposited": 30000000,
+       "net_real": {
+        "p5": 32527321.0,
+        "p50": 47834296.0,
+        "p95": 66011328.0
+       },
+       "p_below_real_deposits": 0.33
+      }
+     },
+     "5": {
+      "125000": {
+       "deposited": 7500000,
+       "net_real": {
+        "p5": 5637724.0,
+        "p50": 8290770.0,
+        "p95": 11441263.0
+       },
+       "p_below_real_deposits": 0.33
+      }
+     }
+    }
+   },
+   "cagr": 0.058,
+   "maxdd": 0.0,
+   "vol": 0.03
+  },
+  "100%_reszveny": {
+   "bootstrap": {
+    "konzervativ_-3%/ev": {
+     "10": {
+      "125000": {
+       "deposited": 15000000,
+       "net_real": {
+        "p5": 13676207.0,
+        "p50": 20112069.0,
+        "p95": 27754655.0
+       },
+       "p_below_real_deposits": 0.27
+      }
+     },
+     "20": {
+      "125000": {
+       "deposited": 30000000,
+       "net_real": {
+        "p5": 39570194.0,
+        "p50": 58191462.0,
+        "p95": 80304218.0
+       },
+       "p_below_real_deposits": 0.27
+      }
+     },
+     "5": {
+      "125000": {
+       "deposited": 7500000,
+       "net_real": {
+        "p5": 5847363.0,
+        "p50": 8599063.0,
+        "p95": 11866707.0
+       },
+       "p_below_real_deposits": 0.27
+      }
+     }
+    },
+    "kozponti_-1.5%/ev": {
+     "10": {
+      "125000": {
+       "deposited": 15000000,
+       "net_real": {
+        "p5": 14895599.0,
+        "p50": 21905292.0,
+        "p95": 30229303.0
+       },
+       "p_below_real_deposits": 0.21
+      }
+     },
+     "20": {
+      "125000": {
+       "deposited": 30000000,
+       "net_real": {
+        "p5": 48789648.0,
+        "p50": 71749482.0,
+        "p95": 99014285.0
+       },
+       "p_below_real_deposits": 0.21
+      }
+     },
+     "5": {
+      "125000": {
+       "deposited": 7500000,
+       "net_real": {
+        "p5": 6069234.0,
+        "p50": 8925344.0,
+        "p95": 12316975.0
+       },
+       "p_below_real_deposits": 0.21
+      }
+     }
+    }
+   },
+   "cagr": 0.088,
+   "maxdd": -0.33,
+   "vol": 0.19
+  },
+  "kiegyensulyozott": {
+   "bootstrap": {
+    "konzervativ_-3%/ev": {
+     "10": {
+      "125000": {
+       "deposited": 15000000,
+       "net_real": {
+        "p5": 12536118.0,
+        "p50": 18435467.0,
+        "p95": 25440944.0
+       },
+       "p_below_real_deposits": 0.33
+      }
+     },
+     "20": {
+      "125000": {
+       "deposited": 30000000,
+       "net_real": {
+        "p5": 32122444.0,
+        "p50": 47238888.0,
+        "p95": 65189665.0
+       },
+       "p_below_real_deposits": 0.33
+      }
+     },
+     "5": {
+      "125000": {
+       "deposited": 7500000,
+       "net_real": {
+        "p5": 5624170.0,
+        "p50": 8270838.0,
+        "p95": 11413756.0
+       },
+       "p_below_real_deposits": 0.33
+      }
+     }
+    },
+    "kozponti_-1.5%/ev": {
+     "10": {
+      "125000": {
+       "deposited": 15000000,
+       "net_real": {
+        "p5": 13600290.0,
+        "p50": 20000427.0,
+        "p95": 27600589.0
+       },
+       "p_below_real_deposits": 0.27
+      }
+     },
+     "20": {
+      "125000": {
+       "deposited": 30000000,
+       "net_real": {
+        "p5": 39039058.0,
+        "p50": 57410380.0,
+        "p95": 79226324.0
+       },
+       "p_below_real_deposits": 0.27
+      }
+     },
+     "5": {
+      "125000": {
+       "deposited": 7500000,
+       "net_real": {
+        "p5": 5833012.0,
+        "p50": 8577959.0,
+        "p95": 11837583.0
+       },
+       "p_below_real_deposits": 0.27
+      }
+     }
+    }
+   },
+   "cagr": 0.072,
+   "maxdd": -0.21,
+   "vol": 0.13
+  },
+  "konzervativ": {
+   "bootstrap": {
+    "konzervativ_-3%/ev": {
+     "10": {
+      "125000": {
+       "deposited": 15000000,
+       "net_real": {
+        "p5": 11838728.0,
+        "p50": 17409894.0,
+        "p95": 24025654.0
+       },
+       "p_below_real_deposits": 0.38
+      }
+     },
+     "20": {
+      "125000": {
+       "deposited": 30000000,
+       "net_real": {
+        "p5": 28125032.0,
+        "p50": 41360341.0,
+        "p95": 57077271.0
+       },
+       "p_below_real_deposits": 0.38
+      }
+     },
+     "5": {
+      "125000": {
+       "deposited": 7500000,
+       "net_real": {
+        "p5": 5478474.0,
+        "p50": 8056580.0,
+        "p95": 11118080.0
+       },
+       "p_below_real_deposits": 0.38
+      }
+     }
+    },
+    "kozponti_-1.5%/ev": {
+     "10": {
+      "125000": {
+       "deposited": 15000000,
+       "net_real": {
+        "p5": 12806636.0,
+        "p50": 18833288.0,
+        "p95": 25989937.0
+       },
+       "p_below_real_deposits": 0.32
+      }
+     },
+     "20": {
+      "125000": {
+       "deposited": 30000000,
+       "net_real": {
+        "p5": 33787132.0,
+        "p50": 49686959.0,
+        "p95": 68568003.0
+       },
+       "p_below_real_deposits": 0.32
+      }
+     },
+     "5": {
+      "125000": {
+       "deposited": 7500000,
+       "net_real": {
+        "p5": 5678698.0,
+        "p50": 8351026.0,
+        "p95": 11524416.0
+       },
+       "p_below_real_deposits": 0.32
+      }
+     }
+    }
+   },
+   "cagr": 0.061,
+   "maxdd": -0.14,
+   "vol": 0.09
+  },
+  "novekedesi": {
+   "bootstrap": {
+    "konzervativ_-3%/ev": {
+     "10": {
+      "125000": {
+       "deposited": 15000000,
+       "net_real": {
+        "p5": 13230265.0,
+        "p50": 19456272.0,
+        "p95": 26849655.0
+       },
+       "p_below_real_deposits": 0.29
+      }
+     },
+     "20": {
+      "125000": {
+       "deposited": 30000000,
+       "net_real": {
+        "p5": 36522153.0,
+        "p50": 53709049.0,
+        "p95": 74118488.0
+       },
+       "p_below_real_deposits": 0.29
+      }
+     },
+     "5": {
+      "125000": {
+       "deposited": 7500000,
+       "net_real": {
+        "p5": 5762068.0,
+        "p50": 8473630.0,
+        "p95": 11693609.0
+       },
+       "p_below_real_deposits": 0.29
+      }
+     }
+    },
+    "kozponti_-1.5%/ev": {
+     "10": {
+      "125000": {
+       "deposited": 15000000,
+       "net_real": {
+        "p5": 14389239.0,
+        "p50": 21160646.0,
+        "p95": 29201691.0
+       },
+       "p_below_real_deposits": 0.23
+      }
+     },
+     "20": {
+      "125000": {
+       "deposited": 30000000,
+       "net_real": {
+        "p5": 44803896.0,
+        "p50": 65888082.0,
+        "p95": 90925553.0
+       },
+       "p_below_real_deposits": 0.23
+      }
+     },
+     "5": {
+      "125000": {
+       "deposited": 7500000,
+       "net_real": {
+        "p5": 5978984.0,
+        "p50": 8792624.0,
+        "p95": 12133821.0
+       },
+       "p_below_real_deposits": 0.23
+      }
+     }
+    }
+   },
+   "cagr": 0.082,
+   "maxdd": -0.29,
+   "vol": 0.17
+  }
+ },
+ "sample": "2010-01-31..2026-11-30 (demo, synthetic)",
+ "sample_en": "2010-01-31..2026-11-30 (demo, synthetic)",
+ "sample_hu": "2010-01-31..2026-11-30 (demó, szintetikus)"
+}
