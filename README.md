@@ -1,10 +1,16 @@
-![BIA Engine – Research. Execute. Evolve.](assets/brand/banners/github-hero.svg)
+![BIA Engine | Run your own AI investment lab](assets/brand/banners/github-hero.png)
+
+# BIA Engine
+
+**Run your own AI investment lab.**
+
+Compare local AI portfolio managers, quantitative strategies and passive benchmarks in one autonomous, self-hosted research platform. Powered by Ollama, Python and Raspberry Pi 5.
 
 **English** | [Magyar](README.hu.md)
 
-**Live demo:** [product landing](https://dsik-dev.github.io/bia-engine/) · [interactive dashboard demo](https://dsik-dev.github.io/bia-engine/demo/index.html) (offline-capable synthetic demo, EN/HU) · **Repository:** [https://github.com/dsik-dev/bia-engine](https://github.com/dsik-dev/bia-engine)
+[Website](https://dsik-dev.github.io/bia-engine/) · [Interactive demo](https://dsik-dev.github.io/bia-engine/demo/index.html) · [Documentation](docs/ARCHITECTURE.md) · [AI portfolios](docs/AI_PORTFOLIOS.md) · [Research methodology](docs/RESEARCH_METHODOLOGY.md)
 
-BIA Engine is a local-first quantitative research and autonomous paper-trading platform: a deterministic, paper-only multi-asset research engine with a bilingual dark terminal-style dashboard and an optional local LLM analyst whose output must pass a deterministic risk gate. It is built for a HUF-based retail investor who wants transparent evidence rather than trading signals.
+BIA Engine is a paper-only quantitative research and paper-trading platform with a bilingual dark terminal, a reproducible research ledger, and an optional local LLM layer. Every AI output must pass a deterministic risk gate before it can be displayed or executed. The public repository is the MIT-licensed presentation layer and synthetic demo; the private production engine is not distributed.
 
 BIA Engine is a research and education project. It has no broker integration, no order path and no real-money execution. Nothing here is investment advice.
 
@@ -24,23 +30,27 @@ BIA Engine is a research and education project. It has no broker integration, no
 
 The static demonstration is in [`demo/index.html`](demo/index.html). Open it in a browser; it has no server, network or external asset requirement. Use the **EN / HU** selector in the top bar. All numbers in the demonstration are **synthetic demo data** and the page says so in its banner.
 
-![Dashboard overview (synthetic demonstration data)](assets/screenshots/dashboard-en-overview.png)
+![Overview with paper portfolio value, P&L, costs, AI decisions and performance controls (synthetic demonstration data)](assets/screenshots/dashboard-en-overview.png)
 
-| Portfolio ranking (demo data) | Local AI analysis (demo data) |
+| Performance comparison (demo data) | AI Arena (demo data) |
 |---|---|
-| ![Ranking](assets/screenshots/dashboard-en-ranking.png) | ![Local AI analysis](assets/screenshots/dashboard-en-ai.png) |
+| ![Performance comparison](assets/screenshots/dashboard-en-performance.png) | ![AI Arena](assets/screenshots/dashboard-en-ai-portfolios.png) |
 
-| Research lab (demo data) | Hungarian view (demo data) |
+| Portfolio Arena (demo data) | Risk and Costs (demo data) |
 |---|---|
-| ![Research lab](assets/screenshots/dashboard-en-laboratory.png) | ![Hungarian overview](assets/screenshots/dashboard-hu-overview.png) |
+| ![Portfolio Arena](assets/screenshots/dashboard-en-ranking.png) | ![Risk and Costs](assets/screenshots/dashboard-en-risk.png) |
 
-Mobile: [English](assets/screenshots/dashboard-en-mobile.png) · [Hungarian](assets/screenshots/dashboard-hu-mobile.png)
-
-Screenshots were captured from the built demonstration page at 1440 px and 375 px viewport widths.
-
-| AI paper portfolios (demo data) | AI portfolios in Hungarian (demo data) |
+| Research Lab (demo data) | Market Radar (demo data) |
 |---|---|
-| ![AI paper portfolios](assets/screenshots/dashboard-en-ai-portfolios.png) | ![AI portfolios in Hungarian](assets/screenshots/dashboard-hu-ai-portfolios.png) |
+| ![Research Lab](assets/screenshots/dashboard-en-laboratory.png) | ![Market Radar](assets/screenshots/dashboard-en-watchlist.png) |
+
+| Hungarian overview (demo data) | Hungarian AI Arena (demo data) |
+|---|---|
+| ![Hungarian overview](assets/screenshots/dashboard-hu-overview.png) | ![Hungarian AI Arena](assets/screenshots/dashboard-hu-ai-portfolios.png) |
+
+Mobile: [English](assets/screenshots/dashboard-en-mobile.png) · [Hungarian](assets/screenshots/dashboard-hu-mobile.png) · Tablet: [English](assets/screenshots/dashboard-en-tablet.png)
+
+Screenshots were captured from the built demonstration at 1440 px and 390/375 px viewport widths. The interface exposes eight views: Overview, Portfolio Arena, AI Arena, Market Radar, Research Lab, Risk and Costs, Reports and System.
 
 ### Public demonstration vs private forward results
 

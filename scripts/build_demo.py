@@ -57,6 +57,17 @@ def _nav_series(seed, end_value, drift, noise, n=60):
     return list(zip(dates, [round(v, 2) for v in vals]))
 
 
+def _maxdd_of(vals):
+    peak = None
+    dd = 0.0
+    for v in vals:
+        if peak is None or v > peak:
+            peak = v
+        if peak:
+            dd = min(dd, v / peak - 1.0)
+    return round(dd, 6)
+
+
 def _holdout(cagr, sharpe, maxdd, final, plus, mid_cagr, mid_final, final2m):
     return {"low|500000": dict(cagr=cagr, sharpe=sharpe, maxdd=maxdd, final_huf=final, final_huf_with_50k_monthly=plus),
             "mid|500000": dict(cagr=mid_cagr, sharpe=round(sharpe * 0.9, 2), maxdd=round(maxdd * 1.05, 3), final_huf=mid_final, final_huf_with_50k_monthly=plus * 0.95),
@@ -75,27 +86,27 @@ def build(out_dir):
         ("C1_crypto_trend_vt10", "challenger", 512400, dict(r=0.0012, n=0.011), 0.0248, -0.042, 0.031, 1.8,
          {"BTC-USD": 0.35, "ETH-USD": 0.20}, 0.45, "2026-12-18",
          {"BTC-USD": ["BTC-USD", "native"], "ETH-USD": ["ETH-USD", "native"]}),
-        ("C3_core6_dual_mom", "challenger", 508900, dict(r=0.0009, n=0.008), 0.0178, -0.031, 0.024, 1.2,
+        ("C3_core6_dual_mom", "challenger", 491800, dict(r=0.0009, n=0.008), 0.0178, -0.031, 0.024, 1.2,
          {"SPY": 0.3333, "EFA": 0.3333, "EEM": 0.3333}, 0.0001, "2026-12-18",
          {"SPY": ["CSPX.L", "exact"], "EFA": ["IMEU.L", "approx: Europe only instead of EAFE"], "EEM": ["EIMI.L", "exact"]}),
         ("C4_gtaa5_sma200", "challenger", 505200, dict(r=0.0006, n=0.006), 0.0104, -0.019, 0.018, 0.8,
          {"SPY": 0.25, "IEF": 0.25, "GLD": 0.25}, 0.25, "2026-12-18",
          {"SPY": ["CSPX.L", "exact"], "IEF": ["CBU7.L", "approx: 3-7y Treasury instead of 7-10y"], "GLD": ["IGLN.L", "exact"]}),
-        ("AI1_infra_eqw", "challenger", 503750, dict(r=0.0007, n=0.009), 0.0075, -0.028, 0.020, 1.0,
+        ("AI1_infra_eqw", "challenger", 487000, dict(r=0.0007, n=0.009), 0.0075, -0.028, 0.020, 1.0,
          {"VRT": 0.3333, "ETN": 0.3333, "VST": 0.3333}, 0.0001, "2026-12-18", {"VRT": ["VRT", "native"], "ETN": ["ETN", "native"], "VST": ["VST", "native"]}),
         ("C5_riskparity_aw_vt10", "challenger", 504100, dict(r=0.0005, n=0.005), 0.0082, -0.016, 0.015, 0.6,
          {"SPY": 0.15, "TLT": 0.23, "IEF": 0.30, "GLD": 0.11, "DBC": 0.12}, 0.09, "2026-12-18",
          {"SPY": ["CSPX.L", "exact"], "TLT": ["IDTL.L", "exact"], "IEF": ["CBU7.L", "approx: 3-7y Treasury instead of 7-10y"], "GLD": ["IGLN.L", "exact"], "DBC": ["ICOM.L", "approx: different commodity index"]}),
-        ("E1_spy_sma200", "challenger", 507700, dict(r=0.0008, n=0.007), 0.0154, -0.018, 0.012, 0.5,
+        ("E1_spy_sma200", "challenger", 495500, dict(r=0.0008, n=0.007), 0.0154, -0.018, 0.012, 0.5,
          {"SPY": 1.0}, 0.0, "2026-12-18", {"SPY": ["CSPX.L", "exact"]}),
         ("E2_blend_C1_C3", "challenger", 509600, dict(r=0.0010, n=0.009), 0.0192, -0.024, 0.019, 1.1,
          {"SPY": 0.2, "EFA": 0.2, "EEM": 0.2, "BTC-USD": 0.1, "ETH-USD": 0.1}, 0.2, "2026-12-18",
          {"SPY": ["CSPX.L", "exact"], "EFA": ["IMEU.L", "approx: Europe only instead of EAFE"], "EEM": ["EIMI.L", "exact"], "BTC-USD": ["BTC-USD", "native"], "ETH-USD": ["ETH-USD", "native"]}),
         ("B_vwce", "benchmark", 505900, dict(r=0.0007, n=0.007), 0.0118, -0.020, 0.0, 0.0,
          {"VWCE.DE": 1.0}, 0.0, "2026-12-18", {"VWCE.DE": ["VWCE.DE", "exact"]}),
-        ("B_60_40", "benchmark", 504800, dict(r=0.00055, n=0.005), 0.0096, -0.013, 0.0, 0.0,
+        ("B_60_40", "benchmark", 496500, dict(r=0.00055, n=0.005), 0.0096, -0.013, 0.0, 0.0,
          {"SPY": 0.6, "IEF": 0.4}, 0.0, "2026-12-18", {"SPY": ["CSPX.L", "exact"], "IEF": ["CBU7.L", "approx: 3-7y Treasury instead of 7-10y"]}),
-        ("B_btc", "benchmark", 511200, dict(r=0.0014, n=0.016), 0.0224, -0.058, 0.0, 0.0,
+        ("B_btc", "benchmark", 483000, dict(r=0.0014, n=0.016), 0.0224, -0.058, 0.0, 0.0,
          {"BTC-USD": 1.0}, 0.0, "2026-12-18", {"BTC-USD": ["BTC-USD", "native"]}),
         ("B_world_eq_proxy", "benchmark", 506300, dict(r=0.0007, n=0.007), 0.0126, -0.021, 0.0, 0.0,
          {"SPY": 0.6, "EFA": 0.3, "EEM": 0.1}, 0.0, "2026-12-18",
@@ -115,7 +126,7 @@ def build(out_dir):
             for d, v in nav:
                 w.writerow([d, v])
         portfolios[pid] = dict(id=pid, role=role, family="demo", nav=nav[-1][1], capital=500000,
-                               ret_since_start=round(nav[-1][1] / 500000 - 1, 6), maxdd=mdd, days=len(nav),
+                               ret_since_start=round(nav[-1][1] / 500000 - 1, 6), maxdd=_maxdd_of([v for _, v in nav]), days=len(nav),
                                cost_drag_pa=drag, turnover_pa=turn, current_targets=targets, last_decision=dec,
                                cash_weight=cash, exec_map=emap, nav_tail=[[d, v] for d, v in nav[-10:]],
                                blocked=False)
@@ -392,7 +403,11 @@ def build(out_dir):
         c = 0.06 + (i % 5) * 0.012
         sat["portfolios"][k] = dict(cagr=c, vol=0.09 + (i % 4) * 0.05, maxdd=-(0.10 + (i % 4) * 0.05), worst_12m=-(0.04 + (i % 3) * 0.04))
     _w(rdir / "satellites.json", sat)
-    _w(sdir / "contributions.json", dict(deposits=[dict(date="2026-11-05", amount=100000), dict(date="2026-12-05", amount=100000)], value=None))
+    # No personal deposit history in the synthetic demo: virtual portfolios are independent accounts.
+    try:
+        (sdir / "contributions.json").unlink()
+    except FileNotFoundError:
+        pass
 
     prof = {"konzervativ": (0.061, 0.09, -0.14), "kiegyensulyozott": (0.072, 0.13, -0.21), "novekedesi": (0.082, 0.17, -0.29),
             "100%_reszveny": (0.088, 0.19, -0.33), "100%_HUF_cash": (0.058, 0.03, 0.0)}
@@ -442,12 +457,16 @@ def build(out_dir):
         "LLM_COMMITTEE_v1": dict(label_hu="AI bizottság – 3 modell átlaga (v1)", label_en="AI committee – equal-weight average of 3 models (v1)",
                                  model="committee (equal-weight average of validated model decisions)", role="ai_challenger", benchmark="B_vwce",
                                  prompt_version="bia.ai.portfolio_prompt/1.0", registered_asof_bar="2026-12-16", last_bar=ASOF, days=3,
-                                 nav=500090.0, capital=500000, ret_since_start=0.00018, maxdd=-0.0015,
+                                 nav=499960.0, capital=500000, ret_since_start=-0.00008, maxdd=-0.0005,
                                  weights={"VWCE.DE": 0.3617, "CSPX.L": 0.23, "EIMI.L": 0.0667, "IDTL.L": 0.065, "IGLN.L": 0.065, "ICOM.L": 0.065, "IWDP.L": 0.065, "VST": 0.0325, "VRT": 0.0325},
                                  cash_weight=0.0166, last_decision_data_asof="2026-12-18", pending_decision_data_asof=None, trades_count=15, cost_total_huf=7600.0, blocked=None),
     }
-    for p in ai_pf.values():
-        p["nav_tail"] = [["2026-12-16", 500000.0], ["2026-12-17", round(p["nav"] - 40, 2)], ["2026-12-18", p["nav"]]]
+    for pid, p in ai_pf.items():
+        mid = round(500000.0 + (p["nav"] - 500000.0) * 0.4 - 90.0, 2)
+        p["nav_tail"] = [["2026-12-16", 500000.0], ["2026-12-17", mid], ["2026-12-18", p["nav"]]]
+        p["days"] = len(p["nav_tail"])
+        p["ret_since_start"] = round(p["nav"] / p["capital"] - 1.0, 6)
+        p["maxdd"] = _maxdd_of([v for _, v in p["nav_tail"]])
         p["net_pnl_huf"] = round(p["nav"] - p["capital"], 2)
         p["cost_pct_of_capital"] = round(p["cost_total_huf"] / p["capital"], 6)
         p["last_execution"] = dict(execution_date="2026-12-18", decision_data_asof="2026-12-17", trades=p["trades_count"], cost_huf=p["cost_total_huf"])
@@ -459,13 +478,30 @@ def build(out_dir):
         p["pending_decision"] = dict(data_asof="2026-12-18", targets=dict(p["weights"]), cash_weight=p["cash_weight"],
                                      rationale="Synthetic demo rationale: hold the current allocation; the next close will execute this decision.",
                                      normalized=False, provenance=dict(attempts=1, repaired=False, raw_sha256="demo1111111111111111111111111111"))
+        (sdir / pid).mkdir(parents=True, exist_ok=True)
+        with open(sdir / pid / "nav.csv", "w", encoding="utf-8", newline="") as f:
+            wr = csv.writer(f, lineterminator="\n")
+            wr.writerow(["date", "nav"])
+            for d, v in p["nav_tail"]:
+                wr.writerow([d, v])
     ai_pf["LLM_Q35_9B_v1"]["last_decision"]["normalized"] = True
     ai_pf["LLM_Q35_9B_v1"]["last_decision"]["provenance"] = dict(attempts=2, repaired=True, raw_sha256="demo2222222222222222222222222222")
     ai_pf["LLM_COMMITTEE_v1"]["last_decision"]["provenance"] = dict(attempts=0, repaired=False, normalized=False, model_source="deterministic_average", raw_sha256="demo3333333333333333333333333333")
-    comp = dict(common_start="2026-12-17", note="Demo synthetic common window.",
-                portfolios={**{pid: dict(kind="ai", ret=p["ret_since_start"], days=2, start="2026-12-17") for pid, p in ai_pf.items()},
-                            "B_vwce": dict(kind="benchmark", ret=0.0012, days=2, start="2026-12-17"),
-                            "B_60_40": dict(kind="benchmark", ret=None, days=0, start=None)})
+    # Common-window comparison computed deterministically from the synthetic NAV histories.
+    all_hist = {pid: nav for pid, nav in seeded_series.items()}
+    for pid, p in ai_pf.items():
+        all_hist[pid] = [(d, v) for d, v in p["nav_tail"]]
+    common_start = max(min(d for d, _ in all_hist[pid]) for pid in ai_pf)
+    comp_ports = {}
+    for pid in list(ai_pf.keys()) + ["B_vwce", "B_60_40", "B_world_eq_proxy", "B_cash_HUF"]:
+        hist = [(d, v) for d, v in all_hist.get(pid, []) if d >= common_start]
+        kind = "ai" if pid in ai_pf else "benchmark"
+        if hist:
+            comp_ports[pid] = dict(kind=kind, ret=round(hist[-1][1] / hist[0][1] - 1.0, 6), days=len(hist), start=hist[0][0])
+        else:
+            comp_ports[pid] = dict(kind=kind, ret=None, days=0, start=None)
+    comp = dict(common_start=common_start, note="Demo synthetic common window; every row is measured from the same close.",
+                portfolios=comp_ports)
     _w(rdir / "ai_portfolios.json", dict(schema_version="bia.ai_portfolios/1", generated=GENERATED, data_asof=ASOF, portfolios=ai_pf,
                                           comparison=comp,
                                           reconciliation=dict(ok=True, errors=[], portfolios_checked=len(ai_pf)),

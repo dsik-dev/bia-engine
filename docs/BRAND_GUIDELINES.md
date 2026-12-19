@@ -43,18 +43,20 @@ Usage rules:
 
 | Token | Hex | Role |
 |---|---|---|
-| Obsidian | `#06080D` | Page background |
-| Graphite | `#0D131F` | Cards, surfaces |
-| Panel | `#111A29` | Secondary surfaces, table headers |
-| Line | `#1C2839` | Borders and dividers |
-| Ink | `#F1F5FB` | Headings and primary values |
-| Text | `#DCE5F2` | Body text |
-| Muted | `#9AA8BD` | Secondary labels and metadata |
-| Electric blue | `#5C9DFF` | Primary accent, links, active navigation |
+| Canvas | `#080A10` | Page background |
+| Secondary canvas | `#0B0E15` | Banded sections, secondary background |
+| Surface | `#10141D` | Cards and panels |
+| Elevated surface | `#151A25` | Hover states, secondary surfaces |
+| Border | `#242B39` | Borders and dividers |
+| Ink | `#F4F6FC` | Headings and primary values |
+| Text | `#D5DCE8` | Body text |
+| Secondary text | `#A5AEC0` | Supporting prose |
+| Muted | `#788397` | Metadata and labels |
+| Indigo | `#7C8CFF` | Primary accent, links, active navigation |
 | Violet | `#A78BFA` | Secondary accent, AI layer |
-| Emerald | `#34D399` | Positive values and healthy states |
-| Rose | `#FF7A8A` | Negative values and failures |
-| Amber | `#F5D77A` | Warnings and demo labeling |
+| Emerald | `#36D399` | Positive values and healthy states |
+| Red | `#F87171` | Negative values and failures |
+| Amber | `#FBBF24` | Warnings and demo labeling |
 
 Color never carries meaning alone: positive and negative values include signs; statuses use text labels. Contrast targets: 4.5:1 for body text, 3:1 for large text and UI boundaries.
 
@@ -70,9 +72,9 @@ Hero headings use tight tracking and weight 750-800. Numeric values use tabular 
 
 ## Layout and components
 
-- Product/dashboard uses an app shell: sticky top bar, grouped left navigation on desktop and horizontal navigation on mobile, max content width 1560 px.
+- Product/dashboard uses an app shell: shared sticky top bar with freshness and system status, an eight-view left navigation on desktop and horizontal view navigation on mobile, max content width 1600 px.
+- The private terminal groups eighteen sections into eight views: Overview, Portfolio Arena, AI Arena, Market Radar, Research Lab, Risk and Costs, Reports and System. The landing page uses a centered product hero, capability strip, public/private boundary, bento showcase, six-step operating flow, research evidence and a focused final call to action.
 - Cards have 12-14 px radius, a single subtle border and restrained shadows. No heavy gradients, no glassmorphic panels, no neon glow.
-- The public landing page has a strong hero, live product preview, concise feature cards, local-AI flow, architecture diagram, research evidence and a demo call to action.
 - Tables sit in rounded bordered scroll containers; headers are muted uppercase small labels; numeric columns are right aligned; hover is subtle.
 - Chips and badges are compact rectangles or pills and never rely on color alone.
 - Focus ring: 2 px solid electric blue with 2 px offset. Interactive targets are at least 44 px on touch layouts.
@@ -87,16 +89,16 @@ The dashboard implements the tokens in `assets/brand/design-tokens.css` through 
 - Use real screenshots of the built demo, labeled as synthetic demonstration data.
 - Prefer inline SVG and vector assets. Keep files lightweight.
 - Do not use stock photos, generic AI imagery, robot mascots or fabricated metrics.
-- Decorative chart lines in brand assets are abstract interface illustrations, not performance data.
+- Banner and social assets use a real screenshot of the synthetic demo interface, labelled as synthetic demo data. No fabricated profit charts are used.
 
 ## Asset inventory
 
 | Asset | File | Size |
 |---|---|---|
-| GitHub hero banner (dark) | `banners/github-hero.svg`, `.png` | 1600 x 420 |
-| GitHub hero banner (light) | `banners/github-hero-light.svg`, `.png` | 1600 x 420 |
-| Social preview (dark) | `social/social-preview.svg`, `.png` | 1280 x 640 |
-| Social preview (light) | `social/social-preview-light.svg`, `.png` | 1280 x 640 |
+| GitHub hero banner (dark) | `banners/github-hero.png` | 1600 x 420 |
+| GitHub hero banner (light) | `banners/github-hero-light.png` | 1600 x 420 |
+| Social preview (dark) | `social/social-preview.png` | 1280 x 640 |
+| Social preview (light) | `social/social-preview-light.png` | 1280 x 640 |
 | Architecture diagram | `diagram/architecture.svg` | 1400 x 820 |
 | Design tokens | `design-tokens.json`, `design-tokens.css` | |
-| Screenshots | `screenshots/*.png` | 1440, 768 and 375 px captures |
+| Screenshots | `screenshots/*.png` | 1440, 768 and 390 px captures of all main views |

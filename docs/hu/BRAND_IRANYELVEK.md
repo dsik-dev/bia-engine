@@ -80,7 +80,7 @@ A hero címek szoros betűközt és 750-800 súlyt használnak. A számok tábl�
 
 ## Irányítópult identitás
 
-Az irányítópult az `assets/brand/design-tokens.css` tokeneket CSS-változókon keresztül valósítja meg. Sötét-első kialakítás. A nyilvános demó a felső sávban és a szalagcímen **DEMÓ** jelölést visel; a termelési irányítópulton nincs DEMÓ badge. Az architektúra-diagram elektromos kéket használ a determinisztikus folyamra, ibolyát a helyi AI-rétegre és borostyánt a nem megbízható és validált közötti határra.
+Az irányítópult az `assets/brand/design-tokens.css` tokeneket CSS-változókon keresztül valósítja meg. Sötét-első kialakítás. A nyilvános demó a felső sávban és a szalagcímen **DEMÓ** jelölést visel; a termelési irányítópulton nincs DEMÓ badge. A privát terminál tizennyolc szakaszt nyolc nézetbe rendez: Áttekintés, Portfólió-aréna, AI-aréna, Piaci radar, Kutatólabor, Kockázat és költség, Jelentések és Rendszer. Az architektúra-diagram elektromos kéket használ a determinisztikus folyamra, ibolyát a helyi AI-rétegre és borostyánt a nem megbízható és validált közötti határra.
 
 ## Képi elemek
 
@@ -93,10 +93,10 @@ Az irányítópult az `assets/brand/design-tokens.css` tokeneket CSS-változóko
 
 | Eszköz | Fájl | Méret |
 |---|---|---|
-| GitHub hero banner (sötét) | `banners/github-hero.svg`, `.png` | 1600 x 420 |
-| GitHub hero banner (világos) | `banners/github-hero-light.svg`, `.png` | 1600 x 420 |
-| Közösségi előnézet (sötét) | `social/social-preview.svg`, `.png` | 1280 x 640 |
-| Közösségi előnézet (világos) | `social/social-preview-light.svg`, `.png` | 1280 x 640 |
+| GitHub hero banner (sötét) | `banners/github-hero.png` | 1600 x 420 |
+| GitHub hero banner (világos) | `banners/github-hero-light.png` | 1600 x 420 |
+| Közösségi előnézet (sötét) | `social/social-preview.png` | 1280 x 640 |
+| Közösségi előnézet (világos) | `social/social-preview-light.png` | 1280 x 640 |
 | Architektúra-diagram | `diagram/architecture.svg` | 1400 x 820 |
 | Design tokenek | `design-tokens.json`, `design-tokens.css` | |
 | Képernyőképek | `screenshots/*.png` | 1440, 768 és 375 px |

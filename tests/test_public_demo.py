@@ -178,15 +178,38 @@ def test_public_landing_page_is_bilingual_and_points_to_demo():
     root = Path(__file__).resolve().parents[1]
     html = (root / "site" / "index.html").read_text(encoding="utf-8")
     assert "BIA Engine" in html and "Research. Execute. Evolve." in html
-    assert 'Research.</span><span>Execute.</span><span class="accent">Evolve.</span>' in html
-    assert 'Kutatás.</span><span>Végrehajtás.</span><span class="accent">Fejlődés.</span>' in html
+    assert '<span class="line">Run your own</span><span class="line grad">AI investment lab.</span>' in html
+    assert '<span class="line">Futtassa saját</span><span class="line grad">AI-befektetési laborját.</span>' in html
     assert 'data-set-lang="en"' in html and 'data-set-lang="hu"' in html
-    assert "demo/index.html" in html
+    assert "demo/index.html" in html and "demo/index.html#en-ai-portfolio" in html
     assert "synthetic" in html.lower() and "szintetikus" in html.lower()
-    assert "assets/brand/diagram/architecture.svg" in html
+    assert "What is public. What stays private." in html and "Mi nyilvános, és mi marad privát." in html
+    assert "flow-step" in html and html.count('class="flow-step') >= 12  # 6 steps in both languages
     assert "assets/screenshots/dashboard-en-overview.png" in html
+    assert "assets/screenshots/dashboard-en-ai-portfolios.png" in html
+    assert "assets/screenshots/dashboard-en-performance.png" in html
+    assert "assets/screenshots/dashboard-hu-overview.png" in html
     assert "https://github.com/dsik-dev/bia-engine" in html
+    # every referenced local asset exists in the public package
+    for rel in re.findall(r'(?:src|href)="(assets/[^"#]+)"', html):
+        assert (root / rel).is_file(), rel
     # no external scripts, styles or images; links are user-initiated
     assert not re.search(r'<(script|img|link)[^>]+(src|href)="https?://', html)
     ids = re.findall(r'\sid="([^"]+)"', html)
     assert len(ids) == len(set(ids)), [x for x in set(ids) if ids.count(x) > 1]
+
+
+def test_public_demo_history_is_consistent_and_complete(tmp_path):
+    """Regression: the chart must use the full synthetic history, not only the latest tail."""
+    out = _build(tmp_path / "demo")
+    html = (out / "index.html").read_text(encoding="utf-8")
+    payload = json.loads(re.search(r'<script type="application/json" id="en-chart-data">(.*?)</script>', html, re.S).group(1))
+    assert len(payload["series"]) == 16
+    assert max(len(s["dates"]) for s in payload["series"]) == 60
+    assert not (out / "data" / "state" / "contributions.json").exists()
+    ai = json.loads((out / "data" / "reports" / "ai_portfolios.json").read_text(encoding="utf-8"))
+    assert ai["comparison"]["common_start"] == "2026-12-16"
+    assert ai["comparison"]["portfolios"]["B_60_40"]["ret"] is not None
+    paper = json.loads((out / "data" / "reports" / "paper_summary.json").read_text(encoding="utf-8"))
+    rets = [p["ret_since_start"] for p in list(paper["portfolios"].values()) + list(ai["portfolios"].values())]
+    assert any(r > 0 for r in rets) and any(r < 0 for r in rets)

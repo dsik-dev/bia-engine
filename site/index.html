@@ -3,417 +3,754 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BIA Engine – Research. Execute. Evolve.</title>
-<meta name="description" content="BIA Engine is a local-first quantitative research and autonomous paper-trading platform: 16 paper portfolios, 3 local AI models and a committee behind deterministic gates, running on a Raspberry Pi 5.">
+<title>BIA Engine | Run your own AI investment lab</title>
+<meta name="description" content="BIA Engine is a local-first quantitative research and autonomous paper-trading platform. Compare local AI portfolio managers, quantitative strategies and passive benchmarks on your own hardware, without recurring cloud AI fees.">
 <meta name="color-scheme" content="dark">
+<meta property="og:title" content="BIA Engine | Run your own AI investment lab">
+<meta property="og:description" content="Local-first quantitative research and autonomous paper trading. 16 paper portfolios, 3 local AI models and a committee, deterministic gates, Raspberry Pi 5. Bilingual synthetic demo.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/brand/social/social-preview.png">
 <link rel="icon" href="assets/brand/logo/favicon.svg">
+<link rel="preload" as="image" href="assets/screenshots/dashboard-en-overview.png">
 <style>
-:root{color-scheme:dark;--bg:#06080D;--bg2:#090D15;--surface:#0D131F;--panel:#111A29;--panel2:#162235;--ink:#F1F5FB;--text:#DCE5F2;--muted:#9AA8BD;--faint:#7C8CA3;--line:#1C2839;--line2:#2A3B52;--accent:#5C9DFF;--violet:#A78BFA;--teal:#34D399;--amber:#F5D77A;--rose:#FF7A8A;--font:"Inter","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root{
+  color-scheme:dark;
+  --canvas:#080A10;--canvas-2:#0B0E15;--surface:#10141D;--surface-2:#151A25;--surface-3:#1A2130;
+  --border:#242B39;--border-soft:#1A2231;--border-strong:#33405A;
+  --ink:#F4F6FC;--text:#D5DCE8;--text-2:#A5AEC0;--muted:#788397;
+  --accent:#7C8CFF;--accent-bright:#9AA6FF;--accent-2:#A78BFA;--accent-ink:#070910;
+  --pos:#36D399;--neg:#F87171;--warn:#FBBF24;
+  --font:"Inter","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --container:1240px;--radius-sm:8px;--radius:14px;--radius-lg:20px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(800px 420px at 78% -80px,rgba(92,157,255,.14),transparent 70%),radial-gradient(620px 360px at 10% 22%,rgba(167,139,250,.07),transparent 72%);z-index:-1}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--accent);color:#05070C;padding:10px 14px;border-radius:8px;font-weight:700;transition:top .15s}
-.skip:focus{top:8px}
-.grid-bg{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;background-position:center top}
-.nav-wrap{position:sticky;top:0;z-index:40;background:rgba(6,8,13,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-.nav{max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:18px}
-.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:15px;text-decoration:none;white-space:nowrap}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--canvas)}
+body{background:var(--canvas);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:
+  radial-gradient(900px 480px at 50% -120px,rgba(124,140,255,.16),transparent 70%),
+  radial-gradient(620px 380px at 88% 28%,rgba(167,139,250,.07),transparent 72%)}
+a{color:var(--accent-bright);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent-bright);outline-offset:3px;border-radius:8px}
+img{max-width:100%;height:auto;display:block}
+button{font:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-70px;z-index:100;background:var(--accent);color:var(--accent-ink);padding:10px 14px;border-radius:8px;font-weight:700;transition:top .15s ease}
+.skip:focus{top:10px}
+.lang-pane[hidden]{display:none}
+
+/* navigation */
+.nav-wrap{position:sticky;top:0;z-index:50;background:rgba(8,10,16,.8);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(36,43,57,.75)}
+.nav{max-width:var(--container);margin:0 auto;padding:0 28px;min-height:66px;display:flex;align-items:center;gap:20px;position:relative}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;letter-spacing:.09em;text-transform:uppercase;font-size:14px;text-decoration:none;white-space:nowrap;flex:none}
 .brand:hover{text-decoration:none}
 .brand svg{display:block;flex:none}
-.brand em{font-style:normal;color:var(--accent);font-size:11px;letter-spacing:.18em;margin-left:2px}
-.nav-links{display:flex;align-items:center;gap:2px;margin-left:14px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-.nav-links::-webkit-scrollbar{display:none}
-.nav-links a{color:var(--muted);font-size:13.5px;font-weight:550;padding:8px 11px;border-radius:8px;white-space:nowrap}
-.nav-links a:hover{color:var(--ink);background:var(--panel);text-decoration:none}
+.brand .engine{color:var(--accent-bright);font-weight:700}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:16px}
+.nav-links a{display:inline-flex;align-items:center;min-height:40px;color:var(--text-2);font-size:13.5px;font-weight:550;padding:0 12px;border-radius:8px;white-space:nowrap;transition:color .15s ease,background .15s ease}
+.nav-links a:hover{color:var(--ink);background:var(--surface);text-decoration:none}
+.nav-links .nav-mobile-only{display:none}
 .nav-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
-.lang-switch{display:inline-flex;border:1px solid var(--line2);border-radius:10px;background:var(--surface);padding:3px;gap:3px}
-.lang-btn{font:inherit;font-size:12px;font-weight:750;letter-spacing:.06em;min-width:42px;min-height:38px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:var(--muted);cursor:pointer}
-.lang-btn[aria-pressed="true"]{background:var(--accent);color:#05070C}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:650;font-size:14px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);white-space:nowrap;transition:background .15s,border-color .15s,transform .15s}
-.btn:hover{text-decoration:none;background:var(--panel2);border-color:#3A4F6E}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#05070C}
-.btn.primary:hover{background:#79ADFF;border-color:#79ADFF}
+.lang-switch{display:inline-flex;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:3px;gap:2px}
+.lang-btn{font-size:11.5px;font-weight:750;letter-spacing:.06em;min-width:42px;min-height:36px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:var(--text-2);cursor:pointer;transition:background .15s ease,color .15s ease}
+.lang-btn:hover{color:var(--ink)}
+.lang-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:650;font-size:14px;border:1px solid var(--border);background:var(--surface);color:var(--ink);white-space:nowrap;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.btn:hover{text-decoration:none;background:var(--surface-2);border-color:var(--border-strong);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:var(--accent-bright);border-color:var(--accent-bright)}
 .btn.ghost{background:transparent}
 .btn.small{min-height:38px;padding:0 13px;font-size:13px}
-.hero{max-width:1200px;margin:0 auto;padding:72px 24px 54px;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:44px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
-.eyebrow::before{content:"";width:18px;height:2px;background:var(--accent);border-radius:2px}
-h1{font-size:clamp(46px,6.6vw,84px);line-height:.98;letter-spacing:-.045em;font-weight:800;color:var(--ink);margin-bottom:22px}
-h1 span{display:block}
-h1 .accent{color:var(--accent)}
-.hero p.lead{font-size:18px;line-height:1.6;color:var(--muted);max-width:56ch;margin-bottom:26px}
-.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-.hero-meta{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:8px;padding:5px 9px;font-size:11.5px;font-weight:600;letter-spacing:.02em}
-.chip b{color:var(--text);font-weight:700}
-.preview-shell{position:relative}
-.preview-frame{border:1px solid var(--line2);border-radius:16px;background:var(--surface);padding:8px;box-shadow:0 28px 70px rgba(0,0,0,.45)}
-.preview-frame img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
-.preview-bar{display:flex;align-items:center;gap:8px;padding:4px 4px 10px;color:var(--faint);font-size:11px;font-family:var(--mono)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
-.preview-badge{position:absolute;left:-14px;bottom:22px;display:flex;align-items:center;gap:8px;background:#101A2B;border:1px solid var(--line2);border-radius:10px;padding:9px 12px;font-size:12px;font-weight:650;color:var(--text);box-shadow:0 14px 34px rgba(0,0,0,.4)}
-.preview-badge i{width:7px;height:7px;border-radius:50%;background:var(--teal);display:block}
-.metrics{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(9,13,21,.55)}
-.metrics-inner{max-width:1200px;margin:0 auto;padding:22px 24px;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
-.metric strong{display:block;font-size:24px;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
-.metric span{font-size:12px;color:var(--muted)}
-.metric strong.accent{color:var(--accent)}.metric strong.teal{color:var(--teal)}.metric strong.violet{color:var(--violet)}
-section.block{max-width:1200px;margin:0 auto;padding:78px 24px 12px}
-.sec-head{max-width:760px;margin-bottom:30px}
-.sec-tag{font-size:11.5px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-h2{font-size:clamp(30px,4vw,46px);line-height:1.06;letter-spacing:-.035em;color:var(--ink);font-weight:780;margin-bottom:14px}
-.sec-head p{font-size:16.5px;color:var(--muted);line-height:1.6}
-.feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.card{background:linear-gradient(160deg,#101A2B 0%,#0C121D 100%);border:1px solid var(--line);border-radius:14px;padding:20px}
-.card .ico{width:34px;height:34px;border-radius:9px;border:1px solid var(--line2);background:var(--surface);display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:14px}
-.card .ico svg{width:18px;height:18px;display:block}
-.card h3{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.01em;margin-bottom:7px}
-.card p{font-size:13.5px;color:var(--muted);line-height:1.55}
-.card.wide{grid-column:span 2}
-.card.violet .ico{color:var(--violet)}.card.teal .ico{color:var(--teal)}.card.amber .ico{color:var(--amber)}
-.ai-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:30px;align-items:start}
-.flow{display:grid;gap:10px}
-.flow-step{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
-.flow-num{flex:none;width:28px;height:28px;border-radius:8px;background:rgba(92,157,255,.14);border:1px solid rgba(92,157,255,.4);color:var(--accent);font-size:12px;font-weight:750;display:flex;align-items:center;justify-content:center}
-.flow-step h3{font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:3px}
-.flow-step p{font-size:13px;color:var(--muted);line-height:1.5}
-.gate-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
-.gate-panel h3{font-size:13px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-.rule-list{display:grid;gap:9px;margin-bottom:18px}
-.rule-list div{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--text)}
-.rule-list div::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);flex:none}
-.arch-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:var(--bg2);margin-top:14px}
-.research-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
-.research-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
-.research-card .num{font-size:28px;font-weight:800;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;display:block;margin-bottom:4px}
-.research-card p{font-size:13px;color:var(--muted)}
-.status-strip{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--muted)}
+.menu-btn{display:none;width:40px;height:40px;border:1px solid var(--border);border-radius:9px;background:var(--surface);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.menu-btn span{display:block;width:16px;height:1.5px;background:var(--ink);border-radius:2px;transition:transform .15s ease,opacity .15s ease}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(3.25px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){transform:translateY(-3.25px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;padding:84px 0 0;text-align:center}
+.hero::before{content:"";position:absolute;left:50%;top:0;width:min(1100px,92vw);height:560px;transform:translateX(-50%);pointer-events:none;background-image:linear-gradient(rgba(124,140,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(124,140,255,.07) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at 50% 18%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 18%,#000 0%,transparent 70%);z-index:-1}
+.container{max-width:var(--container);margin:0 auto;padding:0 28px}
+.hero-inner{max-width:980px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-bright);background:rgba(124,140,255,.08);border:1px solid rgba(124,140,255,.28);border-radius:999px;padding:7px 13px;margin-bottom:24px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--pos);box-shadow:0 0 0 3px rgba(54,211,153,.16);display:block}
+h1{font-size:clamp(46px,7vw,84px);line-height:.99;letter-spacing:-.048em;font-weight:800;color:var(--ink);margin-bottom:24px}
+h1 .line{display:block}
+h1 .grad{color:#AEB9FF}
+.hero .lead{font-size:clamp(17px,2vw,20px);line-height:1.55;color:var(--text-2);max-width:700px;margin:0 auto 30px}
+.cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:20px}
+.cta-row .btn{min-height:48px;padding:0 22px;font-size:15px}
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:550}
+.pill b{color:var(--ink);font-weight:650}
+.hero-visual{position:relative;max-width:1160px;margin:58px auto 0}
+.hero-visual::before{content:"";position:absolute;inset:8% 6% -4%;background:radial-gradient(ellipse at 50% 50%,rgba(124,140,255,.22),rgba(167,139,250,.08) 44%,transparent 72%);filter:blur(46px);z-index:-1;pointer-events:none}
+.frame{position:relative;border:1px solid var(--border-strong);border-radius:18px;background:linear-gradient(180deg,#131A27,#0C1119);padding:8px;box-shadow:0 34px 90px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.04) inset;text-align:left}
+.frame-bar{display:flex;align-items:center;gap:8px;padding:4px 6px 10px;color:var(--muted);font-family:var(--mono);font-size:11px}
+.frame-bar .dots{display:inline-flex;gap:5px;margin-right:4px}
+.frame-bar .dots i{width:8px;height:8px;border-radius:50%;background:#2A3548;display:block}
+.frame-bar .url{margin-left:auto;border:1px solid var(--border-soft);background:rgba(8,10,16,.6);border-radius:6px;padding:2px 9px;color:var(--text-2);white-space:nowrap}
+.frame img{border-radius:10px;border:1px solid var(--border-soft);width:100%;height:auto}
+.float-card{position:absolute;display:flex;align-items:center;gap:10px;background:rgba(14,19,29,.94);border:1px solid var(--border-strong);border-radius:12px;padding:10px 13px;box-shadow:0 16px 40px rgba(0,0,0,.45);font-size:12px;color:var(--text-2);text-align:left;backdrop-filter:blur(10px)}
+.float-card b{display:block;color:var(--ink);font-size:13px;line-height:1.3}
+.float-card .ic{width:30px;height:30px;border-radius:8px;border:1px solid rgba(124,140,255,.35);background:rgba(124,140,255,.12);display:flex;align-items:center;justify-content:center;color:var(--accent-bright);font-family:var(--mono);font-size:11px;font-weight:700;flex:none}
+.float-left{left:-28px;bottom:36px}
+.float-right{right:-26px;bottom:118px}
+.hero-caption{color:var(--muted);font-size:12px;margin-top:14px;text-align:center}
+
+/* capability strip */
+.capabilities{margin-top:72px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(11,14,21,.62)}
+.cap-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.cap{padding:26px 22px;border-left:1px solid var(--border-soft);min-width:0}
+.cap:first-child{border-left:0;padding-left:0}
+.cap-num{display:block;font-size:clamp(26px,3vw,36px);font-weight:780;letter-spacing:-.035em;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums;margin-bottom:5px}
+.cap-num.accent{color:var(--accent-bright)}.cap-num.violet{color:var(--accent-2)}.cap-num.green{color:var(--pos)}
+.cap-title{font-size:13.5px;font-weight:650;color:var(--text);margin-bottom:2px}
+.cap-sub{font-size:12px;color:var(--muted);line-height:1.45}
+.cap-foot{padding:0 0 16px;color:var(--muted);font-size:11.5px;line-height:1.5}
+
+/* sections */
+.section{padding:96px 0 0}
+.section-head{max-width:780px;margin-bottom:40px}
+.kicker{font-size:11px;font-weight:750;letter-spacing:.17em;text-transform:uppercase;color:var(--accent-bright);margin-bottom:12px}
+h2{font-size:clamp(32px,4.2vw,48px);line-height:1.06;letter-spacing:-.038em;font-weight:780;color:var(--ink);margin-bottom:14px}
+.section-head p{font-size:16.5px;line-height:1.62;color:var(--text-2);max-width:680px}
+
+/* public / private boundary */
+.boundary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.boundary-card{position:relative;border:1px solid var(--border);border-radius:var(--radius-lg);background:linear-gradient(160deg,#111621 0%,#0B0F17 100%);padding:26px 26px 24px;overflow:hidden}
+.boundary-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--pos)}
+.boundary-card.private::before{background:var(--warn)}
+.boundary-tag{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-bottom:14px;border:1px solid rgba(54,211,153,.32);color:var(--pos);background:rgba(54,211,153,.08)}
+.boundary-card.private .boundary-tag{border-color:rgba(251,191,36,.3);color:var(--warn);background:rgba(251,191,36,.07)}
+.boundary-card h3{font-size:19px;font-weight:720;letter-spacing:-.02em;color:var(--ink);margin-bottom:8px}
+.boundary-card p{font-size:14px;color:var(--text-2);line-height:1.6}
+.boundary-card ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:5px}
+.boundary-card li{font-size:12.5px;color:var(--text-2);padding-left:16px;position:relative}
+.boundary-card li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--pos)}
+.boundary-card.private li::before{background:var(--warn)}
+
+/* bento product showcase */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.feature{grid-column:span 6;display:flex;flex-direction:column;gap:16px;border:1px solid var(--border);border-radius:var(--radius-lg);background:linear-gradient(165deg,#111722 0%,#0C1018 100%);padding:24px;min-width:0;box-shadow:0 20px 48px rgba(0,0,0,.18)}
+.feature.span-7{grid-column:span 7}.feature.span-5{grid-column:span 5}
+.feature-tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-bright);margin-bottom:10px}
+.feature-tag::before{content:"";width:14px;height:2px;background:var(--accent);border-radius:2px}
+.feature h3{font-size:clamp(20px,2.2vw,25px);line-height:1.15;letter-spacing:-.03em;font-weight:740;color:var(--ink);margin-bottom:8px}
+.feature p{font-size:14px;line-height:1.62;color:var(--text-2);max-width:62ch}
+.feature-list{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding:0}
+.feature-list li{font-size:11.5px;font-weight:600;color:var(--text);border:1px solid var(--border);background:rgba(8,11,17,.55);border-radius:7px;padding:4px 8px}
+.feature-shot{margin-top:auto;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#0A0E16;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.feature-shot img{width:100%;height:auto}
+.feature-link{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;color:var(--accent-bright);margin-top:2px;align-self:flex-start;min-height:28px}
+.check-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:0}
+.check-list li{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border-soft);font-size:13.5px;color:var(--text)}
+.check-list li:last-child{border-bottom:0}
+.check-list .k{font-family:var(--mono);font-size:10px;color:var(--accent-bright);padding-top:3px;min-width:20px}
+.check-list b{display:block;color:var(--ink);font-weight:650;font-size:13px;margin-bottom:1px}
+.check-list span{color:var(--muted);font-size:12px;line-height:1.45}
+.static-proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+.static-proof div{border:1px solid var(--border);border-radius:11px;background:rgba(8,11,17,.55);padding:13px 14px}
+.static-proof b{display:block;font-size:22px;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.15}
+.static-proof span{font-size:11.5px;color:var(--muted);line-height:1.4;display:block;margin-top:3px}
+
+/* how it works */
+.how{background:var(--canvas-2);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);margin-top:96px;padding:92px 0}
+.flow-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:flex-end;margin-bottom:28px}
+.lane-chips{display:flex;flex-wrap:wrap;gap:7px}
+.lane-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);border-radius:999px;padding:5px 11px;font-size:11.5px;color:var(--text-2);background:var(--surface)}
+.lane-chip i{width:6px;height:6px;border-radius:50%;background:var(--pos);display:block}
+.lane-chip.pc i{background:var(--accent-2)}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:step}
+.flow-step{position:relative;border:1px solid var(--border);border-radius:13px;background:linear-gradient(170deg,#121925 0%,#0C1119 100%);padding:16px 14px 15px;min-width:0}
+.flow-step.pc{border-color:rgba(167,139,250,.36);background:linear-gradient(170deg,#171629 0%,#0D0F1A 100%)}
+.flow-step:not(:last-child)::after{content:"";position:absolute;right:-10px;top:50%;width:10px;height:1px;background:var(--border-strong)}
+.flow-num{font-family:var(--mono);font-size:10px;color:var(--accent-bright);letter-spacing:.08em;margin-bottom:8px;display:block}
+.flow-step.pc .flow-num{color:var(--accent-2)}
+.flow-step h3{font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--ink);line-height:1.25;margin-bottom:5px}
+.flow-step p{font-size:11.8px;line-height:1.5;color:var(--text-2)}
+.offline{display:flex;gap:14px;align-items:flex-start;margin-top:22px;border:1px solid var(--border);border-left:3px solid var(--pos);border-radius:12px;background:var(--surface);padding:16px 18px}
+.offline .dot{width:9px;height:9px;border-radius:50%;background:var(--pos);margin-top:6px;flex:none;box-shadow:0 0 0 4px rgba(54,211,153,.13)}
+.offline b{color:var(--ink);font-weight:680}
+.offline p{font-size:13.5px;color:var(--text-2);line-height:1.58;margin:0}
+
+/* research */
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.metric{border:1px solid var(--border);border-radius:var(--radius);background:linear-gradient(165deg,#111722,#0C1018);padding:20px}
+.metric b{display:block;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.04em;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:6px}
+.metric span{font-size:12.5px;color:var(--text-2);line-height:1.5;display:block}
+.status-strip{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:14px 16px;font-size:13px;color:var(--text-2);line-height:1.55}
+.status-strip .dot{width:8px;height:8px;border-radius:50%;background:var(--warn);margin-top:6px;flex:none}
 .status-strip b{color:var(--ink)}
-.badge-warn{display:inline-flex;align-items:center;gap:6px;border:1px solid #7A5C16;background:#221A08;color:var(--amber);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700}
-.cta-band{margin:78px auto 0;max-width:1200px;padding:0 24px}
-.cta-inner{background:linear-gradient(140deg,#101F38 0%,#0D131F 60%);border:1px solid #26446E;border-radius:18px;padding:38px 34px;display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
-.cta-inner h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:8px}
-.cta-inner p{color:var(--muted);font-size:15px;max-width:58ch}
-.cta-actions{display:flex;gap:10px;flex-wrap:wrap}
-footer{border-top:1px solid var(--line);margin-top:64px;padding:30px 24px 40px}
-.foot{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:flex-start}
-.foot-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px}
-.foot-links a{color:var(--muted)}.foot-links a:hover{color:var(--ink)}
-.foot small{display:block;color:var(--faint);font-size:11.5px;max-width:620px;line-height:1.55}
-.lang-pane[hidden]{display:none}
-@media(max-width:980px){
- .hero{grid-template-columns:1fr;padding-top:52px;gap:30px}
- .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.wide{grid-column:span 2}
- .ai-layout{grid-template-columns:1fr}
- .metrics-inner{grid-template-columns:repeat(3,1fr)}
- .nav-links{display:none}
+
+/* docs */
+.docs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.doc-card{display:flex;flex-direction:column;gap:5px;border:1px solid var(--border);border-radius:13px;background:var(--surface);padding:17px 17px 15px;color:var(--text);transition:border-color .15s ease,background .15s ease,transform .15s ease}
+.doc-card:hover{border-color:var(--border-strong);background:var(--surface-2);text-decoration:none;transform:translateY(-2px)}
+.doc-card b{font-size:13.5px;font-weight:680;color:var(--ink)}
+.doc-card span{font-size:12px;color:var(--muted);line-height:1.5}
+.doc-card em{font-style:normal;font-size:11.5px;color:var(--accent-bright);margin-top:6px}
+
+/* final cta */
+.cta-wrap{padding:96px 0 0}
+.cta{position:relative;overflow:hidden;border:1px solid #2C3B5C;border-radius:22px;background:linear-gradient(150deg,#131F38 0%,#0D1320 58%,#121426 100%);padding:54px 32px;text-align:center}
+.cta::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(124,140,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(124,140,255,.07) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 72%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 72%);pointer-events:none}
+.cta>*{position:relative}
+.cta h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:10px}
+.cta p{color:var(--text-2);font-size:15.5px;max-width:600px;margin:0 auto 24px}
+.cta .cta-row{margin-bottom:0}
+
+/* footer */
+footer{border-top:1px solid var(--border);margin-top:88px;padding:38px 0 42px}
+.foot{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+.foot-brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;letter-spacing:.09em;text-transform:uppercase;font-size:14px;margin-bottom:10px}
+.foot p{font-size:12.5px;color:var(--muted);line-height:1.6;max-width:62ch}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:flex-end;font-size:12.5px}
+.foot-links a{color:var(--text-2)}
+.foot-links a:hover{color:var(--ink)}
+.foot-note{grid-column:1/-1;border-top:1px solid var(--border-soft);padding-top:16px;color:var(--muted);font-size:11.5px;line-height:1.55;max-width:90ch}
+
+/* responsive */
+@media(max-width:1120px){
+  .flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .flow-step::after{display:none}
+  .docs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .float-left{left:-8px;bottom:20px}.float-right{right:-8px;top:54px}
 }
-@media(max-width:640px){
- .nav{padding:0 14px;height:58px;gap:10px}.brand{font-size:14px}.brand em{font-size:10px;letter-spacing:.12em}
- .hero{padding:40px 16px 36px}
- .metrics-inner{padding:18px 16px;grid-template-columns:repeat(2,1fr)}
- section.block,.cta-band{padding-left:16px;padding-right:16px}
- section.block{padding-top:56px}
- .feature-grid,.research-grid{grid-template-columns:1fr}.card.wide{grid-column:auto}
- .preview-badge{left:8px;bottom:10px;font-size:11px;padding:7px 10px}
- .cta-inner{padding:26px 20px}
- .foot{padding:0}
+@media(max-width:980px){
+  .nav-links{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;margin:0;padding:10px 18px 14px;background:#080A10;border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;gap:2px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+  .nav-links.is-open{display:flex}
+  .nav-links a{min-height:46px;padding:0 10px}
+  .nav-links .nav-mobile-only{display:inline-flex}
+  .menu-btn{display:inline-flex}
+  .nav-desk{display:none}
+  .feature.span-7,.feature.span-5{grid-column:span 6}
+  .bento .feature{grid-column:span 12}
+  .feature.span-5 .feature-shot{max-height:none}
+  .boundary-grid{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr}
+  .foot-links{justify-content:flex-start}
+}
+@media(max-width:760px){
+  .container{padding:0 18px}
+  .nav{padding:0 16px;min-height:60px;gap:10px}
+  .brand{font-size:13px;letter-spacing:.07em}
+  .brand svg{width:28px;height:28px}
+  .lang-btn{min-width:38px;min-height:36px;padding:0 8px}
+  .hero{padding-top:48px}
+  .eyebrow{font-size:10px;letter-spacing:.12em;padding:6px 10px;margin-bottom:18px}
+  h1{letter-spacing:-.042em}
+  .hero .lead{font-size:16px}
+  .cta-row .btn{min-height:46px;padding:0 17px;font-size:14px}
+  .hero-visual{margin-top:38px}
+  .float-card{display:none}
+  .frame{padding:6px;border-radius:13px}
+  .frame-bar .url{display:none}
+  .cap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cap{padding:18px 14px;border-left:1px solid var(--border-soft);border-top:1px solid var(--border-soft)}
+  .cap:nth-child(odd){border-left:0;padding-left:0}
+  .cap:nth-child(-n+2){border-top:0}
+  .cap-num{font-size:27px}
+  .section{padding-top:68px}
+  .section-head{margin-bottom:28px}
+  .section-head p{font-size:15px}
+  .bento{gap:12px}
+  .feature{padding:18px;border-radius:16px}
+  .feature h3{font-size:21px}
+  .how{margin-top:68px;padding:64px 0}
+  .flow{grid-template-columns:1fr 1fr;gap:9px}
+  .flow-top{margin-bottom:20px}
+  .offline{padding:14px}
+  .metrics{grid-template-columns:1fr;gap:10px}
+  .docs-grid{grid-template-columns:1fr}
+  .cta-wrap{padding-top:68px}
+  .cta{padding:34px 18px;border-radius:18px}
+  .cta p{font-size:14px}
+  footer{margin-top:64px}
+}
+@media(max-width:500px){
+  .flow{grid-template-columns:1fr}
+  .cap-grid{grid-template-columns:1fr 1fr}
+  .static-proof{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="nav-wrap">
+
+<header class="nav-wrap">
  <nav class="nav" aria-label="Main navigation">
   <a class="brand" href="#main" aria-label="BIA Engine home">
-   <svg viewBox="0 0 32 32" width="30" height="30" role="img" aria-label="BIA Engine"><title>BIA Engine</title><rect x="1" y="1" width="30" height="30" rx="8" fill="#0C1525" stroke="#243B5E"/><path d="M8.4 22.6V9.4h6.2c3.3 0 5.2 1.5 5.2 3.9 0 1.5-.8 2.6-2.2 3.2 1.8.5 3 1.8 3 3.5 0 2.7-2.1 4.5-5.8 4.5H8.4zm4.1-7.1h2c1.2 0 1.9-.6 1.9-1.5s-.7-1.5-1.9-1.5h-2v3zm0 5.5h2.4c1.3 0 2.1-.6 2.1-1.6s-.8-1.6-2.1-1.6h-2.4v3.2z" fill="#EEF4FF"/><path d="M23.4 9.1 27.7 16l-4.3 6.9" fill="none" stroke="#5C9DFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   BIA <em>Engine</em>
+   <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="8" fill="#0C1525" stroke="#2B3B56"/><path d="M8.4 22.6V9.4h6.2c3.3 0 5.2 1.5 5.2 3.9 0 1.5-.8 2.6-2.2 3.2 1.8.5 3 1.8 3 3.5 0 2.7-2.1 4.5-5.8 4.5H8.4zm4.1-7.1h2c1.2 0 1.9-.6 1.9-1.5s-.7-1.5-1.9-1.5h-2v3zm0 5.5h2.4c1.3 0 2.1-.6 2.1-1.6s-.8-1.6-2.1-1.6h-2.4v3.2z" fill="#EEF4FF"/><path d="M23.4 9.1 27.7 16l-4.3 6.9" fill="none" stroke="#7C8CFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   BIA <span class="engine">Engine</span>
   </a>
-  <div class="nav-links">
-   <a href="#features" data-en="Platform" data-hu="Platform">Platform</a>
-   <a href="#ai" data-en="Local AI" data-hu="Helyi AI">Local AI</a>
-   <a href="#architecture" data-en="Architecture" data-hu="Architektúra">Architecture</a>
-   <a href="#research" data-en="Research" data-hu="Kutatás">Research</a>
-   <a href="demo/index.html" data-en="Live demo" data-hu="Élő demó">Live demo</a>
-   <a href="https://github.com/dsik-dev/bia-engine" rel="noopener">GitHub</a>
+  <div class="nav-links" id="nav-menu">
+   <a href="#product-en" data-section="product" data-en="Product" data-hu="Termék">Product</a>
+   <a href="#how-en" data-section="how" data-en="How it works" data-hu="Hogyan működik">How it works</a>
+   <a href="#research-en" data-section="research" data-en="Research" data-hu="Kutatás">Research</a>
+   <a href="#docs-en" data-section="docs" data-en="Docs" data-hu="Dokumentáció">Docs</a>
+   <a class="nav-mobile-only" href="https://github.com/dsik-dev/bia-engine" rel="noopener">GitHub</a>
+   <a class="nav-mobile-only" href="demo/index.html" data-en="Explore demo" data-hu="Demó megnyitása">Explore demo</a>
   </div>
   <div class="nav-actions">
    <div class="lang-switch" role="group" aria-label="Language">
     <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
     <button type="button" class="lang-btn" data-set-lang="hu" aria-pressed="false">HU</button>
    </div>
+   <a class="btn ghost small nav-desk" href="https://github.com/dsik-dev/bia-engine" rel="noopener">GitHub</a>
+   <a class="btn primary small nav-desk" href="demo/index.html" data-en="Explore demo" data-hu="Demó megnyitása">Explore demo</a>
+   <button type="button" class="menu-btn" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu"><span></span><span></span></button>
   </div>
  </nav>
-</div>
+</header>
+
 <main id="main">
-<div id="top" class="lang-pane" data-lang-pane="en">
- <section class="hero">
-  <div>
-   <div class="eyebrow">Local-first quantitative research &amp; autonomous paper trading</div>
-   <h1><span>Research.</span><span>Execute.</span><span class="accent">Evolve.</span></h1>
-   <p class="lead">BIA Engine brings sixteen independent paper portfolios, three local AI models and an equal-weight investment committee into one terminal. Deterministic gates, transparent costs and a Raspberry Pi 5 daily cycle. Paper only, zero paid AI inference fees.</p>
-   <div class="hero-cta">
-    <a class="btn primary" href="demo/index.html">Open live demo <span aria-hidden="true">→</span></a>
-    <a class="btn" href="https://github.com/dsik-dev/bia-engine" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
-    <a class="btn ghost" href="#architecture">Architecture</a>
-   </div>
-   <div class="hero-meta">
-    <span class="chip"><b>PAPER ONLY</b> · no real orders</span>
-    <span class="chip"><b>SYNTHETIC DEMO</b> · offline</span>
-    <span class="chip"><b>MIT</b> showcase layer</span>
-   </div>
-  </div>
-  <div class="preview-shell">
-   <div class="preview-frame">
-    <div class="preview-bar"><span class="dot"></span> BIA ENGINE · PORTFOLIO TERMINAL · DEMO DATA</div>
-    <img src="assets/screenshots/dashboard-en-overview.png" alt="BIA Engine portfolio terminal overview with synthetic demonstration data" width="1440" height="900">
-   </div>
-   <div class="preview-badge"><i></i> Synthetic demo · live on GitHub Pages</div>
-  </div>
- </section>
- <div class="metrics">
-  <div class="metrics-inner">
-   <div class="metric"><strong class="accent">16</strong><span>Independent paper portfolios</span></div>
-   <div class="metric"><strong class="violet">3 + 1</strong><span>Local models + committee</span></div>
-   <div class="metric"><strong class="teal">Pi 5</strong><span>Autonomous daily cycle</span></div>
-   <div class="metric"><strong>EN / HU</strong><span>Complete bilingual UI</span></div>
-   <div class="metric"><strong class="accent">0</strong><span>Recurring paid AI fees</span></div>
-  </div>
- </div>
- <section class="block" id="features">
-  <div class="sec-head">
-   <div class="sec-tag">Platform</div>
-   <h2>One terminal. Every portfolio.</h2>
-   <p>A modern trading terminal for quantitative research and paper allocation. The important numbers are immediately visible: NAV, paper P&amp;L, active AI managers, holdings, latest executions, costs and system health.</p>
-  </div>
-  <div class="feature-grid">
-   <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-3 3 2 4-5"/></svg></div><h3>Portfolio Arena</h3><p>Sixteen independent paper portfolios with shared-window benchmarks, drawdown, turnover and cost-aware NAV tracking.</p></div>
-   <div class="card violet"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M4.2 7.5l2.6 1.5m10.4 6 2.6 1.5M4.2 16.5l2.6-1.5m10.4-6 2.6-1.5"/></svg></div><h3>AI Portfolio Managers</h3><p>Qwen3 8B, Qwen3.5 9B and GPT-OSS 20B each manage a separate HUF 500,000 paper portfolio. A deterministic committee averages only validated decisions.</p></div>
-   <div class="card teal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-2.8 8.2-7 10-4.2-1.8-7-5.6-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Deterministic Gates</h3><p>Every model output is untrusted. Schema, symbol, cap, long-only and leverage checks must pass before anything is stored or executed.</p></div>
-   <div class="card amber"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><h3>Market Radar &amp; Research Lab</h3><p>Regime indicators, macro freshness flags, an AI-infrastructure watchlist and a reproducible experiment ledger that keeps failed grids.</p></div>
-   <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.6" fill="currentColor"/><circle cx="15" cy="12" r="1.6" fill="currentColor"/><circle cx="11" cy="17" r="1.6" fill="currentColor"/></svg></div><h3>Risk and Costs</h3><p>Explicit fee and FX assumptions, a 2% trade band, net-of-cost accounting and an append-only audit trail for every virtual trade.</p></div>
-   <div class="card violet"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M8 8h5M8 16h3"/></svg></div><h3>System Health</h3><p>A daily systemd cycle on a Raspberry Pi 5, rotating backups and restore checks. Successful runs, offline PC, missing models, stale snapshots and rejected decisions are explicit.</p></div>
-  </div>
- </section>
- <section class="block" id="ai">
-  <div class="sec-head">
-   <div class="sec-tag">Local AI</div>
-   <h2>Local AI. Deterministic gates.</h2>
-   <p>All inference runs on the owner's PC through Ollama. No paid AI API and no recurring inference fees. The Pi never depends on a cloud model and continues to hold and account independently when the PC is offline.</p>
-  </div>
-  <div class="ai-layout">
-   <div>
-    <div class="flow">
-     <div class="flow-step"><div class="flow-num">1</div><div><h3>Read-only snapshot</h3><p>The Pi exports a sanitized JSON snapshot of reports, regime, macro freshness and portfolio state. No credentials, no real account data.</p></div></div>
-     <div class="flow-step"><div class="flow-num">2</div><div><h3>Three local models</h3><p>Each model returns structured English JSON. English internal prompts won the recorded benchmark; Hungarian free text is a separate translation with numeric integrity checks.</p></div></div>
-     <div class="flow-step"><div class="flow-num">3</div><div><h3>Deterministic gate</h3><p>Schema, long-only, gross ≤ 1, cap, rationale and paper-only acknowledgement rules run in Python. Repairs are limited; a failed output is never published as a decision.</p></div></div>
-     <div class="flow-step"><div class="flow-num">4</div><div><h3>Pi executor and accounting</h3><p>Only validated JSON is stored. Execution happens at the first eligible close strictly after the snapshot date and decision creation/acceptance time. No backdating, no duplicate orders.</p></div></div>
+<!-- ENGLISH -->
+<div class="lang-pane" data-lang-pane="en">
+ <section class="hero" id="top-en">
+  <div class="container">
+   <div class="hero-inner">
+    <div class="eyebrow"><i aria-hidden="true"></i>Local AI × quantitative research</div>
+    <h1><span class="line">Run your own</span><span class="line grad">AI investment lab.</span></h1>
+    <p class="lead">Compare local AI portfolio managers, quantitative strategies and passive benchmarks on your own hardware, without recurring cloud AI fees.</p>
+    <div class="cta-row">
+     <a class="btn primary" href="demo/index.html">Explore the demo <span aria-hidden="true">→</span></a>
+     <a class="btn ghost" href="https://github.com/dsik-dev/bia-engine" rel="noopener">View on GitHub</a>
+     <a class="btn ghost" href="#how-en">How it works</a>
+    </div>
+    <div class="hero-meta">
+     <span class="pill"><b>Paper only</b> · no real orders</span>
+     <span class="pill"><b>Synthetic demo</b> · offline capable</span>
+     <span class="pill"><b>EN / HU</b> · built bilingual</span>
     </div>
    </div>
-   <div class="gate-panel">
-    <h3>Portfolio gate · enforced in code</h3>
-    <div class="rule-list">
-     <div>Long-only, no leverage: gross risky weight at most 1.0</div>
-     <div>Targets plus cash equal 1.0 within 0.002 tolerance</div>
-     <div>Single stock ≤ 20%, total stocks ≤ 30%</div>
-     <div>Single crypto ≤ 15%, total crypto ≤ 20%</div>
-     <div>Only allowed symbols; rationale and paper-only acknowledgement required</div>
-     <div>Committee trades only when all three model decisions are valid</div>
+   <div class="hero-visual">
+    <div class="frame">
+     <div class="frame-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>bia-engine · portfolio terminal</span><span class="url">Synthetic demo data</span></div>
+     <img src="assets/screenshots/dashboard-en-overview.png" width="1440" height="900" alt="BIA Engine portfolio terminal showing paper portfolio value, net P&amp;L, trading costs, AI decisions and performance controls using synthetic demonstration data." fetchpriority="high">
     </div>
-    <div class="status-strip"><span class="badge-warn">Benchmark caveat</span> One snapshot, seven scenarios. Localization checks verify numbers and schema, not full semantic equivalence.</div>
-    <a class="btn small" href="https://github.com/dsik-dev/bia-engine/blob/main/docs/LOCAL_AI.md" rel="noopener" style="margin-top:14px">Read the local AI documentation</a>
+    <div class="float-card float-left"><span class="ic" aria-hidden="true">16</span><span><b>Independent paper portfolios</b>AI managers, quant strategies and benchmarks</span></div>
+    <div class="float-card float-right"><span class="ic" aria-hidden="true">3+1</span><span><b>Local models + committee</b>Validated by a deterministic risk gate</span></div>
+   </div>
+   <p class="hero-caption">Actual BIA Engine interface · synthetic demonstration data, not real performance</p>
+  </div>
+ </section>
+
+ <section class="capabilities" aria-label="Platform facts">
+  <div class="container">
+   <div class="cap-grid">
+    <div class="cap"><span class="cap-num accent">16</span><div class="cap-title">paper portfolios</div><div class="cap-sub">Quant strategies, benchmarks and four AI managers, each an independent virtual account.</div></div>
+    <div class="cap"><span class="cap-num violet">3 + 1</span><div class="cap-title">local models + committee</div><div class="cap-sub">Qwen3 8B, Qwen3.5 9B, GPT-OSS 20B and an equal-weight committee of validated decisions.</div></div>
+    <div class="cap"><span class="cap-num green">Pi 5</span><div class="cap-title">Raspberry Pi 5</div><div class="cap-sub">Deterministic daily run, accounting and dashboard rendering on your own hardware.</div></div>
+    <div class="cap"><span class="cap-num">$0*</span><div class="cap-title">recurring AI API fees</div><div class="cap-sub">Inference runs locally through Ollama. No cloud model subscription required.</div></div>
+   </div>
+   <p class="cap-foot">* Hardware, electricity and internet connection are separate costs. Local AI inference uses your own PC; no paid model provider is called by the pipeline.</p>
+  </div>
+ </section>
+
+ <section class="section" id="boundary-en" aria-labelledby="boundary-title-en">
+  <div class="container">
+   <div class="section-head">
+    <div class="kicker">Open showcase, private engine</div>
+    <h2 id="boundary-title-en">What is public. What stays private.</h2>
+    <p>The repository is a complete presentation layer and synthetic demo, not the production trading engine. The boundary is deliberate and visible.</p>
+   </div>
+   <div class="boundary-grid">
+    <div class="boundary-card">
+     <span class="boundary-tag">Public showcase · MIT</span>
+     <h3>Explore the interface and method</h3>
+     <p>This website, the bilingual synthetic demo, the dashboard presentation layer and the documentation are published under the MIT license.</p>
+     <ul><li>Interactive synthetic demo with 16 clearly labelled portfolios</li><li>Presentation generator, deterministic labels and localization</li><li>Architecture, methodology and AI safety documentation</li><li>Brand assets, tests and contribution guide</li></ul>
+    </div>
+    <div class="boundary-card private">
+     <span class="boundary-tag">Private production engine · not distributed</span>
+     <h3>The live financial core is not public</h3>
+     <p>The running system, its strategy implementations, research ledger, prompts, production state and Raspberry Pi deployment are private. The public repository cannot be installed as the full production system.</p>
+     <ul><li>Deterministic engine, paper accounting and risk enforcement</li><li>Strategy and research ledger implementations</li><li>Production prompts, decisions and account state</li><li>Raspberry Pi services, data pipeline and backups</li></ul>
+    </div>
    </div>
   </div>
  </section>
- <section class="block" id="architecture">
-  <div class="sec-head">
-   <div class="sec-tag">Architecture</div>
-   <h2>Local-first by design.</h2>
-   <p>A deterministic core on a Raspberry Pi 5, an optional local AI layer on the PC, and a clear boundary between untrusted model output and validated execution.</p>
-  </div>
-  <img class="arch-img" src="assets/brand/diagram/architecture.svg" alt="BIA Engine architecture: data sources, deterministic engine, reports, local AI, gates, Pi executor, append-only state and bilingual dashboard" width="1400" height="820">
- </section>
- <section class="block" id="research">
-  <div class="sec-head">
-   <div class="sec-tag">Research methodology</div>
-   <h2>Evidence first. Claims last.</h2>
-   <p>The research protocol was fixed before the holdout was opened, failed experiments stay in the ledger, and short forward histories are labelled as warm-up. No profitability claim is made.</p>
-  </div>
-  <div class="research-grid">
-   <div class="research-card"><span class="num">21,484</span><p>Research experiments recorded, including failed runs and invalidated grids.</p></div>
-   <div class="research-card"><span class="num">15</span><p>New lab configurations tested; none passed the pre-specified promotion rule.</p></div>
-   <div class="research-card"><span class="num">SHA-256</span><p>Frozen candidate list and a sealed, single-run holdout before evaluation.</p></div>
-  </div>
-  <div class="status-strip"><span class="badge-warn">Current status</span> <span><b>No active strategy has proven alpha.</b> Forward paper portfolios started in December 2026; evaluation checkpoints are 30, 90, 180 and 365 live days.</span></div>
- </section>
- <div class="cta-band">
-  <div class="cta-inner">
-   <div>
-    <h2>See the terminal in action.</h2>
-    <p>Open the interactive bilingual demo with synthetic data. Switch between English and Hungarian, inspect the portfolio arena, AI managers, market radar and system health.</p>
+
+ <section class="section" id="product-en" aria-labelledby="product-title-en">
+  <div class="container">
+   <div class="section-head">
+    <div class="kicker">The platform</div>
+    <h2 id="product-title-en">A terminal built for evidence.</h2>
+    <p>Five focused views, one consistent financial model. Every number stays traceable to paper state, cost assumptions and validated decisions.</p>
    </div>
-   <div class="cta-actions">
-    <a class="btn primary" href="demo/index.html">Open live demo <span aria-hidden="true">→</span></a>
-    <a class="btn" href="https://github.com/dsik-dev/bia-engine" rel="noopener">GitHub repository <span aria-hidden="true">↗</span></a>
+   <div class="bento">
+    <article class="feature span-7">
+     <div><span class="feature-tag">AI Arena</span><h3>Four managers. One deterministic gate.</h3>
+     <p>Three local models and an equal-weight committee each run an independent HUF 500,000 virtual portfolio. Every decision is checked for schema, long-only exposure, symbol and category caps before it can execute.</p>
+     <ul class="feature-list"><li>Qwen3 8B</li><li>Qwen3.5 9B</li><li>GPT-OSS 20B</li><li>Equal-weight committee</li><li>Provenance</li><li>Reconciliation</li></ul></div>
+     <div class="feature-shot"><img src="assets/screenshots/dashboard-en-ai-portfolios.png" width="1440" height="900" loading="lazy" alt="AI Arena cards showing virtual NAV, net P&amp;L, allocation bars, costs and pending decisions for three local models and the committee."></div>
+     <a class="feature-link" href="demo/index.html#en-ai-portfolio">Open AI Arena in the demo <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="feature span-5">
+     <div><span class="feature-tag">Performance</span><h3>Compare what is comparable.</h3>
+     <p>Real NAV history, not decorative charts. Switch between normalized return, absolute NAV and drawdown, overlay benchmarks and use only the time ranges your data supports.</p>
+     <ul class="feature-list"><li>Return %</li><li>Absolute NAV</li><li>Drawdown</li><li>Hover + keyboard</li><li>Common window</li></ul></div>
+     <div class="feature-shot"><img src="assets/screenshots/dashboard-en-performance.png" width="1440" height="900" loading="lazy" alt="Interactive performance comparison chart with return, absolute NAV and drawdown modes, range controls and benchmark overlays."></div>
+     <a class="feature-link" href="demo/index.html#en-nav-chart">Inspect the performance chart <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="feature span-5">
+     <div><span class="feature-tag">Portfolio Arena</span><h3>Every portfolio on one table.</h3>
+     <p>Filter AI-managed, quantitative and benchmark portfolios. Sort by NAV, P&amp;L, return, drawdown, costs or cash, and read the observation period before drawing conclusions.</p>
+     <div class="static-proof"><div><b>16</b><span>portfolios in one arena</span></div><div><b>10</b><span>comparable columns</span></div><div><b>4</b><span>AI managers tracked</span></div><div><b>0</b><span>blended aggregates</span></div></div></div>
+     <div class="feature-shot"><img src="assets/screenshots/dashboard-en-ranking.png" width="1440" height="900" loading="lazy" alt="Portfolio Arena sortable table with AI, quantitative and benchmark filters, NAV, P&amp;L, return, drawdown, costs and status."></div>
+     <a class="feature-link" href="demo/index.html#en-ranglista">Open Portfolio Arena <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="feature span-7">
+     <div><span class="feature-tag">Risk &amp; costs</span><h3>Costs are part of the strategy.</h3>
+     <p>Explicit low, mid and high cost scenarios, recorded AI execution costs, drawdown, cash and position concentration. Accounting reconciliation is shown next to the results, not hidden in a log.</p>
+     <ul class="feature-list"><li>Cost drag</li><li>Max drawdown</li><li>Cash allocation</li><li>Largest position</li><li>Reconciliation</li></ul></div>
+     <div class="feature-shot"><img src="assets/screenshots/dashboard-en-risk.png" width="1440" height="900" loading="lazy" alt="Risk and cost panels showing cost drag, maximum drawdown, cash allocation and largest single position per portfolio."></div>
+     <a class="feature-link" href="demo/index.html#en-koltseg">Review Risk &amp; Costs <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="feature span-7">
+     <div><span class="feature-tag">Research lab</span><h3>Failed experiments stay in the ledger.</h3>
+     <p>Hypotheses are tested on discovery and validation windows before a sealed holdout. Lab results keep rejected and weak ideas next to any candidate, with costs, turnover and tax hurdles in view.</p>
+     <ul class="feature-list"><li>Reproducible runs</li><li>Frozen candidates</li><li>Rejected ideas visible</li><li>Cost sensitivity</li></ul></div>
+     <div class="feature-shot"><img src="assets/screenshots/dashboard-en-laboratory.png" width="1440" height="900" loading="lazy" alt="Research lab table listing tested configurations, validation metrics, turnover, cost drag and verdicts."></div>
+     <a class="feature-link" href="demo/index.html#en-labor">Open the Research Lab <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="feature span-5">
+     <div><span class="feature-tag">Daily use</span><h3>Answers before dashboards.</h3>
+     <p>The overview is arranged around the questions an investor actually asks every day.</p>
+     <ul class="check-list">
+      <li><span class="k">01</span><span><b>Am I making or losing virtual money?</b>Paper value, net P&amp;L and return on total virtual capital.</span></li>
+      <li><span class="k">02</span><span><b>Which manager is ahead?</b>Sortable arena and a performance chart with benchmark overlays.</span></li>
+      <li><span class="k">03</span><span><b>What did the AI decide?</b>Allocation, pending decision, validation and rationale.</span></li>
+      <li><span class="k">04</span><span><b>What does it cost and what is risky?</b>Costs, drawdown, concentration and cash in one view.</span></li>
+      <li><span class="k">05</span><span><b>Is the system healthy?</b>Pi run, data freshness, backups and AI pipeline status.</span></li>
+     </ul>
+    </article>
    </div>
   </div>
- </div>
+ </section>
+
+ <section class="how" id="how-en" aria-labelledby="how-title-en">
+  <div class="container">
+   <div class="flow-top">
+    <div class="section-head" style="margin-bottom:0">
+     <div class="kicker">How it works</div>
+     <h2 id="how-title-en">The Pi runs the desk. The PC adds the analysts.</h2>
+     <p>Deterministic work stays on an always-on Raspberry Pi 5. The optional AI layer runs locally on your Windows PC when it is available.</p>
+    </div>
+    <div class="lane-chips"><span class="lane-chip"><i aria-hidden="true"></i>Raspberry Pi 5 · steps 1, 2, 4, 5, 6</span><span class="lane-chip pc"><i aria-hidden="true"></i>Windows PC + Ollama · step 3 (optional)</span></div>
+   </div>
+   <ol class="flow" style="list-style:none">
+    <li class="flow-step"><span class="flow-num">01</span><h3>Market data</h3><p>Yahoo Finance adjusted closes, FRED macro series with an official Treasury fallback, and SEC facts for the watchlist.</p></li>
+    <li class="flow-step"><span class="flow-num">02</span><h3>Raspberry Pi 5</h3><p>Deterministic core: schedule, accounting, risk rules and append-only paper state.</p></li>
+    <li class="flow-step pc"><span class="flow-num">03</span><h3>Local AI models</h3><p>Read-only snapshot to Ollama: three models produce structured decisions; the committee averages validated ones.</p></li>
+    <li class="flow-step"><span class="flow-num">04</span><h3>Deterministic validation</h3><p>Schema, long-only, cap and snapshot checks. Failed or unvalidated output is rejected and never executed.</p></li>
+    <li class="flow-step"><span class="flow-num">05</span><h3>Virtual execution</h3><p>First eligible close after the snapshot, explicit costs, holdings drift and paper-only accounting.</p></li>
+    <li class="flow-step"><span class="flow-num">06</span><h3>Reporting</h3><p>Bilingual dashboard, reports and an evidence trail with freshness and reconciliation status.</p></li>
+   </ol>
+   <div class="offline"><span class="dot" aria-hidden="true"></span><p><b>PC offline? The Pi keeps going.</b> Existing positions are held and marked to market, deterministic rules still apply and the dashboard keeps rendering. Only new AI decisions pause until the next local pipeline run.</p></div>
+  </div>
+ </section>
+
+ <section class="section" id="research-en" aria-labelledby="research-title-en">
+  <div class="container">
+   <div class="section-head">
+    <div class="kicker">Research methodology</div>
+    <h2 id="research-title-en">Evidence first. Claims last.</h2>
+    <p>Experiments are recorded before they are interpreted. The candidate list was frozen before the sealed holdout was opened, and failed ideas remain in the ledger.</p>
+   </div>
+   <div class="metrics">
+    <div class="metric"><b>21,484</b><span>research experiments recorded, including invalidated grids and failed runs.</span></div>
+    <div class="metric"><b>15</b><span>new lab configurations tested on discovery and validation. None passed pre-registration to forward paper.</span></div>
+    <div class="metric"><b>30 / 90 / 180 / 365</b><span>day checkpoints for forward paper evidence. Short windows are labelled as warm-up, not proof.</span></div>
+   </div>
+   <div class="status-strip"><span class="dot" aria-hidden="true"></span><span><b>Current status:</b> no active strategy is proven alpha. The public demo uses synthetic data; private forward portfolios were still in warm-up at the last documentation update.</span></div>
+  </div>
+ </section>
+
+ <section class="section" id="docs-en" aria-labelledby="docs-title-en">
+  <div class="container">
+   <div class="section-head">
+    <div class="kicker">Documentation</div>
+    <h2 id="docs-title-en">Read how it is built.</h2>
+    <p>Method, safety model and limitations are documented in the public repository.</p>
+   </div>
+   <div class="docs-grid">
+    <a class="doc-card" href="https://github.com/dsik-dev/bia-engine/blob/main/docs/ARCHITECTURE.md" rel="noopener"><b>Architecture</b><span>Deterministic core, data flow, Pi operation and the optional AI boundary.</span><em>Read the docs →</em></a>
+    <a class="doc-card" href="https://github.com/dsik-dev/bia-engine/blob/main/docs/AI_PORTFOLIOS.md" rel="noopener"><b>AI paper portfolios</b><span>Models, prompt contract, deterministic gate, execution lag and committee rules.</span><em>Read the docs →</em></a>
+    <a class="doc-card" href="https://github.com/dsik-dev/bia-engine/blob/main/docs/RESEARCH_METHODOLOGY.md" rel="noopener"><b>Research methodology</b><span>Discovery, validation, frozen holdout and why failed experiments stay visible.</span><em>Read the docs →</em></a>
+    <a class="doc-card" href="https://github.com/dsik-dev/bia-engine/blob/main/README.md" rel="noopener"><b>README &amp; FAQ</b><span>Project overview, quick start for the demo, limitations and licensing.</span><em>Open the repository →</em></a>
+   </div>
+  </div>
+ </section>
+
+ <section class="cta-wrap" aria-labelledby="cta-title-en">
+  <div class="container">
+   <div class="cta">
+    <h2 id="cta-title-en">Open the terminal.</h2>
+    <p>Synthetic data, real interface. Explore every view in English or Hungarian, offline, with no account required.</p>
+    <div class="cta-row">
+     <a class="btn primary" href="demo/index.html">Explore the demo <span aria-hidden="true">→</span></a>
+     <a class="btn ghost" href="https://github.com/dsik-dev/bia-engine" rel="noopener">View on GitHub</a>
+    </div>
+   </div>
+  </div>
+ </section>
 </div>
-<div id="top-hu" class="lang-pane" data-lang-pane="hu" hidden>
- <section class="hero">
-  <div>
-   <div class="eyebrow">Helyi elsőbbségű kvantitatív kutatás és autonóm papír-kereskedés</div>
-   <h1><span>Kutatás.</span><span>Végrehajtás.</span><span class="accent">Fejlődés.</span></h1>
-   <p class="lead">A BIA Engine tizenhat független papír-portfóliót, három helyi AI-modellt és egy egyenlő súlyú befektetési bizottságot hoz egyetlen terminálba. Determinisztikus kapuk, átlátható költségek és Raspberry Pi 5-ös napi ciklus. Csak papír, rendszeres fizetős AI-következtetési díj nélkül.</p>
-   <div class="hero-cta">
-    <a class="btn primary" href="demo/index.html?lang=hu">Élő demó megnyitása <span aria-hidden="true">→</span></a>
-    <a class="btn" href="https://github.com/dsik-dev/bia-engine" rel="noopener">GitHub repó <span aria-hidden="true">↗</span></a>
-    <a class="btn ghost" href="#architecture-hu">Architektúra</a>
-   </div>
-   <div class="hero-meta">
-    <span class="chip"><b>CSAK PAPÍR</b> · valódi megbízás nincs</span>
-    <span class="chip"><b>SZINTETIKUS DEMÓ</b> · offline</span>
-    <span class="chip"><b>MIT</b> showcase réteg</span>
-   </div>
-  </div>
-  <div class="preview-shell">
-   <div class="preview-frame">
-    <div class="preview-bar"><span class="dot"></span> BIA ENGINE · PORTFÓLIÓ-TERMINÁL · DEMÓ ADATOK</div>
-    <img src="assets/screenshots/dashboard-hu-overview.png" alt="BIA Engine portfólió-terminál áttekintés szintetikus demóadatokkal" width="1440" height="900">
-   </div>
-   <div class="preview-badge"><i></i> Szintetikus demó · élőben a GitHub Pages-en</div>
-  </div>
- </section>
- <div class="metrics">
-  <div class="metrics-inner">
-   <div class="metric"><strong class="accent">16</strong><span>Független papír-portfólió</span></div>
-   <div class="metric"><strong class="violet">3 + 1</strong><span>Helyi modell + bizottság</span></div>
-   <div class="metric"><strong class="teal">Pi 5</strong><span>Autonóm napi ciklus</span></div>
-   <div class="metric"><strong>EN / HU</strong><span>Teljes kétnyelvű felület</span></div>
-   <div class="metric"><strong class="accent">0</strong><span>Rendszeres fizetős AI-díj</span></div>
-  </div>
- </div>
- <section class="block" id="features-hu">
-  <div class="sec-head">
-   <div class="sec-tag">Platform</div>
-   <h2>Egy terminál. Minden portfólió.</h2>
-   <p>Modern kereskedési terminál kvantitatív kutatáshoz és papír-allokációhoz. A legfontosabb számok azonnal láthatók: NAV, papír P&amp;L, aktív AI-kezelők, pozíciók, legutóbbi végrehajtások, költségek és rendszerállapot.</p>
-  </div>
-  <div class="feature-grid">
-   <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-3 3 2 4-5"/></svg></div><h3>Portfólió-aréna</h3><p>Tizenhat független papír-portfólió közös ablakú benchmarkokkal, visszaeséssel, forgalommal és költségtudatos NAV-követéssel.</p></div>
-   <div class="card violet"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M4.2 7.5l2.6 1.5m10.4 6 2.6 1.5M4.2 16.5l2.6-1.5m10.4-6 2.6-1.5"/></svg></div><h3>AI-portfólió-kezelők</h3><p>A Qwen3 8B, a Qwen3.5 9B és a GPT-OSS 20B külön, 500 000 Ft virtuális papír-portfóliót kezel. A determinisztikus bizottság csak a validált döntéseket átlagolja.</p></div>
-   <div class="card teal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-2.8 8.2-7 10-4.2-1.8-7-5.6-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Determinisztikus kapuk</h3><p>Minden modellkimenet nem megbízható. A séma-, szimbólum-, korlát-, csak hosszú és tőkeáttételi ellenőrzésnek át kell mennie, mielőtt bármi tárolódik vagy végrehajtódik.</p></div>
-   <div class="card amber"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><h3>Piaci radar és kutatólabor</h3><p>Rezsimjelzők, makró frissességi jelzők, AI-infrastruktúra figyelőlista és reprodukálható kísérleti napló, amely megőrzi a hibás rácsokat is.</p></div>
-   <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.6" fill="currentColor"/><circle cx="15" cy="12" r="1.6" fill="currentColor"/><circle cx="11" cy="17" r="1.6" fill="currentColor"/></svg></div><h3>Kockázat és költségek</h3><p>Explicit díj- és devizafeltételezések, 2%-os kereskedési sáv, nettó költségelszámolás és append-only auditnapló minden virtuális kötéshez.</p></div>
-   <div class="card violet"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M8 8h5M8 16h3"/></svg></div><h3>Rendszerállapot</h3><p>Napi systemd ciklus Raspberry Pi 5-ön, rotált biztonsági mentések és visszaállítási ellenőrzések. A sikeres futás, az offline PC, a hiányzó modell, az elavult pillanatkép és az elutasított döntés külön állapot.</p></div>
-  </div>
- </section>
- <section class="block" id="ai-hu">
-  <div class="sec-head">
-   <div class="sec-tag">Helyi AI</div>
-   <h2>Helyi AI. Determinisztikus kapuk.</h2>
-   <p>Minden következtetés a tulajdonos PC-jén, Ollama-n keresztül fut. Nincs fizetős AI-API és nincs rendszeres következtetési díj. A Pi nem függ felhős modelltől, és a PC offline állapotában is önállóan tartja és könyveli a portfóliókat.</p>
-  </div>
-  <div class="ai-layout">
-   <div>
-    <div class="flow">
-     <div class="flow-step"><div class="flow-num">1</div><div><h3>Csak olvasható pillanatkép</h3><p>A Pi szanitált JSON-pillanatképet exportál a riportokról, rezsimről, makró-frissességről és portfólióállapotról. Nincs hitelesítő adat és valós számlaadat.</p></div></div>
-     <div class="flow-step"><div class="flow-num">2</div><div><h3>Három helyi modell</h3><p>Minden modell strukturált angol JSON-t ad vissza. A rögzített benchmarkon az angol belső promptok nyertek; a magyar szabad szöveget külön fordítás adja numerikus integritás-ellenőrzéssel.</p></div></div>
-     <div class="flow-step"><div class="flow-num">3</div><div><h3>Determinisztikus kapu</h3><p>A séma, csak hosszú pozíció, bruttó ≤ 1, korlátok, indoklás és papír-kereskedési visszaigazolás szabályai Pythonban futnak. A javítás korlátozott; a hibás kimenet sosem jelenik meg döntésként.</p></div></div>
-     <div class="flow-step"><div class="flow-num">4</div><div><h3>Pi végrehajtó és könyvelés</h3><p>Csak a validált JSON tárolódik. A végrehajtás a pillanatkép és a döntés létrehozási/elfogadási ideje utáni első jogosult záróáron történik. Nincs visszamenőleges végrehajtás és nincs duplikált megbízás.</p></div></div>
+
+<!-- MAGYAR -->
+<div class="lang-pane" data-lang-pane="hu" hidden>
+ <section class="hero" id="top-hu">
+  <div class="container">
+   <div class="hero-inner">
+    <div class="eyebrow"><i aria-hidden="true"></i>Helyi AI × kvantitatív kutatás</div>
+    <h1><span class="line">Futtassa saját</span><span class="line grad">AI-befektetési laborját.</span></h1>
+    <p class="lead">Hasonlítsa össze a helyi AI-portfólió-kezelőket, a kvantitatív stratégiákat és a passzív benchmarkokat a saját hardverén, rendszeres felhős AI-költségek nélkül.</p>
+    <div class="cta-row">
+     <a class="btn primary" href="demo/index.html">Élő demó megnyitása <span aria-hidden="true">→</span></a>
+     <a class="btn ghost" href="https://github.com/dsik-dev/bia-engine" rel="noopener">GitHub repó</a>
+     <a class="btn ghost" href="#how-hu">Hogyan működik</a>
+    </div>
+    <div class="hero-meta">
+     <span class="pill"><b>Csak papír</b> · valódi megbízás nincs</span>
+     <span class="pill"><b>Szintetikus demó</b> · offline is működik</span>
+     <span class="pill"><b>EN / HU</b> · kétnyelvű felület</span>
     </div>
    </div>
-   <div class="gate-panel">
-    <h3>Portfólió-kapu · kódban kikényszerítve</h3>
-    <div class="rule-list">
-     <div>Csak hosszú pozíció, tőkeáttétel nélkül: bruttó kockázati súly legfeljebb 1,0</div>
-     <div>A célok és a készpénz összege 1,0 a 0,002 tűrésen belül</div>
-     <div>Egyedi részvény ≤ 20%, összes részvény ≤ 30%</div>
-     <div>Egyedi kripto ≤ 15%, összes kripto ≤ 20%</div>
-     <div>Csak engedélyezett szimbólumok; indoklás és papír-kereskedési visszaigazolás kötelező</div>
-     <div>A bizottság csak akkor kereskedik, ha mindhárom modell döntése érvényes</div>
+   <div class="hero-visual">
+    <div class="frame">
+     <div class="frame-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>bia-engine · portfólió-terminál</span><span class="url">Szintetikus demóadat</span></div>
+     <img src="assets/screenshots/dashboard-hu-overview.png" width="1440" height="900" alt="A BIA Engine portfólió-terminál felülete virtuális portfólióértékkel, nettó P&amp;L-lel, kereskedési költségekkel, AI-döntésekkel és teljesítményvezérlőkkel, szintetikus demóadatokkal." fetchpriority="high">
     </div>
-    <div class="status-strip"><span class="badge-warn">Benchmark-korlát</span> Egy pillanatkép, hét szcenárió. A lokalizációs ellenőrzés számokat és sémát ellenőriz, nem teljes szemantikai egyenértékűséget.</div>
-    <a class="btn small" href="https://github.com/dsik-dev/bia-engine/blob/main/docs/hu/HELYI_AI.md" rel="noopener" style="margin-top:14px">Helyi AI dokumentáció</a>
+    <div class="float-card float-left"><span class="ic" aria-hidden="true">16</span><span><b>Független virtuális portfólió</b>AI-kezelők, kvantitatív stratégiák és benchmarkok</span></div>
+    <div class="float-card float-right"><span class="ic" aria-hidden="true">3+1</span><span><b>Helyi modellek + bizottság</b>Determinisztikus kockázati ellenőrzéssel</span></div>
+   </div>
+   <p class="hero-caption">Valódi BIA Engine felület · szintetikus demóadatok, nem valós teljesítmény</p>
+  </div>
+ </section>
+
+ <section class="capabilities" aria-label="A platform tényei">
+  <div class="container">
+   <div class="cap-grid">
+    <div class="cap"><span class="cap-num accent">16</span><div class="cap-title">virtuális portfólió</div><div class="cap-sub">Kvantitatív stratégiák, benchmarkok és négy AI-kezelő, mindegyik külön virtuális számla.</div></div>
+    <div class="cap"><span class="cap-num violet">3 + 1</span><div class="cap-title">helyi modell + bizottság</div><div class="cap-sub">Qwen3 8B, Qwen3.5 9B, GPT-OSS 20B és a validált döntések egyenlő súlyú bizottsága.</div></div>
+    <div class="cap"><span class="cap-num green">Pi 5</span><div class="cap-title">Raspberry Pi 5</div><div class="cap-sub">Determinisztikus napi futás, könyvelés és irányítópult a saját hardverén.</div></div>
+    <div class="cap"><span class="cap-num">0 USD*</span><div class="cap-title">ismétlődő AI API-költség</div><div class="cap-sub">A következtetés helyben, Ollamával fut. Nincs szükség felhős modell-előfizetésre.</div></div>
+   </div>
+   <p class="cap-foot">* A hardver, az áram és az internet külön költség. A helyi AI-következtetés a saját PC-jén fut; a folyamat nem hív fizetős modellszolgáltatót.</p>
+  </div>
+ </section>
+
+ <section class="section" id="boundary-hu" aria-labelledby="boundary-title-hu">
+  <div class="container">
+   <div class="section-head">
+    <div class="kicker">Nyilvános bemutató, privát motor</div>
+    <h2 id="boundary-title-hu">Mi nyilvános, és mi marad privát.</h2>
+    <p>A repó egy teljes megjelenítő réteg és szintetikus demó, nem pedig a termelési kereskedési motor. A határ szándékos és látható.</p>
+   </div>
+   <div class="boundary-grid">
+    <div class="boundary-card">
+     <span class="boundary-tag">Nyilvános bemutató · MIT</span>
+     <h3>Ismerje meg a felületet és a módszert</h3>
+     <p>Ez az oldal, a kétnyelvű szintetikus demó, az irányítópult megjelenítő rétege és a dokumentáció MIT licenc alatt jelenik meg.</p>
+     <ul><li>Interaktív szintetikus demó 16 egyértelműen jelölt portfólióval</li><li>Megjelenítő generátor, determinisztikus címkék és lokalizáció</li><li>Architektúra-, módszertani és AI-biztonsági dokumentáció</li><li>Márkaelemek, tesztek és hozzájárulási útmutató</li></ul>
+    </div>
+    <div class="boundary-card private">
+     <span class="boundary-tag">Privát termelési motor · nem terjesztett</span>
+     <h3>Az élő pénzügyi mag nem nyilvános</h3>
+     <p>A futó rendszer, a stratégiák implementációja, a kutatási napló, a promptok, a termelési állapot és a Raspberry Pi telepítés privát. A nyilvános repó nem telepíthető a teljes termelési rendszerként.</p>
+     <ul><li>Determinisztikus motor, papír-könyvelés és kockázatkezelés</li><li>Stratégia- és kutatási napló implementációk</li><li>Termelési promptok, döntések és számlaállapot</li><li>Raspberry Pi szolgáltatások, adatfolyam és biztonsági mentések</li></ul>
+    </div>
    </div>
   </div>
  </section>
- <section class="block" id="architecture-hu">
-  <div class="sec-head">
-   <div class="sec-tag">Architektúra</div>
-   <h2>Helyi elsőbbségű felépítés.</h2>
-   <p>Determinisztikus mag Raspberry Pi 5-ön, opcionális helyi AI-réteg a PC-n, és világos határ a nem megbízható modellkimenet és a validált végrehajtás között.</p>
-  </div>
-  <img class="arch-img" src="assets/brand/diagram/architecture.svg" alt="BIA Engine architektúra: adatforrások, determinisztikus motor, riportok, helyi AI, kapuk, Pi végrehajtó, append-only állapot és kétnyelvű irányítópult" width="1400" height="820">
- </section>
- <section class="block" id="research-hu">
-  <div class="sec-head">
-   <div class="sec-tag">Kutatási módszertan</div>
-   <h2>Először bizonyíték. Állítás utána.</h2>
-   <p>A kutatási protokollt a holdout megnyitása előtt rögzítettük, a hibás kísérletek a naplóban maradnak, és a rövid előretekintő történetek „bemelegítés” címkét kapnak. Nem állítunk nyereségességet.</p>
-  </div>
-  <div class="research-grid">
-   <div class="research-card"><span class="num">21 484</span><p>Rögzített kutatási kísérlet, köztük hibás futások és érvénytelenített rácsok.</p></div>
-   <div class="research-card"><span class="num">15</span><p>Új labor-konfiguráció; egyik sem felelt meg az előre rögzített promóciós szabálynak.</p></div>
-   <div class="research-card"><span class="num">SHA-256</span><p>Fagyasztott jelöltlista és zárolt, egyszeri holdout az értékelés előtt.</p></div>
-  </div>
-  <div class="status-strip"><span class="badge-warn">Jelenlegi állapot</span> <span><b>Egyetlen aktív stratégiának sincs bizonyított alfája.</b> Az előretekintő papír-portfóliók 2026 decemberében indultak; az ellenőrzési pontok 30, 90, 180 és 365 élő nap.</span></div>
- </section>
- <div class="cta-band">
-  <div class="cta-inner">
-   <div>
-    <h2>Nézd meg a terminált működés közben.</h2>
-    <p>Nyisd meg az interaktív kétnyelvű demót szintetikus adatokkal. Válts angol és magyar között, és nézd meg a portfólió-arénát, az AI-kezelőket, a piaci radart és a rendszerállapotot.</p>
+
+ <section class="section" id="product-hu" aria-labelledby="product-title-hu">
+  <div class="container">
+   <div class="section-head">
+    <div class="kicker">A platform</div>
+    <h2 id="product-title-hu">Terminál, amely a bizonyítékokra épül.</h2>
+    <p>Öt fókuszált nézet, egy egységes pénzügyi modell. Minden szám visszavezethető a papír-állapotra, a költségfeltevésekre és a validált döntésekre.</p>
    </div>
-   <div class="cta-actions">
-    <a class="btn primary" href="demo/index.html?lang=hu">Élő demó megnyitása <span aria-hidden="true">→</span></a>
-    <a class="btn" href="https://github.com/dsik-dev/bia-engine" rel="noopener">GitHub repó <span aria-hidden="true">↗</span></a>
+   <div class="bento">
+    <article class="feature span-7">
+     <div><span class="feature-tag">AI-aréna</span><h3>Négy kezelő. Egy determinisztikus kapu.</h3>
+     <p>Három helyi modell és egy egyenlő súlyú bizottság külön 500 000 Ft virtuális portfóliót kezel. Minden döntést sémára, long-only kitettségre, szimbólum- és kategóriakorlátokra ellenőrzünk, mielőtt végrehajtható lenne.</p>
+     <ul class="feature-list"><li>Qwen3 8B</li><li>Qwen3.5 9B</li><li>GPT-OSS 20B</li><li>Egyenlő súlyú bizottság</li><li>Provenancia</li><li>Egyeztetés</li></ul></div>
+     <div class="feature-shot"><img src="assets/screenshots/dashboard-hu-ai-portfolios.png" width="1440" height="900" loading="lazy" alt="AI-aréna kártyák virtuális NAV-val, nettó P&amp;L-lel, allokációs sávokkal, költségekkel és várakozó döntésekkel három helyi modellhez és a bizottsághoz."></div>
+     <a class="feature-link" href="demo/index.html#hu-ai-portfolio">AI-aréna megnyitása a demóban <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="feature span-5">
+     <div><span class="feature-tag">Teljesítmény</span><h3>Csak azt hasonlítsa össze, ami összehasonlítható.</h3>
+     <p>Valódi NAV-történet, nem díszítő diagram. Váltson hozam, abszolút NAV és visszaesés között, tegyen rá benchmarkokat, és csak azokat az időtávokat használja, amelyekre van elég adat.</p>
+     <ul class="feature-list"><li>Hozam %</li><li>Abszolút NAV</li><li>Visszaesés</li><li>Hover + billentyűzet</li><li>Közös ablak</li></ul></div>
+     <div class="feature-shot"><img src="assets/screenshots/dashboard-hu-performance.png" width="1440" height="900" loading="lazy" alt="Interaktív teljesítmény-összehasonlító diagram hozam, abszolút NAV és visszaesés módokkal, időtávválasztóval és benchmarkokkal."></div>
+     <a class="feature-link" href="demo/index.html#hu-nav-chart">Teljesítménydiagram megnyitása <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="feature span-5">
+     <div><span class="feature-tag">Portfólió-aréna</span><h3>Minden portfólió egyetlen táblázatban.</h3>
+     <p>Szűrjön AI-kezelt, kvantitatív és benchmark portfóliókra. Rendezzen NAV, P&amp;L, hozam, visszaesés, költség vagy készpénz szerint, és nézze meg a megfigyelési időszakot, mielőtt következtetést von le.</p>
+     <div class="static-proof"><div><b>16</b><span>portfólió egy arénában</span></div><div><b>10</b><span>összehasonlítható oszlop</span></div><div><b>4</b><span>követett AI-kezelő</span></div><div><b>0</b><span>összemosott összesítő</span></div></div></div>
+     <div class="feature-shot"><img src="assets/screenshots/dashboard-hu-ranking.png" width="1440" height="900" loading="lazy" alt="Portfólió-aréna rendezhető táblázat AI-, kvantitatív és benchmark szűrőkkel, NAV, P&amp;L, hozam, visszaesés, költség és állapot oszlopokkal."></div>
+     <a class="feature-link" href="demo/index.html#hu-ranglista">Portfólió-aréna megnyitása <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="feature span-7">
+     <div><span class="feature-tag">Kockázat és költség</span><h3>A költség a stratégia része.</h3>
+     <p>Explicit alacsony, közepes és magas költségszcenáriók, rögzített AI-végrehajtási költségek, visszaesés, készpénz és pozíciókoncentráció. A könyvelés-egyeztetés az eredmények mellett látható, nem egy napló mélyén.</p>
+     <ul class="feature-list"><li>Költséghatás</li><li>Max. visszaesés</li><li>Készpénzarány</li><li>Legnagyobb pozíció</li><li>Egyeztetés</li></ul></div>
+     <div class="feature-shot"><img src="assets/screenshots/dashboard-hu-risk.png" width="1440" height="900" loading="lazy" alt="Kockázati és költségpanorámák költséghatással, maximális visszaeséssel, készpénzaránnyal és legnagyobb egyedi pozícióval portfóliónként."></div>
+     <a class="feature-link" href="demo/index.html#hu-koltseg">Kockázat és költség megtekintése <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="feature span-7">
+     <div><span class="feature-tag">Kutatólabor</span><h3>A sikertelen kísérletek is a naplóban maradnak.</h3>
+     <p>A hipotéziseket először felfedezési és validációs ablakokon teszteljük, csak utána jön a zárolt holdout. A laboreredmények az elutasított és gyenge ötleteket is a jelöltek mellett tartják, költséggel, turnoverrel és adóhatárral.</p>
+     <ul class="feature-list"><li>Reprodukálható futások</li><li>Rögzített jelöltek</li><li>Látható elutasított ötletek</li><li>Költségérzékenység</li></ul></div>
+     <div class="feature-shot"><img src="assets/screenshots/dashboard-hu-laboratory.png" width="1440" height="900" loading="lazy" alt="Kutatólabor táblázat a vizsgált konfigurációkkal, validációs mutatókkal, turnoverrel, költséghatással és ítéletekkel."></div>
+     <a class="feature-link" href="demo/index.html#hu-labor">Kutatólabor megnyitása <span aria-hidden="true">→</span></a>
+    </article>
+    <article class="feature span-5">
+     <div><span class="feature-tag">Napi használat</span><h3>Válaszok, nem csak műszerek.</h3>
+     <p>Az áttekintés azokra a kérdésekre épül, amelyeket egy befektető valóban feltesz minden nap.</p>
+     <ul class="check-list">
+      <li><span class="k">01</span><span><b>Nyer vagy veszít virtuálisan?</b>Papír-érték, nettó P&amp;L és hozam a teljes virtuális tőkére.</span></li>
+      <li><span class="k">02</span><span><b>Melyik kezelő áll előrébb?</b>Rendezhető aréna és teljesítménydiagram benchmarkokkal.</span></li>
+      <li><span class="k">03</span><span><b>Mit döntött az AI?</b>Allokáció, várakozó döntés, validáció és indoklás.</span></li>
+      <li><span class="k">04</span><span><b>Mennyibe kerül, és mi kockázatos?</b>Költségek, visszaesés, koncentráció és készpénz egy nézetben.</span></li>
+      <li><span class="k">05</span><span><b>Rendben van a rendszer?</b>Pi-futás, adatfrissesség, mentések és AI-folyamat állapota.</span></li>
+     </ul>
+    </article>
    </div>
   </div>
- </div>
+ </section>
+
+ <section class="how" id="how-hu" aria-labelledby="how-title-hu">
+  <div class="container">
+   <div class="flow-top">
+    <div class="section-head" style="margin-bottom:0">
+     <div class="kicker">Hogyan működik</div>
+     <h2 id="how-title-hu">A Pi viszi a napi működést. A PC adja az elemzőket.</h2>
+     <p>A determinisztikus munka egy folyamatosan futó Raspberry Pi 5-ön marad. Az opcionális AI-réteg a Windows PC-jén fut helyben, amikor elérhető.</p>
+    </div>
+    <div class="lane-chips"><span class="lane-chip"><i aria-hidden="true"></i>Raspberry Pi 5 · 1., 2., 4., 5., 6. lépés</span><span class="lane-chip pc"><i aria-hidden="true"></i>Windows PC + Ollama · 3. lépés (opcionális)</span></div>
+   </div>
+   <ol class="flow" style="list-style:none">
+    <li class="flow-step"><span class="flow-num">01</span><h3>Piaci adatok</h3><p>Yahoo Finance korrigált záróárak, FRED makrósorozatok hivatalos Treasury-tartalékkal, valamint SEC-adatok a figyelőlistához.</p></li>
+    <li class="flow-step"><span class="flow-num">02</span><h3>Raspberry Pi 5</h3><p>Determinisztikus mag: ütemezés, könyvelés, kockázati szabályok és csak bővülő papír-állapot.</p></li>
+    <li class="flow-step pc"><span class="flow-num">03</span><h3>Helyi AI-modellek</h3><p>Csak olvasható pillanatkép az Ollamának: három modell állít elő strukturált döntést; a bizottság a validáltakat átlagolja.</p></li>
+    <li class="flow-step"><span class="flow-num">04</span><h3>Determinisztikus ellenőrzés</h3><p>Séma-, long-only-, korlát- és pillanatkép-ellenőrzés. A hibás vagy nem validált kimenet elutasítva, soha nem végrehajtva.</p></li>
+    <li class="flow-step"><span class="flow-num">05</span><h3>Virtuális végrehajtás</h3><p>Az első jogosult záróár a pillanatkép után, explicit költségek, pozícióeltolódás és csak papír-könyvelés.</p></li>
+    <li class="flow-step"><span class="flow-num">06</span><h3>Jelentés</h3><p>Kétnyelvű irányítópult, jelentések és bizonyítéklánc frissességi és egyeztetési állapottal.</p></li>
+   </ol>
+   <div class="offline"><span class="dot" aria-hidden="true"></span><p><b>Ha a PC offline, a Pi akkor is tovább dolgozik.</b> A meglévő pozíciókat tartja és piaci áron értékeli, a determinisztikus szabályok továbbra is élnek, az irányítópult frissül. Csak az új AI-döntések várnak a következő helyi folyamatfutásig.</p></div>
+  </div>
+ </section>
+
+ <section class="section" id="research-hu" aria-labelledby="research-title-hu">
+  <div class="container">
+   <div class="section-head">
+    <div class="kicker">Kutatási módszertan</div>
+    <h2 id="research-title-hu">Előbb a bizonyíték. Utána az állítás.</h2>
+    <p>A kísérleteket az értelmezés előtt rögzítjük. A jelöltlista a zárolt holdout megnyitása előtt rögzült, a sikertelen ötletek pedig a naplóban maradnak.</p>
+   </div>
+   <div class="metrics">
+    <div class="metric"><b>21 484</b><span>rögzített kutatási kísérlet, köztük érvénytelenített rácsok és hibás futások.</span></div>
+    <div class="metric"><b>15</b><span>új labor-konfiguráció felfedezési és validációs ablakon. Egyik sem jutott előrejelzés nélkül a forward papír-szakaszba.</span></div>
+    <div class="metric"><b>30 / 90 / 180 / 365</b><span>napos ellenőrzési pontok a forward papír-bizonyítékokhoz. A rövid ablakok bemelegítésnek számítanak, nem bizonyítéknak.</span></div>
+   </div>
+   <div class="status-strip"><span class="dot" aria-hidden="true"></span><span><b>Jelenlegi állapot:</b> egyetlen aktív stratégia sem bizonyított alfa. A nyilvános demó szintetikus adatokat használ; a privát forward portfóliók a legutóbbi dokumentáció szerint még bemelegítésben voltak.</span></div>
+  </div>
+ </section>
+
+ <section class="section" id="docs-hu" aria-labelledby="docs-title-hu">
+  <div class="container">
+   <div class="section-head">
+    <div class="kicker">Dokumentáció</div>
+    <h2 id="docs-title-hu">Olvassa el, hogyan épül fel.</h2>
+    <p>A módszertan, a biztonsági modell és a korlátok a nyilvános repóban dokumentálva vannak.</p>
+   </div>
+   <div class="docs-grid">
+    <a class="doc-card" href="https://github.com/dsik-dev/bia-engine/blob/main/docs/hu/ARCHITEKTURA.md" rel="noopener"><b>Architektúra</b><span>Determinisztikus mag, adatfolyam, Pi-működés és az opcionális AI-határ.</span><em>Dokumentum megnyitása →</em></a>
+    <a class="doc-card" href="https://github.com/dsik-dev/bia-engine/blob/main/docs/hu/AI_PORTFOLIOK.md" rel="noopener"><b>AI papír-portfóliók</b><span>Modellek, prompt-szerződés, determinisztikus kapu, végrehajtási késés és bizottsági szabályok.</span><em>Dokumentum megnyitása →</em></a>
+    <a class="doc-card" href="https://github.com/dsik-dev/bia-engine/blob/main/docs/hu/KUTATASI_MODSZERTAN.md" rel="noopener"><b>Kutatási módszertan</b><span>Felfedezés, validáció, zárolt holdout és miért maradnak láthatóak a sikertelen kísérletek.</span><em>Dokumentum megnyitása →</em></a>
+    <a class="doc-card" href="https://github.com/dsik-dev/bia-engine/blob/main/README.hu.md" rel="noopener"><b>README és GYIK</b><span>Projektáttekintés, a demó gyors indítása, korlátok és licencelés.</span><em>Repó megnyitása →</em></a>
+   </div>
+  </div>
+ </section>
+
+ <section class="cta-wrap" aria-labelledby="cta-title-hu">
+  <div class="container">
+   <div class="cta">
+    <h2 id="cta-title-hu">Nyissa meg a terminált.</h2>
+    <p>Szintetikus adat, valódi felület. Nézze meg az összes nézetet angolul vagy magyarul, offline, regisztráció nélkül.</p>
+    <div class="cta-row">
+     <a class="btn primary" href="demo/index.html">Élő demó megnyitása <span aria-hidden="true">→</span></a>
+     <a class="btn ghost" href="https://github.com/dsik-dev/bia-engine" rel="noopener">GitHub repó</a>
+    </div>
+   </div>
+  </div>
+ </section>
 </div>
 </main>
+
 <footer>
- <div class="foot">
-  <div>
-   <a class="brand" href="#main" style="margin-bottom:10px">
-    <svg viewBox="0 0 32 32" width="26" height="26" role="img" aria-label="BIA Engine"><title>BIA Engine</title><rect x="1" y="1" width="30" height="30" rx="8" fill="#0C1525" stroke="#243B5E"/><path d="M8.4 22.6V9.4h6.2c3.3 0 5.2 1.5 5.2 3.9 0 1.5-.8 2.6-2.2 3.2 1.8.5 3 1.8 3 3.5 0 2.7-2.1 4.5-5.8 4.5H8.4zm4.1-7.1h2c1.2 0 1.9-.6 1.9-1.5s-.7-1.5-1.9-1.5h-2v3zm0 5.5h2.4c1.3 0 2.1-.6 2.1-1.6s-.8-1.6-2.1-1.6h-2.4v3.2z" fill="#EEF4FF"/><path d="M23.4 9.1 27.7 16l-4.3 6.9" fill="none" stroke="#5C9DFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    BIA <em>Engine</em>
-   </a>
-   <small>Independent research and education project. Paper trading only, no broker integration and no real-money execution. Nothing here is investment advice. The public demo uses synthetic data. Public showcase layer MIT licensed; private core proprietary.</small>
-  </div>
-  <div class="foot-links">
-   <a href="demo/index.html" data-en="Interactive demo" data-hu="Interaktív demó">Interactive demo</a>
-   <a href="https://github.com/dsik-dev/bia-engine/blob/main/README.md" rel="noopener">README EN</a>
-   <a href="https://github.com/dsik-dev/bia-engine/blob/main/README.hu.md" rel="noopener">README HU</a>
-   <a href="https://github.com/dsik-dev/bia-engine/blob/main/docs/ARCHITECTURE.md" rel="noopener">Docs</a>
-   <a href="https://github.com/dsik-dev/bia-engine/blob/main/LICENSE" rel="noopener">MIT License</a>
-   <a href="https://github.com/dsik-dev/bia-engine" rel="noopener">GitHub</a>
+ <div class="container">
+  <div class="foot">
+   <div>
+    <div class="foot-brand">
+     <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="8" fill="#0C1525" stroke="#2B3B56"/><path d="M8.4 22.6V9.4h6.2c3.3 0 5.2 1.5 5.2 3.9 0 1.5-.8 2.6-2.2 3.2 1.8.5 3 1.8 3 3.5 0 2.7-2.1 4.5-5.8 4.5H8.4zm4.1-7.1h2c1.2 0 1.9-.6 1.9-1.5s-.7-1.5-1.9-1.5h-2v3zm0 5.5h2.4c1.3 0 2.1-.6 2.1-1.6s-.8-1.6-2.1-1.6h-2.4v3.2z" fill="#EEF4FF"/><path d="M23.4 9.1 27.7 16l-4.3 6.9" fill="none" stroke="#7C8CFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+     BIA <span style="color:var(--accent-bright)">Engine</span>
+    </div>
+    <p data-en="Research. Execute. Evolve. Local-first quantitative research and autonomous paper trading." data-hu="Kutatás. Végrehajtás. Fejlődés. Helyben futó kvantitatív kutatás és autonóm virtuális kereskedés.">Research. Execute. Evolve. Local-first quantitative research and autonomous paper trading.</p>
+   </div>
+   <div class="foot-links">
+    <a href="demo/index.html" data-en="Interactive demo" data-hu="Interaktív demó">Interactive demo</a>
+    <a href="https://github.com/dsik-dev/bia-engine" rel="noopener">GitHub</a>
+    <a href="https://github.com/dsik-dev/bia-engine/blob/main/README.md" rel="noopener">README</a>
+    <a href="https://github.com/dsik-dev/bia-engine/blob/main/README.hu.md" rel="noopener">Magyar</a>
+    <a href="https://github.com/dsik-dev/bia-engine/blob/main/LICENSE" rel="noopener">MIT</a>
+   </div>
+   <p class="foot-note" data-en="Paper trading and research only. No broker integration and no real-money execution. The public demonstration uses synthetic data; the private production engine is not distributed. Nothing here is investment advice." data-hu="Csak virtuális kereskedés és kutatás. Nincs brókerintegráció és valódi pénzes végrehajtás. A nyilvános demó szintetikus adatokat használ; a privát termelési motor nem része a nyilvános csomagnak. Ez nem befektetési tanács.">Paper trading and research only. No broker integration and no real-money execution. The public demonstration uses synthetic data; the private production engine is not distributed. Nothing here is investment advice.</p>
   </div>
  </div>
 </footer>
+
 <script>
 (function(){
-  var panes={en:document.querySelector('[data-lang-pane="en"]'),hu:document.querySelector('[data-lang-pane="hu"]')};
+  var panes=[].slice.call(document.querySelectorAll('[data-lang-pane]'));
   var buttons=[].slice.call(document.querySelectorAll('[data-set-lang]'));
-  var i18n=[].slice.call(document.querySelectorAll('[data-en][data-hu]'));
-  function setLang(l,updateUrl){
-    if(!panes[l]) l='en';
-    Object.keys(panes).forEach(function(k){ if(panes[k]) panes[k].hidden=(k!==l); });
+  var navLinks=[].slice.call(document.querySelectorAll('.nav-links a[data-section]'));
+  var menuBtn=document.querySelector('.menu-btn');
+  var navMenu=document.getElementById('nav-menu');
+  var currentLang='en';
+  function applyLocale(l){
+    currentLang=l;
+    [].forEach.call(document.querySelectorAll('[data-en][data-hu]'), function(el){
+      var v=el.getAttribute('data-'+l); if(v!==null) el.textContent=v;
+    });
+    navLinks.forEach(function(a){ a.setAttribute('href','#'+a.getAttribute('data-section')+'-'+l); });
+    try{ localStorage.setItem('bia-landing-lang', l); }catch(e){}
+  }
+  function setLang(l, updateUrl){
+    if(l!=='en'&&l!=='hu') l='en';
+    panes.forEach(function(p){ p.hidden = p.getAttribute('data-lang-pane')!==l; });
     document.documentElement.lang=l;
-    buttons.forEach(function(b){ b.setAttribute('aria-pressed',String(b.getAttribute('data-set-lang')===l)); });
-    i18n.forEach(function(el){ el.textContent=el.getAttribute('data-'+l); });
-    try{ localStorage.setItem('bia-lang',l); }catch(e){}
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang')===l)); });
+    applyLocale(l);
+    document.title = l==='hu' ? 'BIA Engine | Futtassa saját AI-befektetési laborját' : 'BIA Engine | Run your own AI investment lab';
     if(updateUrl){ try{ var u=new URL(window.location.href); u.searchParams.set('lang',l); history.replaceState(null,'',u); }catch(e){} }
   }
-  buttons.forEach(function(b){ b.addEventListener('click',function(){ setLang(b.getAttribute('data-set-lang'),true); }); });
-  var init='en';
-  try{ var q=new URLSearchParams(location.search).get('lang'); var s=localStorage.getItem('bia-lang'); if(q==='hu'||q==='en') init=q; else if(s==='hu') init='hu'; }catch(e){}
-  setLang(init,false);
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ setLang(b.getAttribute('data-set-lang'), true); }); });
+  function closeMenu(){ if(navMenu) navMenu.classList.remove('is-open'); if(menuBtn) menuBtn.setAttribute('aria-expanded','false'); }
+  if(menuBtn){ menuBtn.addEventListener('click', function(){ var open=navMenu.classList.toggle('is-open'); menuBtn.setAttribute('aria-expanded', String(open)); }); }
+  if(navMenu){ navMenu.addEventListener('click', function(e){ if(e.target && e.target.tagName==='A') closeMenu(); }); }
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeMenu(); });
+  document.addEventListener('click', function(e){ if(menuBtn && navMenu && navMenu.classList.contains('is-open') && !navMenu.contains(e.target) && !menuBtn.contains(e.target)) closeMenu(); });
+  var init=null; try{ init=new URLSearchParams(window.location.search).get('lang'); }catch(e){}
+  if(init!=='en'&&init!=='hu'){ try{ init=localStorage.getItem('bia-landing-lang'); }catch(e){} }
+  if(init!=='en'&&init!=='hu'){ init='en'; }
+  setLang(init, false);
 })();
 </script>
 </body>

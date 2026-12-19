@@ -1,10 +1,16 @@
-![BIA Engine – Research. Execute. Evolve.](assets/brand/banners/github-hero.svg)
+![BIA Engine | Futtassa saját AI-befektetési laborját](assets/brand/banners/github-hero.png)
+
+# BIA Engine
+
+**Futtassa saját AI-befektetési laborját.**
+
+Hasonlítsa össze a helyi AI-portfólió-kezelőket, a kvantitatív stratégiákat és a passzív benchmarkokat egy autonóm, saját gépen futó kutatási platformon. Ollamával, Pythonnal és Raspberry Pi 5-tel.
 
 [English](README.md) | **Magyar**
 
-**Élő demó:** [termékoldal](https://dsik-dev.github.io/bia-engine/) · [interaktív irányítópult-demó](https://dsik-dev.github.io/bia-engine/demo/index.html) (offline statikus szintetikus demó, EN/HU) · **Repó:** [https://github.com/dsik-dev/bia-engine](https://github.com/dsik-dev/bia-engine)
+[Termékoldal](https://dsik-dev.github.io/bia-engine/) · [Interaktív demó](https://dsik-dev.github.io/bia-engine/demo/index.html) · [Dokumentáció](docs/hu/ARCHITEKTURA.md) · [AI-portfóliók](docs/hu/AI_PORTFOLIOK.md) · [Kutatási módszertan](docs/hu/KUTATASI_MODSZERTAN.md)
 
-A BIA Engine helyi elsőbbségű kvantitatív kutatási és autonóm papír-kereskedési platform: determinisztikus, kizárólag papír-kereskedésre épülő többeszközös befektetési kutatómotor, kétnyelvű, sötét terminál-stílusú irányítópulttal és opcionális helyi LLM-elemzővel, amelynek kimenete csak determinisztikus kockázati kapun át jelenhet meg. HUF-alapú lakossági befektetőnek készült, aki átlátható bizonyítékokat akar, nem kereskedési jeleket.
+A BIA Engine kizárólag papír-kereskedésre épülő kvantitatív kutatási és virtuális portfólió-platform kétnyelvű, sötét terminállal, reprodukálható kutatási naplóval és opcionális helyi LLM-réteggel. Minden AI-kimenetnek át kell mennie egy determinisztikus kockázati kapun, mielőtt megjelenhetne vagy végrehajtható lenne. A nyilvános repó az MIT licencű megjelenítő réteg és szintetikus demó; a privát termelési motor nem része a csomagnak.
 
 A BIA Engine kutatási és oktatási projekt. Nincs brókerintegrációja, megbízás-útvonala és valódi pénzes végrehajtása. Az itt leírtak nem befektetési tanácsok.
 
@@ -22,25 +28,29 @@ A BIA Engine kutatási és oktatási projekt. Nincs brókerintegrációja, megb�
 
 ## Az irányítópult megtekintése
 
-A statikus demó a [`demo/index.html`](demo/index.html) fájlban van. Nyisd meg böngészőben; nem igényel szervert, hálózatot vagy külső erőforrást. A felső sávban az **EN / HU** választóval válthatsz. A demó minden száma **szintetikus demóadat**, és erről a lap tetején szalagcím is tájékoztat.
+A statikus demó a [`demo/index.html`](demo/index.html) fájlban található. Nyissa meg böngészőben; nincs szükség szerverre, hálózatra vagy külső elemre. A felső sávban **EN / HU** választóval válthat. A demó minden száma **szintetikus demóadat**, és az oldal ezt a szalagcímen is jelzi.
 
-![Irányítópult áttekintés (szintetikus demóadatok)](assets/screenshots/dashboard-en-overview.png)
+![Áttekintés virtuális portfólióértékkel, P&L-lel, költségekkel, AI-döntésekkel és teljesítményvezérlőkkel (szintetikus demóadat)](assets/screenshots/dashboard-hu-overview.png)
 
-| Portfólió-rangsor (demó adatok) | Helyi AI-elemzés (demó adatok) |
+| Teljesítmény-összehasonlítás (demó) | AI-aréna (demó) |
 |---|---|
-| ![Rangsor](assets/screenshots/dashboard-en-ranking.png) | ![Helyi AI-elemzés](assets/screenshots/dashboard-en-ai.png) |
+| ![Teljesítmény-összehasonlítás](assets/screenshots/dashboard-hu-performance.png) | ![AI-aréna](assets/screenshots/dashboard-hu-ai-portfolios.png) |
 
-| Kutatólabor (demó adatok) | Magyar nézet (demó adatok) |
+| Portfólió-aréna (demó) | Kockázat és költség (demó) |
 |---|---|
-| ![Kutatólabor](assets/screenshots/dashboard-en-laboratory.png) | ![Magyar áttekintés](assets/screenshots/dashboard-hu-overview.png) |
+| ![Portfólió-aréna](assets/screenshots/dashboard-hu-ranking.png) | ![Kockázat és költség](assets/screenshots/dashboard-hu-risk.png) |
 
-Mobil: [angol](assets/screenshots/dashboard-en-mobile.png) · [magyar](assets/screenshots/dashboard-hu-mobile.png)
-
-A képernyőképek a felépített demólapról készültek 1440 px és 375 px nézeti szélességgel.
-
-| AI papír-portfóliók (demó adatok) | AI portfóliók magyarul (demó adatok) |
+| Kutatólabor (demó) | Piaci radar (demó) |
 |---|---|
-| ![AI papír-portfóliók](assets/screenshots/dashboard-en-ai-portfolios.png) | ![AI portfóliók magyarul](assets/screenshots/dashboard-hu-ai-portfolios.png) |
+| ![Kutatólabor](assets/screenshots/dashboard-hu-laboratory.png) | ![Piaci radar](assets/screenshots/dashboard-hu-watchlist.png) |
+
+| Angol áttekintés (demó) | Angol AI-aréna (demó) |
+|---|---|
+| ![Angol áttekintés](assets/screenshots/dashboard-en-overview.png) | ![Angol AI-aréna](assets/screenshots/dashboard-en-ai-portfolios.png) |
+
+Mobil: [magyar](assets/screenshots/dashboard-hu-mobile.png) · [angol](assets/screenshots/dashboard-en-mobile.png) · Tablet: [angol](assets/screenshots/dashboard-en-tablet.png)
+
+A képernyőképek az elkészült demóról készültek 1440 px, valamint 390/375 px szélességen. A felület nyolc nézetet kínál: Áttekintés, Portfólió-aréna, AI-aréna, Piaci radar, Kutatólabor, Kockázat és költség, Jelentések és Rendszer.
 
 ### Nyilvános demó és zárt előretekintő eredmények
 

@@ -1,111 +1,50 @@
 {
   "name": "BIA Engine",
-  "version": "2.0.0",
-  "positioning": "Research. Execute. Evolve.",
+  "version": "2.1.0",
+  "positioning": "Run your own AI investment lab.",
+  "tagline": "Research. Execute. Evolve.",
   "primitive": {
     "color": {
-      "obsidian-950": "#06080D",
-      "obsidian-900": "#0A0E16",
-      "graphite-850": "#0D131F",
-      "graphite-800": "#111A29",
-      "graphite-700": "#162235",
-      "slate-300": "#C7D5EA",
-      "slate-200": "#DCE5F2",
-      "slate-50": "#F1F5FB",
-      "slate-600": "#9AA8BD",
-      "slate-700": "#7C8CA3",
-      "blue-500": "#5C9DFF",
-      "blue-600": "#3B82F6",
-      "violet-400": "#A78BFA",
-      "cyan-400": "#22D3EE",
-      "emerald-400": "#34D399",
-      "rose-400": "#FF7A8A",
-      "amber-400": "#F5D77A",
-      "line-800": "#1C2839",
-      "line-700": "#2A3B52"
+      "canvas-0": "#080A10", "canvas-1": "#0B0E15", "surface-1": "#10141D", "surface-2": "#151A25", "surface-3": "#1A2130",
+      "border-1": "#242B39", "border-0": "#1A2231", "border-2": "#33405A",
+      "ink-0": "#F4F6FC", "text-1": "#D5DCE8", "text-2": "#A5AEC0", "muted-1": "#788397",
+      "indigo-400": "#7C8CFF", "indigo-300": "#9AA6FF", "violet-400": "#A78BFA",
+      "green-400": "#36D399", "red-400": "#F87171", "amber-400": "#FBBF24"
     },
     "font": {
       "display": "Inter, 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif",
       "sans": "Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif",
       "mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
     },
-    "space": {
-      "1": "4px",
-      "2": "8px",
-      "3": "12px",
-      "4": "16px",
-      "5": "20px",
-      "6": "24px",
-      "7": "32px",
-      "8": "48px",
-      "9": "64px"
-    },
-    "radius": {
-      "sm": "6px",
-      "md": "8px",
-      "lg": "12px",
-      "xl": "16px",
-      "pill": "999px"
-    }
+    "space": {"1": "4px", "2": "8px", "3": "12px", "4": "16px", "6": "24px", "7": "32px", "8": "48px", "9": "64px", "10": "96px"},
+    "radius": {"sm": "8px", "md": "10px", "lg": "14px", "xl": "20px", "pill": "999px"},
+    "breakpoints": {"mobile": "375px", "sm": "640px", "md": "768px", "lg": "1024px", "xl": "1440px", "2xl": "1920px"}
   },
   "semantic": {
     "color": {
-      "bg": "{primitive.color.obsidian-950}",
-      "surface": "{primitive.color.graphite-850}",
-      "panel": "{primitive.color.graphite-800}",
-      "text": "{primitive.color.slate-200}",
-      "heading": "{primitive.color.slate-50}",
-      "muted": "{primitive.color.slate-600}",
-      "border": "{primitive.color.line-800}",
-      "border-strong": "{primitive.color.line-700}",
-      "accent": "{primitive.color.blue-500}",
-      "accent-secondary": "{primitive.color.violet-400}",
-      "positive": "{primitive.color.emerald-400}",
-      "negative": "{primitive.color.rose-400}",
-      "warning-bg": "#1F1808",
-      "warning-border": "#5F4A14",
-      "warning-text": "{primitive.color.amber-400}"
+      "bg": "{primitive.color.canvas-0}", "bg-secondary": "{primitive.color.canvas-1}", "surface": "{primitive.color.surface-1}",
+      "surface-elevated": "{primitive.color.surface-2}", "border": "{primitive.color.border-1}", "border-subtle": "{primitive.color.border-0}", "border-strong": "{primitive.color.border-2}",
+      "heading": "{primitive.color.ink-0}", "text": "{primitive.color.text-1}", "text-secondary": "{primitive.color.text-2}", "muted": "{primitive.color.muted-1}",
+      "accent": "{primitive.color.indigo-400}", "accent-bright": "{primitive.color.indigo-300}", "accent-secondary": "{primitive.color.violet-400}",
+      "positive": "{primitive.color.green-400}", "negative": "{primitive.color.red-400}", "warning": "{primitive.color.amber-400}",
+      "focus": "{primitive.color.indigo-300}"
     },
-    "font": {
-      "heading": "{primitive.font.display}",
-      "body": "{primitive.font.sans}",
-      "code": "{primitive.font.mono}"
+    "chart": {
+      "grid": "#1A2536", "series": ["#5C9DFF", "#A78BFA", "#2DD4BF", "#FBBF24", "#F472B6", "#34D399", "#FB923C", "#60A5FA"],
+      "benchmark-style": "dashed", "drawdown": "{semantic.color.negative}"
     },
-    "text": {
-      "h1": "34px/1.1 display 720",
-      "h2": "22px/1.2 display 700",
-      "h3": "15.5px/1.3 display 650",
-      "body": "14px/1.5 sans 400",
-      "small": "12.5px/1.45 sans 400"
-    }
+    "financial": {
+      "positive": "{semantic.color.positive}", "negative": "{semantic.color.negative}", "warning": "{semantic.color.warning}",
+      "cash": "#64748B", "benchmark": "#C2CFE1", "ai-managed": "#C4B5FD"
+    },
+    "motion": {"fast": "150ms", "base": "180ms", "ease": "cubic-bezier(.2,.7,.2,1)", "reduced": "none"},
+    "shadow": {"card": "0 16px 40px rgba(0,0,0,.24)", "float": "0 34px 90px rgba(0,0,0,.5)"}
   },
   "component": {
-    "table": {
-      "header-bg": "#111A29",
-      "header-fg": "{semantic.color.muted}",
-      "row-border": "{semantic.color.border}",
-      "cell-pad": "10px 12px",
-      "font-size": "13px"
-    },
-    "badge": {
-      "radius": "{primitive.radius.pill}",
-      "pad": "3px 9px",
-      "font": "11.5px sans 700"
-    },
-    "button-lang": {
-      "min-height": "38px",
-      "min-width": "46px",
-      "active-bg": "{semantic.color.accent}",
-      "active-fg": "#05070C"
-    },
-    "kpi": {
-      "bg": "linear-gradient(150deg,#101A2B 0%,#0C121D 100%)",
-      "radius": "{primitive.radius.lg}",
-      "pad": "15px 16px"
-    },
-    "focus-ring": {
-      "outline": "2px solid {semantic.color.accent}",
-      "offset": "2px"
-    }
+    "topbar": {"height": "60px", "background": "rgba(7,9,15,.88)", "border": "{semantic.color.border}"},
+    "sidebar": {"width": "232px", "item-radius": "9px", "active-border": "#2A4773"},
+    "button": {"height": "44px", "radius": "10px", "primary-bg": "{semantic.color.accent}", "primary-fg": "#070910"},
+    "card": {"radius": "14px", "background": "#10141D", "border": "{semantic.color.border}"},
+    "table": {"header-bg": "#101825", "row-hover": "#0F1826", "radius": "12px"}
   }
 }
