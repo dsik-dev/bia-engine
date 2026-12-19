@@ -114,6 +114,34 @@ def build(out_dir):
         ("B_cash_HUF", "benchmark", 500900, dict(r=0.00003, n=0.0001), 0.0018, 0.0, 0.0, 0.0,
          {}, 1.0, "2026-12-18", {}),
     ]
+    labels_hu = {
+        "C1_crypto_trend_vt10": "Kriptó trend (SMA200, 10% célvol)",
+        "C3_core6_dual_mom": "Kettős momentum (6 eszközosztály)",
+        "C4_gtaa5_sma200": "GTAA-5 trend (SMA200)",
+        "C5_riskparity_aw_vt10": "Kockázatparitás (All-Weather)",
+        "E1_spy_sma200": "[Kísérleti] S&P 500 trendszűrő (SMA200)",
+        "E2_blend_C1_C3": "[Kísérleti] Kriptó trend + kettős momentum keverék",
+        "AI1_infra_eqw": "[Kísérleti] AI-infrastruktúra (VRT/ETN/VST egyenlő súly)",
+        "B_vwce": "VWCE (Vanguard FTSE All-World UCITS acc) vétel és tartás",
+        "B_world_eq_proxy": "Passzív globális részvény (60/30/10)",
+        "B_60_40": "Passzív 60/40",
+        "B_btc": "BTC vétel és tartás",
+        "B_cash_HUF": "HUF készpénz (3 hónapos bankközi)",
+    }
+    hyp_hu = {
+        "C1_crypto_trend_vt10": "BTC/ETH/SOL idősor-trend, 10% célvolatilitás, hó végi újrasúlyozás",
+        "C3_core6_dual_mom": "Top-3 relatív momentum 189 napon, abszolút szűrővel",
+        "C4_gtaa5_sma200": "Faber GTAA: 5 eszközosztály, csak SMA200 felett",
+        "C5_riskparity_aw_vt10": "Inverz-volatilitású súlyok, 10% célvol, negyedéves újrasúlyozás",
+        "E1_spy_sma200": "Kísérleti, a zárolt holdout után definiálva: SPY csak SMA200 felett, különben HUF készpénz. Hosszú távú (1971–2022) USD kutatás támogatja, de zárolt teszt nincs.",
+        "E2_blend_C1_C3": "Kísérleti, a holdout után definiálva: C1 és C3 50/50 keveréke; zárolt teszt nincs.",
+        "AI1_infra_eqw": "Kísérleti, 2026-12-17-től: VRT/ETN/VST egyenlő súly, negyedéves újrasúlyozás, 8% sáv, alacsony költség. Nincs bizonyított előny; benchmark: VWCE.",
+        "B_vwce": "A tematikus AI-portfólió benchmarkja és hosszú távú magreferencia",
+        "B_world_eq_proxy": "Benchmark",
+        "B_60_40": "Benchmark",
+        "B_btc": "Benchmark",
+        "B_cash_HUF": "Benchmark: kockázatmentes hozamküszöb",
+    }
     portfolios = {}
     seeded_series = {}
     for i, (pid, role, endv, rp, ret, mdd, drag, turn, targets, cash, dec, emap) in enumerate(specs):
@@ -125,7 +153,9 @@ def build(out_dir):
             w.writerow(["", "nav"])
             for d, v in nav:
                 w.writerow([d, v])
+        en_label, en_hyp = D.PORTFOLIO_EN[pid]
         portfolios[pid] = dict(id=pid, role=role, family="demo", nav=nav[-1][1], capital=500000,
+                               label_en=en_label, label_hu=labels_hu[pid], hypothesis_en=en_hyp, hypothesis_hu=hyp_hu[pid],
                                ret_since_start=round(nav[-1][1] / 500000 - 1, 6), maxdd=_maxdd_of([v for _, v in nav]), days=len(nav),
                                cost_drag_pa=drag, turnover_pa=turn, current_targets=targets, last_decision=dec,
                                cash_weight=cash, exec_map=emap, nav_tail=[[d, v] for d, v in nav[-10:]],

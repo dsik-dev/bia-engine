@@ -183,6 +183,12 @@ def test_public_landing_page_is_bilingual_and_points_to_demo():
     assert 'data-set-lang="en"' in html and 'data-set-lang="hu"' in html
     assert "demo/index.html" in html and "demo/index.html#en-ai-portfolio" in html
     assert "synthetic" in html.lower() and "szintetikus" in html.lower()
+    assert "Five focused views" not in html
+    assert "Eight focused views, one consistent financial model." in html
+    assert "Nyolc fókuszált nézet, egy egységes pénzügyi modell." in html
+    assert "\u00c9l\u0151 dem\u00f3" not in html
+    assert '<a class="btn ghost" href="#how-en">How it works</a>' not in html
+    assert '<a class="btn ghost" href="#how-hu">Hogyan m\u0171k\u00f6dik</a>' not in html
     assert "What is public. What stays private." in html and "Mi nyilvános, és mi marad privát." in html
     assert "flow-step" in html and html.count('class="flow-step') >= 12  # 6 steps in both languages
     assert "assets/screenshots/dashboard-en-overview.png" in html
@@ -206,6 +212,13 @@ def test_public_demo_history_is_consistent_and_complete(tmp_path):
     payload = json.loads(re.search(r'<script type="application/json" id="en-chart-data">(.*?)</script>', html, re.S).group(1))
     assert len(payload["series"]) == 16
     assert max(len(s["dates"]) for s in payload["series"]) == 60
+    assert "60 dates \u00b7 5 series" in html and "300 observations" not in html
+    assert "60 nap \u00b7 5 sorozat" in html and "300 megfigyel\u00e9s" not in html
+    assert "Kript\u00f3 trend (SMA200, 10% c\u00e9lvol)" in html
+    assert "Am I making or losing virtual money?" in html and "How much money have I deposited?" not in html
+    assert "committee \u00b7 3-model average" in html
+    assert "Last execution: 2026-12-18 close (decision 2026-12-17)" in html
+    assert "-0.03%" in html
     assert not (out / "data" / "state" / "contributions.json").exists()
     ai = json.loads((out / "data" / "reports" / "ai_portfolios.json").read_text(encoding="utf-8"))
     assert ai["comparison"]["common_start"] == "2026-12-16"

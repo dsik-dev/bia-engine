@@ -554,7 +554,7 @@ def section_ranklist(paper, research, lang="hu", id_prefix="", root=None):
             f'<span class="num">{esc(fmt_huf(p.get("nav"), lang))}</span>',
             f'<span class="num {"pos" if pnl > 0 else ("neg" if pnl < 0 else "")}">{esc(("+" if pnl > 0 else "") + fmt_huf(pnl, lang))}</span>',
             _signed_pct(p.get("ret_since_start"), 2, lang),
-            _signed_pct(p.get("maxdd"), 1, lang),
+            _signed_pct(p.get("maxdd"), 2, lang),
             cost_html,
             f'<span class="num">{esc(fmt_pct(p.get("cash_weight"), 1, lang))}</span>',
             f'<span class="num">{esc(fmt_num(days, 0, lang))}</span>',
@@ -664,9 +664,12 @@ def section_performance(root, series, lang="hu", id_prefix=""):
     payload = _chart_series_payload(root, series, lang)
     blob = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     max_days = max(len(s["dates"]) for s in series)
-    all_dates = sorted(d for s in series for d in s["dates"])
-    first_date, last_date = (all_dates[0], all_dates[-1]) if all_dates else ("", "")
-    total_obs = sum(len(s["dates"]) for s in series)
+    default_set = set(payload["default_selected"])
+    default_series = [it for it in payload["series"] if it["id"] in default_set]
+    default_dates = sorted({d for it in default_series for d in it["dates"]})
+    first_date, last_date = (default_dates[0], default_dates[-1]) if default_dates else ("", "")
+    date_count = len(default_dates)
+    series_count = len(default_series)
     metric_btns = "".join(
         f'<button type="button" class="seg-btn" data-metric="{k}" aria-pressed="{"true" if k == "return" else "false"}">{esc(t("perf_metric_" + k, lang))}</button>'
         for k in ("return", "nav", "dd"))
@@ -697,7 +700,7 @@ def section_performance(root, series, lang="hu", id_prefix=""):
         f'<div class="chart-tooltip" id="{p}chart-tooltip" hidden></div>'
         f'<div class="chart-svg" id="{p}chart-svg">{build_nav_svg(series, lang)}</div>'
         f'</div>'
-        f'<div class="chart-foot"><span id="{p}chart-meta">{esc(t("perf_obs_range", lang).format(n=fmt_num(total_obs, 0, lang), start=fmt_date(first_date, lang), end=fmt_date(last_date, lang)))}</span>'
+        f'<div class="chart-foot"><span id="{p}chart-meta">{esc(t("perf_obs_range", lang).format(dates=fmt_num(date_count, 0, lang), series=fmt_num(series_count, 0, lang), start=fmt_date(first_date, lang), end=fmt_date(last_date, lang)))}</span>'
         f'<span>{esc(t("perf_bench_dashed", lang))}</span><span>{esc(t("perf_hover_hint", lang))}</span></div>'
         + note +
         f'<script type="application/json" id="{p}chart-data">{blob}</script>'
@@ -906,20 +909,7 @@ TAX_ROWS = [("plan_tax_r1", 4.4, 0.66, 1.22), ("plan_tax_r2", 7.7, 1.15, 2.14), 
 
 def section_overview(root, paper, lang="hu", id_prefix=""):
     lang = _lang(lang); sid = id_prefix + "attekintes"; p = id_prefix
-    c = _load_json(os.path.join(root, "state", "contributions.json"), {}) or {}
-    dep = sum(x.get("amount", 0) for x in c.get("deposits", []))
     pf = paper.get("portfolios", {}) or {}
-    mx = max([p.get("days", 0) for p in pf.values()] or [0])
-    wl = (_load_json(os.path.join(root, "reports", "watchlist.json"), {}) or {}).get("items", {}) or {}
-    best = t("ov_a4_warmup", lang).format(days=fmt_num(mx, 0, lang))
-    if mx >= 30:
-        pr = [(k, p) for k, p in pf.items() if p.get("role") != "benchmark"]
-        k, p = max(pr, key=lambda kp: kp[1].get("ret_since_start", -9))
-        best = t("ov_a4_best", lang).format(pid=k, ret=fmt_pct(p.get("ret_since_start"), 1, lang), days=fmt_num(p.get("days"), 0, lang))
-    try:
-        risk = "; ".join(f"{k}: {localize_text(pick(v, 'status', lang, t('no_data', lang)), lang)}" for k, v in wl.items() if k != "VWCE") or t("no_data", lang)
-    except Exception:
-        risk = t("no_data", lang)
     ai_doc = _load_json(os.path.join(root, "reports", "ai_portfolios.json"), {}) or {}
     ai_pf = ai_doc.get("portfolios", {}) or {}
     all_pf = list(pf.values()) + list(ai_pf.values())
@@ -951,40 +941,56 @@ def section_overview(root, paper, lang="hu", id_prefix=""):
     cands = []
     for k, q in pf.items():
         if q.get("role") != "benchmark" and q.get("ret_since_start") is not None:
-            cands.append((float(q.get("ret_since_start") or 0), k, _pf_label(k, q, lang), int(q.get("days") or 0)))
+            cands.append((float(q.get("ret_since_start") or 0), k, _short_label(_pf_label(k, q, lang), k), int(q.get("days") or 0)))
     for k, q in ai_pf.items():
         if q.get("ret_since_start") is not None:
-            cands.append((float(q.get("ret_since_start") or 0), k, _aipf_label(k, q, lang), int(q.get("days") or 0)))
+            lbl = _aipf_model_short(q, lang) if str(q.get("model", "")).lower().startswith("committee") else _short_label(_aipf_label(k, q, lang), k)
+            cands.append((float(q.get("ret_since_start") or 0), k, lbl, int(q.get("days") or 0)))
     if cands:
         b_ret, b_pid, b_label, b_days = max(cands, key=lambda x: (x[0], x[3], x[1]))
         best_val = fmt_pct(b_ret, 2, lang)
-        best_sub = _short_label(b_label, b_pid)
-        best_sub += " · " + (t("kpi_best_warmup", lang).format(days=fmt_num(b_days, 0, lang)) if b_days < 30 else t("kpi_best_sub", lang))
+        best_state = t("ov_status_warmup", lang) if b_days < 30 else t("ov_status_experimental", lang)
+        best_ans = t("ov_a2_best", lang).format(label=b_label, ret=fmt_pct(b_ret, 2, lang), days=fmt_num(b_days, 0, lang), status=best_state)
+        best_sub = b_label + " · " + (t("kpi_best_warmup", lang).format(days=fmt_num(b_days, 0, lang)) if b_days < 30 else t("kpi_best_sub", lang))
         best_cls = "pos" if b_ret > 0 else ("neg" if b_ret < 0 else "")
     else:
-        best_val, best_sub, best_cls = t("no_data", lang), "", ""
+        best_val, best_sub, best_cls, best_ans = t("no_data", lang), "", "", t("ov_a2_none", lang)
     # Recorded AI execution costs (paper legacy portfolios have no explicit cost ledger in the summary).
     cost_vals = [(k, float(q.get("cost_total_huf"))) for k, q in ai_pf.items() if not _is_missing(q.get("cost_total_huf"))]
     total_cost = sum(v for _, v in cost_vals) if cost_vals else None
+    if total_cost is not None and total_cap:
+        cost_ans = t("ov_a4_cost", lang).format(cost=fmt_huf(total_cost, lang), pct=fmt_pct(total_cost / total_cap, 2, lang))
+    else:
+        cost_ans = t("ov_a4_cost_none", lang)
     # Deepest individual drawdown.
     dd_vals = []
     for k, q in pf.items():
         if not _is_missing(q.get("maxdd")):
-            dd_vals.append((float(q.get("maxdd")), k))
+            dd_vals.append((float(q.get("maxdd")), k, _pf_label(k, q, lang)))
     for k, q in ai_pf.items():
         if not _is_missing(q.get("maxdd")):
-            dd_vals.append((float(q.get("maxdd")), k))
+            dd_vals.append((float(q.get("maxdd")), k, _aipf_label(k, q, lang)))
     if dd_vals:
-        worst_dd, worst_dd_pid = min(dd_vals, key=lambda x: (x[0], x[1]))
-        dd_val, dd_sub, dd_cls = fmt_pct(worst_dd, 1, lang), t("kpi_maxdd_sub", lang) + " · " + worst_dd_pid, ("neg" if worst_dd < 0 else "")
+        worst_dd, worst_dd_pid, worst_dd_label = min(dd_vals, key=lambda x: (x[0], x[1]))
+        dd_val, dd_cls = fmt_pct(worst_dd, 1, lang), ("neg" if worst_dd < 0 else "")
+        dd_sub = t("kpi_maxdd_sub", lang) + " · " + worst_dd_pid
+        risk_ans = t("ov_a5", lang).format(dd=fmt_pct(worst_dd, 1, lang), label=worst_dd_label)
     else:
-        dd_val, dd_sub, dd_cls = t("no_data", lang), "", ""
+        dd_val, dd_sub, dd_cls, risk_ans = t("no_data", lang), "", "", t("ov_a5_none", lang)
     if ai_pf:
         ai_val = t("kpi_ai_status_val", lang).format(pending=fmt_num(pending_ai, 0, lang), validated=fmt_num(validated_ai, 0, lang))
         ai_sub = t("kpi_ai_status_sub", lang).format(n=fmt_num(models, 0, lang))
         ai_cls = "warn" if pending_ai else "pos"
+        ai_ans = t("ov_a3", lang).format(pending=fmt_num(pending_ai, 0, lang), validated=fmt_num(validated_ai, 0, lang))
     else:
-        ai_val, ai_sub, ai_cls = t("no_data", lang), "", ""
+        ai_val, ai_sub, ai_cls, ai_ans = t("no_data", lang), "", "", t("ov_a3_none", lang)
+    pc = _load_json(os.path.join(root, "reports", "ai_pc_status.json"), None)
+    if isinstance(pc, dict) and pc.get("schema_version") == "bia.ai_pc_status/1":
+        pc_txt = f"{_pc_outcome_label(pc.get('outcome'), lang)} · {fmt_datetime(str(pc.get('generated_utc') or ''), lang)}"
+    else:
+        pc_txt = t("pc_no_status", lang)
+    sys_ans = t("ov_a6_sys", lang).format(sys=sys_val, sub=sys_sub, pc=pc_txt)
+    proof_ans = t("ov_a7", lang).format(n=fmt_num(n_all, 0, lang))
     kpis = [
         (t("kpi_total_nav_label", lang), esc(fmt_huf(total_nav, lang)), t("kpi_total_nav_sub2", lang).format(n=fmt_num(n_all, 0, lang), capital=fmt_huf(total_cap, lang)), "accent"),
         (t("kpi_pnl2", lang), esc(("+" if pnl > 0 else "") + fmt_huf(pnl, lang)), t("kpi_pnl_sub2", lang), pnl_cls),
@@ -1011,21 +1017,22 @@ def section_overview(root, paper, lang="hu", id_prefix=""):
             qpnl = (float(q.get("nav") or 0) - float(q.get("capital") or 0)) if q.get("net_pnl_huf") is None else float(q.get("net_pnl_huf") or 0)
             cls = "pos" if qpnl > 0 else ("neg" if qpnl < 0 else "")
             cards.append(
-                f'<a class="ai-mini" href="#{p}ai-portfolio"><span class="ai-mini-model">{esc(_aipf_model(q, lang))}</span>'
+                f'<a class="ai-mini" href="#{p}ai-portfolio"><span class="ai-mini-model">{esc(_aipf_model_short(q, lang))}</span>'
                 f'<span class="ai-mini-nav">{esc(fmt_huf(q.get("nav"), lang))}</span>'
                 f'<span class="ai-mini-pnl {cls}">{esc(("+" if qpnl > 0 else "") + fmt_huf(qpnl, lang))}</span>'
                 f'<span class="ai-mini-status">{esc(st)}</span></a>')
         ai_strip = (f'<div class="ov-ai-head"><h3>{esc(t("ov_ai_strip", lang))}</h3>'
                     f'<a class="text-link" href="#{p}ai-portfolio">{esc(t("ov_ai_open", lang))} →</a></div>'
                     f'<div class="ai-strip">{"".join(cards)}</div>')
-    rows = [[esc(t("ov_q1", lang)), esc(fmt_huf(dep, lang)) if dep else esc(t("ov_a1_none", lang))],
-            [esc(t("ov_q2", lang)), esc(t("ov_a2", lang))],
-            [esc(t("ov_q3", lang)), esc(t("ov_a3", lang))],
-            [esc(t("ov_q4", lang)), esc(best)],
-            [esc(t("ov_q5", lang)), esc(risk)],
-            [esc(t("ov_q6", lang)), esc(t("ov_a6", lang))],
-            [esc(t("ov_q7", lang)), esc(t("ov_a7", lang))],
-            [esc(t("ov_q8", lang)), esc(t("ov_a8", lang))]]
+    rows = [
+        [esc(t("ov_q1", lang)), esc(t("ov_a1", lang).format(pnl=("+" if pnl > 0 else "") + fmt_huf(pnl, lang), ret=fmt_pct(total_ret, 2, lang), capital=fmt_huf(total_cap, lang), n=fmt_num(n_all, 0, lang)))],
+        [esc(t("ov_q2", lang)), esc(best_ans)],
+        [esc(t("ov_q3", lang)), esc(ai_ans)],
+        [esc(t("ov_q4", lang)), esc(cost_ans)],
+        [esc(t("ov_q5", lang)), esc(risk_ans)],
+        [esc(t("ov_q6", lang)), esc(sys_ans)],
+        [esc(t("ov_q7", lang)), esc(proof_ans)],
+    ]
     return (sec_header(sid, t("ov_title", lang), esc(t("ov_lead", lang))) + kpi_html + ai_strip
             + f"<h3>{esc(t('ov_h3_questions', lang))}</h3>" + _tbl("alt qa", [t("th_question", lang), t("th_answer", lang)], rows))
 
@@ -1451,6 +1458,12 @@ def _aipf_model(p, lang):
         return t("aipf_committee_model", lang)
     return m
 
+def _aipf_model_short(p, lang):
+    m = str((p or {}).get("model", "") or t("no_data", lang))
+    if m.lower().startswith("committee"):
+        return t("aipf_committee_short", lang)
+    return m
+
 def section_ai_portfolios(root, lang="hu", id_prefix="", demo=False):
     lang = _lang(lang); sid = id_prefix + "ai-portfolio"
     doc = _load_json(os.path.join(root, "reports", "ai_portfolios.json"), None)
@@ -1538,7 +1551,7 @@ def section_ai_portfolios(root, lang="hu", id_prefix="", demo=False):
             f'<div class="ai-pnl-box"><div class="ai-k">{esc(t("aipf_card_pnl", lang))}</div><div class="ai-pnl {pnl_cls}">{esc(("+" if pnl > 0 else "") + fmt_huf(pnl, lang))}</div></div></div>'
             f'<div class="ai-metrics">'
             f'<div><div class="ai-k">{esc(t("aipf_card_return", lang))}</div><div class="ai-mv">{esc(ret_txt)}</div></div>'
-            f'<div><div class="ai-k">{esc(t("th_maxdd", lang))}</div><div class="ai-mv neg">{esc(fmt_pct(p.get("maxdd"), 1, lang))}</div></div>'
+            f'<div><div class="ai-k">{esc(t("th_maxdd", lang))}</div><div class="ai-mv neg">{esc(fmt_pct(p.get("maxdd"), 2, lang))}</div></div>'
             f'<div><div class="ai-k">{esc(t("aipf_card_cash", lang))}</div><div class="ai-mv">{esc(fmt_pct(cw, 1, lang))}</div></div>'
             f'<div><div class="ai-k">{esc(t("col_costs", lang))}</div><div class="ai-mv">{cost_txt}</div></div>'
             f'<div><div class="ai-k">{esc(t("aipf_card_days", lang))}</div><div class="ai-mv">{esc(fmt_num(days, 0, lang))}</div></div>'
@@ -2212,8 +2225,7 @@ APP_JS = r"""
       var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+title.replace(/"/g,'&quot;')+'" preserveAspectRatio="xMidYMid meet"><title>'+title.replace(/</g,'&lt;')+'</title>'+'<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#0A0F18"/>'+grid+paths+'</svg>';
       svgBox.innerHTML=svg;
       if(meta){
-        var count=0; vis.forEach(function(o){ count+=o.pts.length; });
-        meta.textContent=data.obs_range.replace('{n}',fmtNum(count,0)).replace('{start}',fmtDate(dates[0])).replace('{end}',fmtDate(dates[dates.length-1]));
+        meta.textContent=data.obs_range.replace('{dates}',fmtNum(dates.length,0)).replace('{series}',fmtNum(vis.length,0)).replace('{start}',fmtDate(dates[0])).replace('{end}',fmtDate(dates[dates.length-1]));
       }
       layout={vis:vis, dates:dates, X:X, Y:Y, W:W, H:H};
       if(state.hover>=dates.length) state.hover=dates.length-1;
