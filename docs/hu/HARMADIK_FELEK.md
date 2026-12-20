@@ -21,6 +21,41 @@ A BIA Engine-be nem másoltunk harmadik féltől származó forráskódot. Küls
 - Licenc: MIT, Copyright (c) 2026 Jake Schincariol
 - Használat: csak olvasható értékelés kereskedési skill modulokról. Kód nem másolva. Egy információs figyelőlista-bővítési ötlet későbbi lehetséges munkaként felmerült; másolt kódként nincs benne.
 
+### FinceptTerminal
+
+- Repó: https://github.com/Fincept-Corporation/FinceptTerminal
+- Átnézett commit: `9eb912c0a31367c04e48dff5db128154d31a4b8a`
+- Licenc: AGPL-3.0-or-later
+- Használat: csak olvasható architektúra- és módszertan-áttekintés. Kód nem másolva. Önállóan újraimplementált ötletek: backtest-túlilleszkedés valószínűsége (CSCV), deflált Sharpe és blokk-bootstrap robusztussági jelentés; előretekintő kockázati analitika (történeti VaR/CVaR, Euler kockázati hozzájárulás, koncentráció, diverzifikáció).
+
+### machine-learning-for-trading (3. kiadás)
+
+- Repó: https://github.com/stefan-jansen/machine-learning-for-trading
+- Átnézett commit: `626115d92de2ae25eaa1d31ea3d7483f4b731190`
+- Licenc: MIT, Copyright (c) 2024-2026 Stefan Jansen
+- Használat: csak olvasható módszertani áttekintés (ETF esettanulmány, walk-forward bizonyítékhatár, portfólióépítés, költség- és kockázati fejezetek). Notebook nem futott, kód nem másolva.
+
+### awesome-quant
+
+- Repó: https://github.com/wilsonfreitas/awesome-quant
+- Átnézett commit: `c285428fce3da53b9a3b0c5ef3594310046a2b52`
+- Licenc: válogatott lista (lásd a repó metaadatait)
+- Használat: felfedező forrás; a hivatkozások alapján az alábbi két projektet néztük át.
+
+### riskparity.py
+
+- Repó: https://github.com/convexfi/riskparity.py
+- Átnézett commit: `eed1bb3ee92c06bdfa65c9536ec148f9e38c9221`
+- Licenc: MIT, Copyright (c) 2021 The Authors
+- Használat: csak olvasható ellenőrzés a kockázatparitás-formulákról önálló ERC implementáció előtt. Kód nem másolva.
+
+### stochastly-calculators
+
+- Repó: https://github.com/Stochastly/stochastly-calculators
+- Átnézett commit: `5b3a18f4397acd091d37190193ad2a8806bc293c`
+- Licenc: MIT, Copyright (c) 2026 Stochastly
+- Használat: csak olvasható egyeztetés a publikált PSR, minimum track record length és deflált Sharpe képletekről és mértékegységekről. Kód nem másolva.
+
 ## Kutatási hivatkozások
 
 A zárt kutatólabor önálló implementációit publikált kutatások ihlették, többek között:
@@ -30,6 +65,11 @@ A zárt kutatólabor önálló implementációit publikált kutatások ihlették
 - Bollerslev, Tauchen, Zhou (2009), "Expected Stock Returns and Variance Risk Premia".
 - Browne (1981), permanent portfólió koncepció.
 - Faber, "A Quantitative Approach to Tactical Asset Allocation".
+- Moreira, Muir (2017), "Volatility-Managed Portfolios".
+- Maillard, Roncalli, Teiletche (2010), "The Properties of Equally Weighted Risk Contribution Portfolios".
+- Lopez de Prado (2016), "Building Diversified Portfolios that Outperform Out of Sample".
+- Ledoit, Wolf (2004), "A well-conditioned estimator for large-dimensional covariance matrices".
+- Bailey, Borwein, Lopez de Prado, Zhu (2014), "The Probability of Backtest Overfitting"; Bailey, Lopez de Prado (2014), "The Deflated Sharpe Ratio".
 
 ## A dokumentációban említett adatforrások
 

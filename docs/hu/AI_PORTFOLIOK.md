@@ -15,7 +15,7 @@ Minden portfólió 500 000 Ft virtuális tőkével indul, ugyanabból a fagyaszt
 | `LLM_GPTOSS_20B_v1` | gpt-oss:20b (helyi, strukturált angol prompt) | B_vwce |
 | `LLM_COMMITTEE_v1` | a három validált modell-döntés egyenlő súlyú átlaga, csak ha mindhárom érvényes | B_vwce |
 
-A meglévő 7 stratégiai kihívóval és 5 benchmarkkal együtt a zárt telepítés 16 független papír-portfóliót követ. Bármely jövőbeli modell-, prompt-, univerzum- vagy korlátváltozás új verziózott portfólió-azonosítót igényel; a meglévő állapot sosem íródik felül.
+A meglévő 7 stratégiai kihívóval, 5 benchmarkkal és a kísérleti ML időzítés portfólióval együtt a zárt telepítés 21 független papír-portfóliót követ: 13 determinisztikus és 8 AI-kezelt (három helyi modell és a bizottság v1 és v2 promptverzióban). A nyilvános demó rögzített, 16 portfóliós szintetikus pillanatkép marad. A v1.1 prompt explicit `action` konzisztenciaszabályokat ad; a hiányzó actiont determinisztikusan a jelenlegi pozíciókból és a javasolt súlyokból vezetjük le és a `normalization` mezőben naplózzuk, a kifejezetten ellentmondásos actiont viszont elutasítjuk. Bármely jövőbeli modell-, prompt-, univerzum- vagy korlátváltozás új verziózott portfólió-azonosítót igényel; a meglévő állapot sosem íródik felül.
 
 Engedélyezett univerzum (13 eszköz): VWCE.DE, CSPX.L, EIMI.L, IDTL.L, CBU7.L, IGLN.L, ICOM.L, IWDP.L, BTC-USD, ETH-USD, VRT, ETN, VST.
 
@@ -49,7 +49,7 @@ Ha csak a költségvetési aritmetika vagy a korlátok sérülnek, determiniszti
 
 ## Mérés és értékelés
 
-- Az "AI portfóliók" irányítópult-szakasz mutatja az adatnapot, az AI-portfóliók számát, az összes papír-portfóliót (16), a módot, az értékelhetőséget, a könyvelés-egyeztetést, portfóliónként a modellt, napokat, NAV-ot, nettó P&L-t, hozamot, maximális visszaesést, készpénzarányt, összes költséget és a költség tőkehozadékát, kötésszámot, jelenlegi allokációt, várakozó döntés állapotát és blokkolt állapotot, valamint négy benchmarkot.
+- Az "AI portfóliók" irányítópult-szakasz mutatja az adatnapot, az AI-portfóliók számát, az összes papír-portfóliót, a módot, az értékelhetőséget, a könyvelés-egyeztetést, portfóliónként a modellt, napokat, NAV-ot, nettó P&L-t, hozamot, maximális visszaesést, készpénzarányt, összes költséget és a költség tőkehozadékát, kötésszámot, jelenlegi allokációt, várakozó döntés állapotát és blokkolt állapotot, valamint négy benchmarkot.
 - Minden döntési sor mutatja az utolsó végrehajtást, az utolsó végrehajtott döntést és a várakozó döntést, célsúlyokkal, készpénzzel, indoklással és provenanciával (próbák, javított, normalizált, nyers kimenet hash-e). A modell nyers kimenete a PC-n külön archívumban marad; a Pi csak a determinisztikus kapun átment kimenetet hajtja végre.
 - A fair összehasonlítás közös ablakkal a közös záróártól számolja újra az AI-portfóliókat és a benchmarkokat, így a rövidebb történeteket nem hasonlítja hosszabb benchmark-történethez. A könyvelés-egyeztetés chipként látszik (RENDBEN vagy explicit hiba).
 - A rövid történeteket bemelegítésként jelöljük: 30 nap előtt a hozam nem számít értékelhetőnek.

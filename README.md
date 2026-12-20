@@ -38,7 +38,7 @@ The public repository contains the presentation layer, documentation and synthet
 |---|---|---|
 | Purpose | Product interface, documentation, synthetic demo | Daily deterministic research and paper execution |
 | Data | Synthetic values from fixed seeds, visible DEMO banner | Market, macro and official SEC data with freshness and fallback flags |
-| Portfolios | 16 synthetic portfolios for layout and interaction | 16 independent virtual portfolios: 7 strategies, 5 benchmarks, 4 AI-managed |
+| Portfolios | 16 synthetic portfolios for layout and interaction | 21 independent virtual portfolios: 13 deterministic strategies/benchmarks, 8 AI-managed (4 v1 + 4 v2) |
 | Performance | Illustrative only, no performance claim | Forward paper history started in December 2026 and is days old, not evidence |
 | Code | MIT-licensed presentation layer, demo generator, tests | Engine, strategies, prompts, decision archive, production state and deployment |
 
@@ -46,8 +46,8 @@ The public repository contains the presentation layer, documentation and synthet
 
 - **AI Arena.** Three local models (qwen3:8b, qwen3.5:9b, gpt-oss:20b) and an equal-weight investment committee each run an independent HUF 500,000 virtual portfolio. Every decision passes a deterministic gate before execution; the dashboard shows allocation, holdings, pending decisions, rationale, validation, provenance, costs and reconciliation.
 - **Portfolio Arena and performance.** Compare AI-managed, quantitative and benchmark portfolios in a sortable table, then inspect normalized return, absolute NAV and drawdown with benchmark overlays, time-range controls and common-window comparisons.
-- **Research Lab.** Hypotheses are tested on discovery and validation windows and recorded in an append-only ledger, including failed and rejected runs. The sealed holdout candidate list is fixed by a SHA-256 hash.
-- **Risk and costs.** Explicit low, mid and high cost scenarios, drawdown, cash allocation, position concentration, turnover and accounting reconciliation shown next to results.
+- **Research Lab.** Hypotheses are tested on discovery and validation windows and recorded in an append-only ledger, including failed and rejected runs. The sealed holdout candidate list is fixed by a SHA-256 hash. Reports also show probability of backtest overfitting (CSCV), trial-adjusted deflated Sharpe and block-bootstrap confidence intervals.
+- **Risk and costs.** Explicit low, mid and high cost scenarios, drawdown, cash allocation, position concentration, turnover and accounting reconciliation shown next to results, plus an ex-ante risk table for current holdings: estimated annual volatility, 1-day 95% VaR/CVaR, risk contributions, concentration and diversification.
 - **Local-first operation.** A Raspberry Pi 5 runs the daily deterministic cycle, accounting and static dashboard. An optional Windows PC runs local Ollama models and pushes only validated decisions. If the PC is offline, the Pi keeps operating and the virtual portfolios hold.
 - **Bilingual by construction.** English is the default; Hungarian is rendered from the same generator with locale-aware numbers, dates, currencies and deterministic labels. No external assets, trackers or network requests are required by the public demo.
 
@@ -62,8 +62,8 @@ More detail: [Architecture](docs/ARCHITECTURE.md) · [Local AI and measured limi
 ## Research status
 
 - 21,484 experiments are recorded in the research ledger, including invalidated grids and failed runs; 15,912 remain valid.
-- 15 new lab configurations were tested on discovery and validation windows; none passed pre-registration to forward paper.
-- The 16 virtual portfolios, including the four AI-managed portfolios and the committee, are in forward warm-up. Short windows are labelled as warm-up, not evidence.
+- 27 lab configurations across seven families were tested; 12 new configurations (volatility-managed, ERC/HRP risk weights, trend overlays, walk-forward ridge timing) were added on 2026-12-20. One ML ridge SPY-timing configuration passed the pre-specified lab rule and is tracked only as the experimental forward paper portfolio E3; its validation excess-return confidence interval includes zero, and the others are weak or rejected.
+- The private deployment tracks 21 virtual portfolios (13 deterministic and 8 AI-managed: four prompt-v1 and four prompt-v2 portfolios), all in forward warm-up. The public demo remains a fixed 16-portfolio synthetic snapshot for layout and interaction. Short windows are labelled as warm-up, not evidence.
 - No active strategy has proven alpha. The public demo uses synthetic data; private forward results are not published.
 
 ## Run the demo locally
@@ -92,6 +92,6 @@ The public showcase layer in this repository is licensed under the **MIT License
 
 ## Attribution and disclaimer
 
-No third-party source code was copied into BIA Engine. Two MIT-licensed repositories were inspected as read-only references for research ideas; attribution and referenced research papers are in [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md). Data sources referred to by the private engine are Yahoo Finance, FRED, the US Treasury and SEC EDGAR. Local inference uses Ollama with Qwen and gpt-oss model families; no affiliation or endorsement is implied.
+No third-party source code was copied into BIA Engine. External repositories under MIT, AGPL-3.0 and curated-list licences were inspected as read-only references for research ideas and methods were re-implemented independently; attribution and referenced research papers are in [`docs/THIRD_PARTY_NOTICES.md`](docs/THIRD_PARTY_NOTICES.md). Data sources referred to by the private engine are Yahoo Finance, FRED, the US Treasury and SEC EDGAR. Local inference uses Ollama with Qwen and gpt-oss model families; no affiliation or endorsement is implied.
 
 BIA Engine is an independent research and education project, not a regulated investment service and not a broker. Paper results and historical simulations do not predict future returns. Every number in the public demo is synthetic. Nothing in this repository is investment, tax or legal advice.

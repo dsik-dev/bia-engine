@@ -885,6 +885,31 @@ def section_costs(paper, research, root, lang="hu", id_prefix=""):
     per_t = _tbl("cost", [t("th_portfolio", lang), t("th_cost_drag_paper", lang), t("th_turnover", lang)], per)
     out = sec_header(sid, t("cost_title", lang), t("cost_lead", lang))
     out += _risk_viz(paper, root, lang)
+    rk = _load_json(os.path.join(root, "reports", "risk_summary.json"), None)
+    aipf = (_load_json(os.path.join(root, "reports", "ai_portfolios.json"), {}) or {}).get("portfolios", {}) or {}
+    if isinstance(rk, dict) and isinstance(rk.get("portfolios"), dict) and rk["portfolios"]:
+        rrows = []
+        for pid in sorted(rk["portfolios"]):
+            q = rk["portfolios"][pid]
+            if not isinstance(q, dict): continue
+            if pid in portfolios: label = _pf_label(pid, portfolios[pid], lang)
+            elif pid in aipf: label = _aipf_label(pid, aipf[pid], lang)
+            else: label = pid
+            lab = f'<span class="pflabel">{esc(_short_label(label, pid))}</span>'
+            if q.get("status") == "ok":
+                tr = q.get("top_risk") or {}
+                tr_txt = esc(t("risk_top_txt", lang).format(sym=tr.get("symbol", t("no_data", lang)), pct=fmt_pct(tr.get("share"), 0, lang))) if tr else esc(t("no_data", lang))
+                rrows.append([lab, esc(fmt_pct(q.get("exposure"), 0, lang)), esc(fmt_pct(q.get("vol_ann"), 1, lang)),
+                              esc(fmt_pct(q.get("var95_1d"), 2, lang)), esc(fmt_pct(q.get("cvar95_1d"), 2, lang)), tr_txt,
+                              esc(fmt_num(q.get("hhi"), 2, lang)), esc(fmt_num(q.get("diversification"), 2, lang))])
+            else:
+                msg = t("risk_cash_only", lang) if q.get("status") == "all_cash" else t("risk_insufficient", lang)
+                rrows.append([lab, esc(msg)] + [esc(t("no_data", lang))] * 6)
+        if rrows:
+            out += (f"<h3>{esc(t('risk_h3_portfolio', lang))}</h3>"
+                    + f'<p class="lead">{t("risk_lead_portfolio", lang)}</p>'
+                    + _tbl("alt", [t("th_portfolio", lang), t("th_exposure", lang), t("th_vol_ann", lang), t("th_var95", lang),
+                                   t("th_cvar95", lang), t("th_top_risk", lang), t("th_hhi", lang), t("th_div", lang)], rrows))
     out += model + f"<h3>{esc(t('cost_h3_per', lang))}</h3>" + per_t + f"<h3>{esc(t('cost_h3_deg', lang))}</h3>" + deg
     return out
 
@@ -1651,11 +1676,16 @@ def section_lab(root, lang="hu", id_prefix=""):
         d_, v_, g_ = x.get("discovery") or {}, x.get("validation") or {}, x.get("diagnostic") or {}
         vk, vc = vmap.get(x.get("verdict"), (None, "ev-na"))
         vl = t(vk, lang) if vk else str(x.get("verdict"))
+        dsr = x.get("dsr_validation")
         rows.append([f'<span class="pflabel">{esc(str(pick(x, "label", lang, x.get("id", ""))))}</span><br><span class="pid">{esc(str(x.get("id", "")))}</span>',
                      f'{m(d_, "sharpe")} / {pc(d_, "cagr")}', f'{m(v_, "sharpe")} / {pc(v_, "cagr")} / {pc(v_, "maxdd")}', f'{m(g_, "sharpe")} / {pc(g_, "cagr")}',
+                     esc(t("no_data", lang)) if dsr is None else esc(fmt_num(dsr, 2, lang)),
                      esc(fmt_pct(x.get("turnover_pa"), 1, lang)), esc(fmt_pct(x.get("cost_drag_pa"), 1, lang)), f'<span class="badge {vc}">{esc(vl)}</span>'])
     out += f"<h3>{esc(t('labor_h3_configs', lang))}</h3>" + _tbl("alt",
-        [t("th_config", lang), t("th_disc_sr_cagr", lang), t("th_val_detail", lang), t("th_diag", lang), t("th_turnover", lang), t("th_cost_pa", lang), t("th_verdict", lang)], rows)
+        [t("th_config", lang), t("th_disc_sr_cagr", lang), t("th_val_detail", lang), t("th_diag", lang), t("th_dsr", lang), t("th_turnover", lang), t("th_cost_pa", lang), t("th_verdict", lang)], rows)
+    rb = lab.get("robustness") or {}
+    if isinstance(rb, dict) and rb.get("pbo_cscv") is not None:
+        out += f'<p class="lead">{t("labor_robust_lead", lang).format(blocks=esc(str(rb.get("pbo_blocks", ""))), trials=esc(str(rb.get("pbo_trials", ""))), pbo=esc(fmt_num(rb.get("pbo_cscv"), 2, lang)))}</p>'
     bm = lab.get("benchmarks", {}) or {}
     brows = []
     for k in ("B_world_eq", "B_60_40", "B_spy", "B_gold", "B_cash", "B_perm_static"):

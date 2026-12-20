@@ -381,11 +381,14 @@ def build(out_dir):
         ("L05", "Equal-weight trend (demo)", "Egyenlő súlyú trend (demó)", 0.18, 7.1, 0.59, 8.5, -11.4, 0.10, 6.1, 1.09, 1.27, "rejected"),
         ("L06", "Quarterly trend (demo)", "Negyedéves trend (demó)", 0.16, 6.6, 0.53, 7.0, -8.1, 0.14, 9.5, 0.74, 0.77, "rejected"),
     ]
-    lab_cfgs = [dict(id=i, label_en=le, label_hu=lh, discovery=dict(sharpe=ds, cagr=dc / 100), validation=dict(sharpe=vs, cagr=vc / 100, maxdd=dd / 100),
-                     diagnostic=dict(sharpe=g_s, cagr=gc / 100), turnover_pa=to, cost_drag_pa=co / 100, verdict=v)
-                for i, le, lh, ds, dc, vs, vc, dd, g_s, gc, to, co, v in cfgs]
+    lab_cfgs = []
+    for i, le, lh, ds, dc, vs, vc, dd, g_s, gc, to, co, v in cfgs:
+        lab_cfgs.append(dict(id=i, label_en=le, label_hu=lh, discovery=dict(sharpe=ds, cagr=dc / 100), validation=dict(sharpe=vs, cagr=vc / 100, maxdd=dd / 100),
+                             diagnostic=dict(sharpe=g_s, cagr=gc / 100), turnover_pa=to, cost_drag_pa=co / 100, verdict=v,
+                             dsr_validation=round(min(0.95, max(0.5, 0.72 + 0.04 * vs)), 2)))
     lab = dict(schema_version="bia.lab_summary/1", generated_utc=GENERATED, tag="demo_synthetic",
                counts=dict(total=6, candidate=0, weak=2, rejected=4, error=0, runs_recorded=24), configs=lab_cfgs,
+               robustness=dict(method="demo synthetic diagnostics", pbo_cscv=0.08, pbo_blocks=16, pbo_trials=27, pbo_window="2012-08-01..2022-12-30"),
                benchmarks={"B_world_eq": dict(discovery=dict(sharpe=0.24, cagr=0.087), validation=dict(sharpe=0.71, cagr=0.173), diagnostic=dict(sharpe=0.38, cagr=0.14)),
                            "B_60_40": dict(discovery=dict(sharpe=0.25, cagr=0.085), validation=dict(sharpe=0.79, cagr=0.156), diagnostic=dict(sharpe=0.13, cagr=0.095)),
                            "B_cash": dict(discovery=dict(sharpe=0.0, cagr=0.056), validation=dict(sharpe=0.0, cagr=0.031), diagnostic=dict(sharpe=0.0, cagr=0.087))},
@@ -536,6 +539,36 @@ def build(out_dir):
                                           comparison=comp,
                                           reconciliation=dict(ok=True, errors=[], portfolios_checked=len(ai_pf)),
                                           policy="Demo synthetic data. Paper-only; LLM decisions are validated deterministically; execution at the first close strictly after the decision snapshot date and decision creation/acceptance timestamp; after-close decisions wait, never backdated."))
+
+    # ---- ex-ante risk summary (synthetic demonstration inputs) ----
+    asset_vol = {"SPY": 0.17, "IEF": 0.06, "GLD": 0.15, "DBC": 0.19, "VNQ": 0.19, "TLT": 0.15, "EFA": 0.17, "EEM": 0.22,
+                 "VWCE.DE": 0.15, "CSPX.L": 0.17, "IDTL.L": 0.15, "IGLN.L": 0.15, "ICOM.L": 0.20, "IWDP.L": 0.19,
+                 "VST": 0.42, "VRT": 0.52, "ETN": 0.28, "BTC-USD": 0.45, "ETH-USD": 0.55}
+    def _synth_risk(weights, cash):
+        w = {k: float(v) for k, v in (weights or {}).items() if float(v) > 1e-12}
+        gross = sum(w.values())
+        if gross <= 1e-12:
+            return dict(status="all_cash", exposure=0.0, cash_weight=round(float(cash), 4), vol_ann=0.0, var95_1d=0.0, cvar95_1d=0.0,
+                        risk_contrib={}, top_risk=None, hhi=0.0, diversification=None)
+        vols = {k: asset_vol.get(k, 0.20) for k in w}
+        contrib = {k: round(w[k] * vols[k] / sum(w[j] * vols[j] for j in w), 4) for k in w}
+        top = max(contrib.items(), key=lambda kv: kv[1])
+        vol = sum(w[k] * vols[k] for k in w) / 1.35
+        var = 1.645 * vol / (252 ** 0.5) * 1.10
+        hhi = sum((v / gross) ** 2 for v in w.values())
+        return dict(status="ok", exposure=round(gross, 4), cash_weight=round(float(cash), 4), vol_ann=round(vol, 4),
+                    var95_1d=round(var, 5), cvar95_1d=round(var * 1.25, 5), risk_contrib=contrib,
+                    top_risk=dict(symbol=top[0], share=round(top[1], 4)), hhi=round(hhi, 4),
+                    diversification=round(sum(w[k] * vols[k] for k in w) / vol, 3))
+    risk_pf = {}
+    for pid, p in portfolios.items():
+        risk_pf[pid] = _synth_risk(p.get("current_targets"), p.get("cash_weight", 0.0))
+    for pid, p in ai_pf.items():
+        risk_pf[pid] = _synth_risk(p.get("weights"), p.get("cash_weight", 0.0))
+    _w(rdir / "risk_summary.json", dict(schema_version="bia.risk_summary/1", generated_utc=GENERATED, data_asof=ASOF,
+                                         lookback_days=252, min_obs=60,
+                                         method="Demo synthetic ex-ante risk illustration (fixed synthetic asset volatilities; not real market estimates).",
+                                         portfolios=risk_pf))
 
     # ---- status ----
     _w(rdir / "last_run.json", dict(finished="2026-12-19T07:05:00Z", ok=True, degraded=False, blocked_portfolios=[], failed_reports=[]))

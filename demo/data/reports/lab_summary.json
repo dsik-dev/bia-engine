@@ -54,6 +54,7 @@
     "cagr": 0.061,
     "sharpe": 0.09
    },
+   "dsr_validation": 0.74,
    "id": "L01",
    "label_en": "Century trend (demo)",
    "label_hu": "Százados trend (demó)",
@@ -75,6 +76,7 @@
     "cagr": 0.069,
     "sharpe": 0.18
    },
+   "dsr_validation": 0.74,
    "id": "L02",
    "label_en": "Trend filter, 10% vol target (demo)",
    "label_hu": "Trendszűrő, 10% célvol (demó)",
@@ -96,6 +98,7 @@
     "cagr": 0.078,
     "sharpe": 0.26
    },
+   "dsr_validation": 0.75,
    "id": "L03",
    "label_en": "Permanent portfolio + filter (demo)",
    "label_hu": "Permanent portfólió + szűrő (demó)",
@@ -117,6 +120,7 @@
     "cagr": 0.10400000000000001,
     "sharpe": 0.5
    },
+   "dsr_validation": 0.75,
    "id": "L04",
    "label_en": "VRP rule (demo)",
    "label_hu": "VRP szabály (demó)",
@@ -138,6 +142,7 @@
     "cagr": 0.071,
     "sharpe": 0.18
    },
+   "dsr_validation": 0.74,
    "id": "L05",
    "label_en": "Equal-weight trend (demo)",
    "label_hu": "Egyenlő súlyú trend (demó)",
@@ -159,6 +164,7 @@
     "cagr": 0.066,
     "sharpe": 0.16
    },
+   "dsr_validation": 0.74,
    "id": "L06",
    "label_en": "Quarterly trend (demo)",
    "label_hu": "Negyedéves trend (demó)",
@@ -180,6 +186,13 @@
   "weak": 2
  },
  "generated_utc": "2026-12-19T12:00:00Z",
+ "robustness": {
+  "method": "demo synthetic diagnostics",
+  "pbo_blocks": 16,
+  "pbo_cscv": 0.08,
+  "pbo_trials": 27,
+  "pbo_window": "2012-08-01..2022-12-30"
+ },
  "schema_version": "bia.lab_summary/1",
  "tag": "demo_synthetic",
  "tax": {

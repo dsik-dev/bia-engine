@@ -38,7 +38,7 @@ A nyilvános repó a megjelenítési réteget, a dokumentációt és a szintetik
 |---|---|---|
 | Cél | Termékfelület, dokumentáció, szintetikus demó | Napi determinisztikus kutatás és virtuális végrehajtás |
 | Adatok | Rögzített magból generált szintetikus értékek, látható DEMÓ sáv | Piaci, makró és hivatalos SEC-adatok frissességi és tartalékjelzőkkel |
-| Portfóliók | 16 szintetikus portfólió a megjelenítéshez és interakcióhoz | 16 független virtuális portfólió: 7 stratégia, 5 benchmark, 4 AI-kezelt |
+| Portfóliók | 16 szintetikus portfólió a megjelenítéshez és interakcióhoz | 21 független virtuális portfólió: 13 determinisztikus stratégia/benchmark, 8 AI-kezelt (4 v1 + 4 v2) |
 | Teljesítmény | Csak szemléltetés, teljesítményre vonatkozó állítás nélkül | Az indulás óta mért virtuális előzmény 2026 decemberében indult, napokban mérhető, nem bizonyíték |
 | Kód | MIT licencű megjelenítési réteg, demógenerátor, tesztek | Motor, stratégiák, promptok, döntési archívum, termelési állapot és telepítés |
 
@@ -46,8 +46,8 @@ A nyilvános repó a megjelenítési réteget, a dokumentációt és a szintetik
 
 - **AI-aréna.** Három helyi modell (qwen3:8b, qwen3.5:9b, gpt-oss:20b) és egy egyenlő súlyú befektetési bizottság külön 500 000 Ft virtuális portfóliót kezel. Minden döntés determinisztikus ellenőrzésen megy át végrehajtás előtt; az irányítópult mutatja az allokációt, a pozíciókat, a várakozó döntéseket, az indoklást, a validációt, a provenanciát, a költségeket és az egyeztetést.
 - **Portfólió-aréna és teljesítmény.** Rendezhető táblázatban hasonlíthatók össze az AI-kezelt, kvantitatív és benchmark portfóliók, majd normált hozam, abszolút NAV és visszaesés vizsgálható benchmark-átfedésekkel, időtávválasztóval és azonos időszakra vetített összehasonlítással.
-- **Kutatólabor.** A hipotéziseket felfedezési és validációs ablakokon teszteljük, és csak bővülő naplóban rögzítjük, a sikertelen és elutasított futásokkal együtt. A zárolt holdout jelöltlistáját SHA-256 hash rögzíti.
-- **Kockázat és költség.** Explicit alacsony, közepes és magas költségszcenáriók, visszaesés, készpénzarány, pozíciókoncentráció, turnover és könyvelés-egyeztetés az eredmények mellett.
+- **Kutatólabor.** A hipotéziseket felfedezési és validációs ablakokon teszteljük, és csak bővülő naplóban rögzítjük, a sikertelen és elutasított futásokkal együtt. A zárolt holdout jelöltlistáját SHA-256 hash rögzíti. A jelentések a backtest-túlilleszkedés valószínűségét (CSCV), a próbálkozások számával korrigált deflált Sharpe-t és blokk-bootstrap konfidenciaintervallumot is mutatnak.
+- **Kockázat és költség.** Explicit alacsony, közepes és magas költségszcenáriók, visszaesés, készpénzarány, pozíciókoncentráció, turnover és könyvelés-egyeztetés az eredmények mellett, valamint előretekintő kockázati táblázat a jelenlegi pozíciókról: becsült éves volatilitás, 1 napos 95% VaR/CVaR, kockázati hozzájárulás, koncentráció és diverzifikáció.
 - **Helyben futó működés.** A Raspberry Pi 5 végzi a napi determinisztikus ciklust, a könyvelést és a statikus irányítópult kiszolgálását. Az opcionális Windows PC helyi Ollama-modelleket futtat, és csak validált döntéseket küld át. Ha a PC offline, a Pi tovább működik, a virtuális portfóliók tartanak.
 - **Kétnyelvű felépítés.** Az angol az alapértelmezett; a magyar ugyanabból a generátorból készül, helyi szám-, dátum-, deviza- és determinisztikus címkeformázással. A nyilvános demó nem igényel külső eszközt, követőt vagy hálózati kérést.
 
@@ -62,8 +62,8 @@ Részletek: [Architektúra](docs/hu/ARCHITEKTURA.md) · [Helyi AI és mért korl
 ## Kutatási állapot
 
 - A kutatási napló 21 484 kísérletet rögzít, köztük érvénytelenített rácsokat és hibás futásokat; 15 912 érvényes.
-- 15 új labor-konfigurációt teszteltünk felfedezési és validációs ablakokon; egyik sem ment át a forward papír-megfigyelés előtti előregisztráción.
-- A 16 virtuális portfólió, köztük a négy AI-kezelt portfólió és a bizottság, forward bemelegítésben van. A rövid ablakok bemelegítésként vannak jelölve, nem bizonyítékként.
+- 27 labor-konfigurációt teszteltünk hét családban; 2026-12-20-án 12 új konfiguráció került be (volatilitás-kezelt, ERC/HRP kockázati súlyok, trendfedvények, walk-forward ridge időzítés). Egy ML ridge SPY-időzítés konfiguráció átment az előre rögzített labor-szabályon, és kizárólag kísérleti forward papír-portfólióként (E3) követjük; a validációs többlethozam konfidenciaintervalluma tartalmazza a nullát, a többi gyenge vagy elvetett.
+- A zárt telepítés 21 virtuális portfóliót követ (13 determinisztikus és 8 AI-kezelt: négy prompt-v1 és négy prompt-v2 portfólió), mind forward bemelegítésben. A nyilvános demó rögzített, 16 portfóliós szintetikus pillanatkép marad a megjelenítéshez és interakcióhoz. A rövid ablakok bemelegítésként vannak jelölve, nem bizonyítékként.
 - Egyetlen aktív stratégia sem rendelkezik bizonyított alfával. A nyilvános demó szintetikus adatokat használ; a zárt előretekintő eredmények nem nyilvánosak.
 
 ## A demó futtatása helyben

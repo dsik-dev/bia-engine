@@ -15,7 +15,7 @@ Each portfolio has HUF 500,000 virtual capital and starts from the same frozen d
 | `LLM_GPTOSS_20B_v1` | gpt-oss:20b (local, structured English prompt) | B_vwce |
 | `LLM_COMMITTEE_v1` | equal-weight average of the three validated model decisions, only when all three are valid | B_vwce |
 
-Together with the existing 7 strategy challengers and 5 benchmarks, the private deployment tracks 16 independent paper portfolios. Any future model, prompt, universe or limit change requires a new versioned portfolio ID; existing state is never rewritten.
+Together with the existing 7 strategy challengers, 5 benchmarks and the experimental ML timing portfolio, the private deployment tracks 21 independent paper portfolios: 13 deterministic and 8 AI-managed (three local models plus the committee in prompt versions v1 and v2). The public demo remains a fixed 16-portfolio synthetic snapshot. Prompt v1.1 adds explicit `action` consistency rules; missing actions are derived deterministically from current holdings and proposed weights and logged in `normalization`, while explicit inconsistent actions are rejected. Any future model, prompt, universe or limit change requires a new versioned portfolio ID; existing state is never rewritten.
 
 Allowed universe (13 instruments): VWCE.DE, CSPX.L, EIMI.L, IDTL.L, CBU7.L, IGLN.L, ICOM.L, IWDP.L, BTC-USD, ETH-USD, VRT, ETN, VST.
 
@@ -49,12 +49,12 @@ If only budget arithmetic or cap limits fail, a deterministic projection may sca
 
 ## Measurement and evaluation
 
-- The dashboard section "AI portfolios" shows data date, number of AI portfolios, total paper portfolios (16), mode, evaluability, accounting reconciliation, per-portfolio model, days, NAV, net P&L, return, max drawdown, cash weight, total costs and cost as a share of capital, trade count, current allocation, pending decision status and blocked state, plus four benchmarks.
+- The dashboard section "AI portfolios" shows data date, number of AI portfolios, total paper portfolios, mode, evaluability, accounting reconciliation, per-portfolio model, days, NAV, net P&L, return, max drawdown, cash weight, total costs and cost as a share of capital, trade count, current allocation, pending decision status and blocked state, plus four benchmarks.
 - Every decision row shows the last execution, the last executed decision and the pending decision, each with target weights, cash, rationale and provenance (attempts, repaired, normalized, raw output hash). The raw model output is archived separately on the PC; only deterministic-gate-validated output executes on the Pi.
 - A fair common-window comparison rebases the AI portfolios and benchmarks from the first common close, so shorter histories are not compared against longer benchmark histories. Accounting reconciliation is shown as a chip (OK or explicit error).
 - Short histories are labelled as warm-up: before 30 days a return is not treated as evaluable.
 - Evaluation checkpoints: 30, 90, 180 and 365 live days. Compare net return, risk-adjusted return, max drawdown, turnover and costs against benchmarks. Any winning claim requires statistical evidence beyond a short window.
-- The first validated decisions were produced for the 2026-12-18 snapshot. At audit time the four AI portfolios stood at their starting HUF 500,000 with first execution pending. No performance claim exists.
+- The first validated decisions were produced for the 2026-12-18 snapshot (four v1 portfolios and all four v2 portfolios, including the committee). At audit time the AI portfolios stood at their starting HUF 500,000 with first execution pending. No performance claim exists.
 
 ## What is public and what is not
 
