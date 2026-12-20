@@ -888,6 +888,10 @@ def section_costs(paper, research, root, lang="hu", id_prefix=""):
     rk = _load_json(os.path.join(root, "reports", "risk_summary.json"), None)
     aipf = (_load_json(os.path.join(root, "reports", "ai_portfolios.json"), {}) or {}).get("portfolios", {}) or {}
     if isinstance(rk, dict) and isinstance(rk.get("portfolios"), dict) and rk["portfolios"]:
+        stale = rk.get("stale_since_failure")
+        stale_html = ""
+        if isinstance(stale, dict) and stale:
+            stale_html = f'<p class="warn-note">{esc(t("risk_stale_warn", lang).format(at=stale.get("failed_at", ""), err=stale.get("error", "")))}</p>'
         rrows = []
         for pid in sorted(rk["portfolios"]):
             q = rk["portfolios"][pid]
@@ -907,6 +911,7 @@ def section_costs(paper, research, root, lang="hu", id_prefix=""):
                 rrows.append([lab, esc(msg)] + [esc(t("no_data", lang))] * 6)
         if rrows:
             out += (f"<h3>{esc(t('risk_h3_portfolio', lang))}</h3>"
+                    + stale_html
                     + f'<p class="lead">{t("risk_lead_portfolio", lang)}</p>'
                     + _tbl("alt", [t("th_portfolio", lang), t("th_exposure", lang), t("th_vol_ann", lang), t("th_var95", lang),
                                    t("th_cvar95", lang), t("th_top_risk", lang), t("th_hhi", lang), t("th_div", lang)], rrows))

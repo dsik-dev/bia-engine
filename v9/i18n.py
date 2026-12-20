@@ -199,6 +199,8 @@ STRINGS = {
     "risk_lead_portfolio": {"en": "Current target weights applied to trailing 252-day HUF total returns: annualised volatility, historical-simulation 1-day 95% VaR and CVaR (share of NAV), Euler risk contribution, Herfindahl concentration of risky weights and diversification ratio. An ex-ante estimate, not a forecast; short paper histories do not validate a strategy.",
                             "hu": "A jelenlegi cél-súlyok a mögöttes 252 napos HUF-összhozamokra vetítve: éves volatilitás, történeti szimulációs 1 napos 95% VaR és CVaR (NAV-arány), Euler kockázati hozzájárulás, a kockázatos súlyok Herfindahl-koncentrációja és diverzifikációs arány. Előretekintő becslés, nem előrejelzés; a rövid papír-történet nem validál egy stratégiát."},
     "risk_top_txt": {"en": "{sym} ({pct})", "hu": "{sym} ({pct})"},
+    "risk_stale_warn": {"en": "The risk report could not be recalculated at {at} ({err}); the table below is from the last successful run and is not current.",
+                        "hu": "A kockázati jelentést {at}-kor nem sikerült újraszámolni ({err}); az alábbi táblázat a legutóbbi sikeres futásból származik, nem friss."},
     "risk_cash_only": {"en": "all cash", "hu": "csak készpénz"},
     "risk_insufficient": {"en": "insufficient history", "hu": "kevés történeti adat"},
     "th_exposure": {"en": "Invested", "hu": "Befektetve"},
